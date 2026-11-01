@@ -1,42 +1,32 @@
 
-import org.jetbrains.compose.desktop.application.dsl.TargetFormat
-
 plugins {
-    kotlin("jvm") version "2.3.20"
-    id("org.jetbrains.kotlin.plugin.compose") version "2.3.20"
-    id("org.jetbrains.compose") version "1.10.2"
+    kotlin("jvm") version "2.4.20"
+    application
+    id("org.openjfx.javafxplugin") version "0.1.0"
 }
 
-group = "org.example"
+group = "org.wildlife"
 version = "1.0-SNAPSHOT"
 
 repositories {
     mavenCentral()
-    google()
-}
-
-dependencies {
-    implementation(compose.desktop.currentOs)
-    implementation(compose.material3)
-
-    testImplementation(kotlin("test"))
 }
 
 kotlin {
-    jvmToolchain(17)
+    jvmToolchain(21)
 }
 
+application {
+    mainClass.set("DesktopMainKt")
+}
 
-compose.desktop {
-    application {
-        mainClass = "DesktopMainKt"
+javafx {
+    version = "21.0.8"
+    modules("javafx.controls", "javafx.fxml")
+}
 
-        nativeDistributions {
-            targetFormats(TargetFormat.Msi)
-            packageName = "WildlifeManager"
-            packageVersion = "1.0.0"
-        }
-    }
+dependencies {
+    testImplementation(kotlin("test"))
 }
 
 tasks.test {
