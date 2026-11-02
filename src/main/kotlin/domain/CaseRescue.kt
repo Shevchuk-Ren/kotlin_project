@@ -1,16 +1,20 @@
 package domain
 
 import domain.enums.CaseStatus
+import domain.enums.Animals
+import domain.enums.CaseCare
 
 import java.time.LocalDate
 import java.time.LocalDateTime
 
 class CaseRescue(
-    reference: String,
     reportedDate: LocalDate,
     location: String,
+    species: Animals,
     animalCount: Int = 0,
-    reportedspecies: Set<String>,
+    reportedCondition: String,
+    initialAssessmentL String,
+    requiredCare: CaseCare,
     status: CaseStatus,
     description: String = ""
 ) {

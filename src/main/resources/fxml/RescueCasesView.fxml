@@ -19,7 +19,7 @@
 <?import javafx.scene.layout.VBox?>
 
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="917.0" prefWidth="1133.0" xmlns="http://javafx.com/javafx/25.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="917.0" prefWidth="1133.0" xmlns="http://javafx.com/javafx/25.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.controller.CasesController">
    <center>
       <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <content>
@@ -65,7 +65,7 @@
                         <Label text="Species" GridPane.columnIndex="2" GridPane.rowIndex="1" />
                         <Label text="Status" GridPane.columnIndex="2" GridPane.rowIndex="2" />
                         <Label text="Initial Assessment" GridPane.columnIndex="2" GridPane.rowIndex="3" />
-                        <TextField fx:id="caseIdField" editable="false" promptText="auto-generated" GridPane.columnIndex="1" />
+                        <TextField fx:id="caseIdField" editable="false" disable="true" promptText="auto-generated" GridPane.columnIndex="1" />
                         <TextField fx:id="locationField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                         <TextArea fx:id="notesArea" prefHeight="200.0" prefWidth="200.0" wrapText="true" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.hgrow="ALWAYS" GridPane.rowIndex="5" />
                         <TextArea fx:id="assessmentArea" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="3" />
