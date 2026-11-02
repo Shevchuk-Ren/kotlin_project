@@ -57,4 +57,42 @@ class RescueCaseServiceTest {
         assertTrue(service.deleteCaseById(rescueCase.caseId))
         assertTrue(service.getAllCases().isEmpty())
     }
+
+    @Test
+fun `updating case preserves its ID`() {
+    val repository = RescueCaseRepository()
+    val service = RescueCaseService(repository)
+
+    val rescueCase = service.createCase(
+        reportedDate = LocalDate.of(2026, 11, 2),
+        location = "Greenwich",
+        species = Animals.FOX,
+        animalCount = 3,
+        reportedCondition = "Injured",
+        initialAssessment = "Needs examination",
+        requiredCare = CaseCare.MEDICAL_TREATMENT,
+        status = CaseStatus.OPEN,
+        description = "Original case"
+    )
+
+    val originalId = rescueCase.caseId
+
+    val updatedCase = service.updateCase(
+        caseId = originalId,
+        reportedDate = rescueCase.reportedDate,
+        location = "Richmond",
+        species = rescueCase.reportedSpecies,
+        animalCount = rescueCase.animalCount,
+        reportedCondition = rescueCase.reportedCondition,
+        initialAssessment = rescueCase.initialAssessment,
+        requiredCare = rescueCase.requiredCare,
+        status = rescueCase.status,
+        description = "Updated location"
+    )
+
+    assertEquals(originalId, updatedCase.caseId)
+    assertEquals("Richmond", updatedCase.location)
+    assertEquals("Updated location", updatedCase.description)
+    assertEquals(1, service.getAllCases().size)
+}
 }

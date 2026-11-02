@@ -166,6 +166,8 @@ class CasesController {
     @FXML
     private fun handleClear() {
         println("Clear cleacked")
+        casesTable.selectionModel.clearSelection()
+
         locationField.clear()
         speciesComboBox.value = null
         reportedConditionArea.clear()
@@ -195,23 +197,49 @@ class CasesController {
             val status = statusComboBox.value ?: throw IllegalArgumentException("Please select status")
 
             println("Save cleacked")
-            val newRescueCase = service.createCase(
-            reportedDate = date,
-            location = locationField.text,
-            species = species,
-            animalCount = animalCountSpinner.value,
-            reportedCondition = reportedConditionArea.text,
-            initialAssessment = assessmentArea.text,
-            requiredCare = care,
-            status = status,
-            description = notesArea.text
+            val selectCase = casesTable.selectionModel.selectedItem
+
+            if(selectCase == null) {
+                val newRescueCase = service.createCase(
+                    reportedDate = date,
+                    location = locationField.text,
+                    species = species,
+                    animalCount = animalCountSpinner.value,
+                    reportedCondition = reportedConditionArea.text,
+                    initialAssessment = assessmentArea.text,
+                    requiredCare = care,
+                    status = status,
+                    description = notesArea.text
         )
             caseItems.add(newRescueCase)
 
             caseIdField.text = formatCaseReference(newRescueCase.caseId)
             casesTable.selectionModel.select(newRescueCase)
 
-        showInfo("Saved", "Rescue Case created successfully")
+            showInfo("Saved", "Rescue Case created successfully")
+            } else {
+                val updateCase = service.updateCase(
+                    caseId = selectCase.caseId,
+                reportedDate = date,
+                location = locationField.text,
+                species = species,
+                animalCount = animalCountSpinner.value,
+                reportedCondition = reportedConditionArea.text,
+                initialAssessment = assessmentArea.text,
+                requiredCare = care,
+                status = status,
+                description = notesArea.text
+                )
+
+                casesTable.refresh()
+
+                caseIdField.text = formatCaseReference(updateCase.caseId)
+
+                showInfo("Updated", "Rescue Case updated successfully")
+            }
+     
+
+        
 
         } catch (e: IllegalArgumentException) {
         showError("Error!", e.message ?: "Invalid Data")

@@ -47,5 +47,35 @@ class RescueCaseService(private val repository: RescueCaseRepository) {
     fun deleteCaseById(id: Int): Boolean {
         return repository.delete(id)
     }
+    fun updateCase(
+        caseId: Int,
+        reportedDate: LocalDate,
+        location: String,
+        species: Animals,
+        animalCount: Int,
+        reportedCondition: String,
+        initialAssessment: String,
+        requiredCare: CaseCare,
+        status: CaseStatus,
+        description: String): CaseRescue {
+
+            val rescueCase = repository.findById(caseId) ?: throw IllegalArgumentException("Case $caseId not found")
+
+            rescueCase.updateDetails(
+                newreportedDate = reportedDate,
+                newlocation = location,
+                newspecies = species,
+                newanimalCount = animalCount,
+                newreportedCondition = reportedCondition,
+                newinitialAssessment = initialAssessment,
+                newrequiredCare = requiredCare,
+                newstatus = status,
+                newdescription = description
+
+            )
+            repository.save(rescueCase)
+
+            return rescueCase
+        } 
 
 }
