@@ -13,23 +13,28 @@ class CaseRescue(
     species: Animals,
     animalCount: Int = 0,
     reportedCondition: String,
-    initialAssessmentL String,
+    initialAssessment: String,
     requiredCare: CaseCare,
     status: CaseStatus,
     description: String = ""
 ) {
 
     val caseId: Int = nextCaseId++
-    val reference: String = reference
     val caseDate: LocalDateTime = LocalDateTime.now()
-    val reportedspecies: Set<String> = reportedspecies
+    val reportedSpecies: Animals = species
     var reportedDate: LocalDate = reportedDate
+    val initialAssessment: String = initialAssessment
 
     var location: String = location
         private set
 
     var status: CaseStatus = status
         private set
+    
+    var requiredCare: CaseCare = requiredCare
+        private set
+
+    
 
 
     companion object {
@@ -42,6 +47,10 @@ class CaseRescue(
 
     fun updateStatus(updatedStatus: CaseStatus) {
         status = updatedStatus
+    }
+
+    fun updateCare(updatedCare: CaseCare) {
+        requiredCare = updatedCare
     }
 
 
