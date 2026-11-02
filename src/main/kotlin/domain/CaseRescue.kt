@@ -26,6 +26,8 @@ class CaseRescue(
         private set
     val initialAssessment: String = initialAssessment
     val animalCount: Int = animalCount
+    val reportedCondition: String = reportedCondition
+    val description: String = description
 
     var location: String = location
         private set

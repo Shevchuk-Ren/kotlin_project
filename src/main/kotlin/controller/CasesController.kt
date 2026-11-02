@@ -102,6 +102,14 @@ class CasesController {
                 1
             )
         setupTable()
+
+        casesTable.selectionModel.selectedItemProperty().addListener {
+            _, _, selectedCase ->
+
+            if(selectedCase != null) {
+                loadCaseToForm(selectedCase)
+            }
+        }
     }
     
     private fun formatCaseReference(caseId: Int): String {
@@ -140,6 +148,20 @@ class CasesController {
         
         casesTable.items = caseItems
     }
+
+    private fun loadCaseToForm(rescueCase: CaseRescue) {
+        
+        caseIdField.text = formatCaseReference(rescueCase.caseId)
+        rescueDatePicker.value = rescueCase.reportedDate
+        locationField.text = rescueCase.location
+        speciesComboBox.value = rescueCase.reportedSpecies
+        animalCountSpinner.valueFactory.value = rescueCase.animalCount
+        statusComboBox.value = rescueCase.status
+        reportedConditionArea.text = rescueCase.reportedCondition
+        assessmentArea.text = rescueCase.initialAssessment
+        requiredCareComboBox.value = rescueCase.requiredCare
+        notesArea.text = rescueCase.description
+    }
     
     @FXML
     private fun handleClear() {
@@ -151,13 +173,10 @@ class CasesController {
         requiredCareComboBox.value = null
         notesArea.clear()
 
-        // Restore defaults
         rescueDatePicker.value = LocalDate.now()
         statusComboBox.value = CaseStatus.entries.first()
         animalCountSpinner.valueFactory.value = 1
 
-        // Reference is managed by the domain/service layer
-        // Do not generate a new ID here
         caseIdField.clear()
     }
     @FXML
