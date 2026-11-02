@@ -26,7 +26,7 @@
             <VBox alignment="TOP_CENTER" prefHeight="906.0" prefWidth="1120.0" spacing="20.0">
                <children>
                   <Label alignment="TOP_CENTER" text="Cases" />
-                  <TableView fx:id = "casesTable" maxWidth="1.7976931348623157E308" prefHeight="220.0" prefWidth="200.0">
+                  <TableView fx:id="casesTable" maxWidth="1.7976931348623157E308" prefHeight="220.0" prefWidth="200.0">
                     <columns>
                       <TableColumn fx:id="caseIdColumn" prefWidth="100.0" text="Reference" />
                       <TableColumn fx:id="dateColumn" prefWidth="100.0" text="Date" />

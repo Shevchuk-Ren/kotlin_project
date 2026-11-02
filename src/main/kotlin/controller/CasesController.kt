@@ -19,7 +19,6 @@ import javafx.scene.control.*
 import javafx.collections.FXCollections
 import javafx.beans.property.ReadOnlyObjectWrapper
 import javafx.beans.property.ReadOnlyStringWrapper
-import javafx.FXML
 import java.time.LocalDate
 
 class CasesController {
@@ -32,7 +31,7 @@ class CasesController {
     private lateinit var casesTable: TableView<CaseRescue>
 
     @FXML
-    private lateinit var referenceColumn: TableColumn<CaseRescue, String>
+    private lateinit var caseIdColumn: TableColumn<CaseRescue, String>
 
     @FXML
     private lateinit var dateColumn: TableColumn<CaseRescue, String>
@@ -44,7 +43,7 @@ class CasesController {
     private lateinit var speciesColumn: TableColumn<CaseRescue, String>
 
     @FXML
-    private lateinit var animalsColumn: TableColumn<CaseRescue, Int>
+    private lateinit var animalCountColumn: TableColumn<CaseRescue, Int>
 
     @FXML
     private lateinit var statusColumn: TableColumn<CaseRescue, String>
@@ -102,10 +101,44 @@ class CasesController {
                 20,
                 1
             )
+        setupTable()
     }
     
     private fun formatCaseReference(caseId: Int): String {
-        return "RC-${caseId.toString().padStart(3, "0")}"
+        return "RC-${caseId.toString().padStart(3, '0')}"
+    }
+
+    private fun showInfo(title: String, message: String) {
+        Alert(Alert.AlertType.INFORMATION).apply {
+            this.title = title
+            headerText = null
+            contentText = message
+        }.showAndWait()
+    }
+    private fun showError(title: String, message: String) {
+        Alert(Alert.AlertType.INFORMATION).apply {
+            this.title = title
+            headerText = null
+            contentText = message
+        }.showAndWait()
+    }
+
+    private fun setupTable() {
+        caseIdColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(formatCaseReference(cell.value.caseId))}
+        
+        dateColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(cell.value.reportedDate.toString())}
+        locationColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(cell.value.location)}
+        speciesColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(cell.value.reportedSpecies.toString())}
+        animalCountColumn.setCellValueFactory { cell ->
+            ReadOnlyObjectWrapper(cell.value.animalCount)}
+        statusColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(cell.value.status.toString())}
+        
+        casesTable.items = caseItems
     }
     
     @FXML
@@ -133,7 +166,38 @@ class CasesController {
     }
     @FXML
     private fun handleSave() {
-        println("Save cleacked")
+        try {
+            val date = rescueDatePicker.value ?: throw IllegalArgumentException("Please select a date")
+
+            val species = speciesComboBox.value ?: throw IllegalArgumentException("Please select species")
+
+            val care = requiredCareComboBox.value ?: throw IllegalArgumentException("Please select a care")
+
+            val status = statusComboBox.value ?: throw IllegalArgumentException("Please select status")
+
+            println("Save cleacked")
+            val newRescueCase = service.createCase(
+            reportedDate = date,
+            location = locationField.text,
+            species = species,
+            animalCount = animalCountSpinner.value,
+            reportedCondition = reportedConditionArea.text,
+            initialAssessment = assessmentArea.text,
+            requiredCare = care,
+            status = status,
+            description = notesArea.text
+        )
+            caseItems.add(newRescueCase)
+
+            caseIdField.text = formatCaseReference(newRescueCase.caseId)
+            casesTable.selectionModel.select(newRescueCase)
+
+        showInfo("Saved", "Rescue Case created successfully")
+
+        } catch (e: IllegalArgumentException) {
+        showError("Error!", e.message ?: "Invalid Data")
     }
+        
+    } 
 
 }

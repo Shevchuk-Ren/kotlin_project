@@ -6,3 +6,7 @@ java -jar app.jar
 
 
 ./gradlew run
+
+for check compile
+./gradlew compileKotlin
+

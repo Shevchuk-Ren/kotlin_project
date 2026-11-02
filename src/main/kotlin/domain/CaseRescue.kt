@@ -23,7 +23,9 @@ class CaseRescue(
     val caseDate: LocalDateTime = LocalDateTime.now()
     val reportedSpecies: Animals = species
     var reportedDate: LocalDate = reportedDate
+        private set
     val initialAssessment: String = initialAssessment
+    val animalCount: Int = animalCount
 
     var location: String = location
         private set
