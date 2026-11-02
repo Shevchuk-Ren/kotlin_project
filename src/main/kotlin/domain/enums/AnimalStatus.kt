@@ -6,8 +6,3 @@ enum class AnimalStatus {
     INJURED,
     DISPLACED
 }
-
-enum class AnimalSex {
-    MALE,
-    FEMALE
-}
