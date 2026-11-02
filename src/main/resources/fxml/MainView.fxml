@@ -16,8 +16,7 @@
         <tabs>
           <Tab text="Rescue Cases">
             <content>
-              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-                  </AnchorPane>
+              <fx:include source="RescueCasesView.fxml"/>
             </content>
           </Tab>
           <Tab text="Facilities">
