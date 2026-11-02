@@ -130,6 +130,15 @@ class CasesController {
             contentText = message
         }.showAndWait()
     }
+    private fun checkAction(title: String, header: String, message: String): Boolean {
+        val confirmation = Alert(Alert.AlertType.CONFIRMATION).apply {
+            this.title = title
+            headerText = header
+            contentText = message
+        }
+        
+        return confirmation.showAndWait().filter { it == ButtonType.OK}.isPresent
+    }
 
     private fun setupTable() {
         caseIdColumn.setCellValueFactory { cell ->
@@ -184,6 +193,33 @@ class CasesController {
     @FXML
     private fun handleDel() {
         println("Delete cleacked")
+
+        val selectCase = casesTable.selectionModel.selectedItem
+
+        if(selectCase == null) {
+            showError("No case selected", "Please select case")
+            return
+        }
+
+        val confirmed = checkAction("Delete Case", "Delete ${formatCaseReference(selectCase.caseId)}?", "Are you sure you want to delete?")
+
+        if(!confirmed) return
+
+        val deleted = service.deleteCaseById(selectCase.caseId)
+
+        if (deleted) {
+            caseItems.remove(selectCase)
+            handleClear()
+
+            showInfo("Deleted", "Rescue Case deleted successfully")
+        } else {
+            showError("Delete failed", "Rescue Case could not be found")
+        }
+
+        
+
+
+
     }
     @FXML
     private fun handleSave() {
