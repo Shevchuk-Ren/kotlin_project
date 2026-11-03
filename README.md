@@ -68,6 +68,33 @@ availabilitiesComboBox
 ## table for staff
 staffTable - staff table name
 staffIdColumn - ID
+nameColumn - name
+roleColumn - role
+qualificationsColumn - qualifications
+availabilityColumn - availability
 
+## field for staff
+staffIdField - ID
+nameField - name
+roleComboBox - role
+availabilityComboBox - availability
+### skills grid checkboxes
+skillsGrid - grid name
+handlingCheckBox - Wildlife Handling
+veterinaryCheckBox - Veterinary Medicine
+feedingCheckBox - Animal Feeding
+transportCheckBox - Transport
+maintCheckBox - Enclosure Maintenance
+aidCheckBox - First Aid
+rehabilitatioCheckBox - Rehabilitation
+
+#### Skils
+Wildlife Handling - working with wild amimals -
+Veterinary Medicine - medicine
+Animal Feeding - feeding
+Transport - transportation
+Enclosure Maintenance 
+First Aid - aid
+Rehabilitation
 
 
