@@ -1,4 +1,4 @@
-package ui.controller
+package controller
 
 import domain.enums.CaseStatus
 import domain.enums.Animals
@@ -9,13 +9,6 @@ import service.RescueCaseService
 
 import javafx.fxml.FXML
 import javafx.scene.control.*
-// import javafx.scene.control.ComboBox
-// import javafx.scene.control.DatePicker
-// import javafx.scene.control.Spinner
-// import javafx.scene.control.SpinnerValueFactory
-// import javafx.scene.control.TableView
-// import javafx.scene.control.TextArea
-// import javafx.scene.control.TextField
 import javafx.collections.FXCollections
 import javafx.beans.property.ReadOnlyObjectWrapper
 import javafx.beans.property.ReadOnlyStringWrapper
