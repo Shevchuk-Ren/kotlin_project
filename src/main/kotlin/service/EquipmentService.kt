@@ -6,7 +6,8 @@ import domain.enums.Locations
 import domain.enums.EquipmentType
 import domain.enums.Availability
 
-class EquipmentService(private val repository: RescueCaseRepository) {
+class EquipmentService(private val repository: EquipmentRepository) {
+    
     fun createEquipment(
         type: EquipmentType,
         location: Locations,
@@ -14,17 +15,17 @@ class EquipmentService(private val repository: RescueCaseRepository) {
         availability: Availability
     ): Equipment {
         
-        val  addEquipment = Equipment(
-            type,
-            location,
-            quantity,
-            availability
+        val addEquipment = Equipment(
+            type = type,
+            location = location,
+            quantity = quantity,
+            availability = availability
         )
 
 
-        repository.save(createEquipment)
+        repository.save(addEquipment)
 
-        return createEquipment
+        return addEquipment
     }
 
     fun getAllEquiptments(): List<Equipment> {
@@ -36,25 +37,23 @@ class EquipmentService(private val repository: RescueCaseRepository) {
     fun deleteEquipmentById(id: Int): Boolean {
         return repository.delete(id)
     }
-    fun updateCase(
+    fun updateEquipment(
         equipmentId: Int,
         type: EquipmentType,
         location: Locations,
         quantity: Int,
         availability: Availability): Equipment {
+            val editEquipment = repository.findById(equipmentId) ?: throw IllegalArgumentException("Equipment $equipmentId not found")
 
-            val createEquipment = repository.findById(equipmentId) ?: throw IllegalArgumentException("Equipment $equipmentId not found")
-
-            createEquipment.updateDetails(
+            editEquipment.updateDetails(
                 newType = type,
                 newLocation = location,
                 newQuantity = quantity,
                 newAvailability = availability
 
             )
-            repository.save(createEquipment)
-
-            return createEquipment
+            repository.save(editEquipment)
+            return editEquipment
         } 
 
 }

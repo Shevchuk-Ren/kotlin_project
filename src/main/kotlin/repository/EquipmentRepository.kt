@@ -16,6 +16,6 @@ class EquipmentRepository {
         return equipments.values.toList()
     }
     fun delete(id: Int): Boolean {
-        return equipment.remove(id) != null
+        return equipments.remove(id) != null
     }
 }

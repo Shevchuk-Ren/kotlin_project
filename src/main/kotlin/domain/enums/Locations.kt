@@ -1,4 +1,6 @@
-enum class Locations {
+package domain.enums
+
+enum class Locations(val displayName: String) {
     RESCUE_CENTRE("Rescue Centre"),
     REHABILITATION_CENTRE("Rehabilitation Centre"),
     VETERINARY_CLINIC("Veterinary Clinic"),
