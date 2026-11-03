@@ -1,4 +1,3 @@
-
 plugins {
     kotlin("jvm") version "2.4.20"
     application
@@ -18,6 +17,9 @@ kotlin {
 
 application {
     mainClass.set("DesktopMainKt")
+    applicationDefaultJvmArgs = listOf(
+        "--enable-native-access=javafx.graphics",
+    )
 }
 
 javafx {
