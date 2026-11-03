@@ -1,14 +1,47 @@
 package domain
 
-class Equipment(type: String, locations: Map<String, Int>) {
+import domain.enums.Availability
+import domain.enums.Locations
+import domain.enums.EquipmentType
+
+
+class Equipment(type: EquipmentType, location: Locations, quantity: Int, availability: Availability) {
+    
+    init{
+        require(newQuantity >= 0) {
+            "Quantity must be greater than -1"
+        }
+    }
+    
     val equipmentId: Int = NextEquipmentId++
-    val type: String = type
+    var type: EquipmentType = type
+        private set
+    var location: Locations = location
+        private set
+    var quantity: Int = quantity
+        private set
+    var availability: Availability = availability
+        private set
     
     private val availableLocations = locations.toMutableMap()
     
     
     companion object {
         private var NextEquipmentId = 1
+    }
+    fun updateDetails(
+        newType: EquipmentType,
+        newLocation: Locations,
+        newQuantity: Int,
+        newAvailability: Availability
+    ): Equipment {
+        require(newQuantity >= 0) {
+            "Quantity must be greater than -1"
+        }
+        type = newType
+        location = newLocation
+        quantity = newQuantity
+        availability = newAvailability
     }
     fun getAvailableLocations(): Set<String> =
         availableLocations.filterValues {it > 0}.keys
