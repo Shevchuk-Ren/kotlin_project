@@ -13,7 +13,7 @@ repositories {
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(25)
 }
 
 application {
@@ -21,7 +21,7 @@ application {
 }
 
 javafx {
-    version = "21.0.8"
+    version = "25.0.1"
     modules("javafx.controls", "javafx.fxml")
 }
 
