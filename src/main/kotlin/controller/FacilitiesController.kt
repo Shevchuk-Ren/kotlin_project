@@ -2,9 +2,7 @@ package controller
 
 
 import domain.Facility
-import domain.enums.Availability
-import domain.enums.FacilityType
-import domain.enums.Locations
+import domain.enums.*
 import javafx.beans.property.ReadOnlyObjectWrapper
 import javafx.beans.property.ReadOnlyStringWrapper
 import javafx.collections.FXCollections
@@ -147,23 +145,70 @@ class FacilitiesController {
     }
 
     private fun loadToForm(facility: Facility) {
-//        notice: add grid for species and features
-        facIdField.text = formatCaseReference(facility.facilityId)
+        facIdField.text = formatReference(facility.facilityId)
         facNameField.text = facility.name
         locationComboBox.value = facility.location
         capacitySpinner.valueFactory.value = facility.capacity
         typeComboBox.value = facility.types
         availabilitiesComboBox.value = facility.availability
+        loadCheckBox(facSpeciesGrid, facility.suitableSpecies)
+        loadCheckBox(featureGrid, facility.features)
     }
 
     private fun clearCheckBox(grid: GridPane) {
         grid.children.filterIsInstance<CheckBox>().forEach { it.isSelected = false }
     }
 
+    //    generics
+    private inline fun <reified T : Enum<T>> getSelectedCheckboxes(
+        grid: GridPane
+    ): Set<T> {
+        val item = grid.children
+            .filterIsInstance<CheckBox>()
+            .filter { it.isSelected }
+            .map { enumValueOf<T>(it.userData as String) }
+            .toSet()
+        println(item)
+        return item
+    }
+
+    private fun <T : Enum<T>> loadCheckBox(grid: GridPane, values: Set<T>) {
+        val selectedValues = values.map { it.name }.toSet()
+        grid.children.filterIsInstance<CheckBox>().forEach { checkbox ->
+            checkbox.isSelected = checkbox.userData in selectedValues
+        }
+    }
+
 
     @FXML
     private fun handleDel() {
         println("delete")
+        try {
+            val selectFac = facilitiesTable.selectionModel.selectedItem
+
+            if (selectFac == null) {
+                showError("No facility selected", "Please select facility first")
+                return
+            }
+
+            val confirmed = checkAction(
+                "Delete Facility",
+                "Delete ${formatReference(selectFac.facilityId)}?",
+                "Are you sure you want to delete?"
+            )
+
+            if (!confirmed) return
+
+            service.deleteById(selectFac.facilityId)
+
+            facItems.remove(selectFac)
+            handleClear()
+
+            showInfo("Deleted", "Facility deleted successfully")
+
+        } catch (e: IllegalArgumentException) {
+            showError("Delete failed", e.message ?: "Facility could not be found")
+        }
     }
 
     @FXML
@@ -184,5 +229,58 @@ class FacilitiesController {
     @FXML
     private fun handleSave() {
         println("save")
+
+        try {
+            val location = locationComboBox.value ?: throw IllegalArgumentException("Please select a location")
+
+            val type = typeComboBox.value ?: throw IllegalArgumentException("Please select type of facilities")
+
+            val availability =
+                availabilitiesComboBox.value ?: throw IllegalArgumentException("Please select a availability")
+
+
+            val selectFac = facilitiesTable.selectionModel.selectedItem
+
+            if (selectFac == null) {
+                val newFacility = service.create(
+                    name = facNameField.text,
+                    types = type,
+                    location = location,
+                    capacity = capacitySpinner.value,
+                    suitableSpecies = getSelectedCheckboxes<Animals>(facSpeciesGrid),
+                    features = getSelectedCheckboxes<FacilityFeature>(featureGrid),
+                    availability = availability,
+
+                    )
+                facItems.add(newFacility)
+
+                facIdField.text = formatReference(newFacility.facilityId)
+                facilitiesTable.selectionModel.select(newFacility)
+
+                showInfo("Saved", "Facility created successfully")
+            } else {
+                val updateFac = service.update(
+                    facilityId = selectFac.facilityId,
+                    name = facNameField.text,
+                    types = type,
+                    location = location,
+                    capacity = capacitySpinner.value,
+                    suitableSpecies = getSelectedCheckboxes<Animals>(facSpeciesGrid),
+                    features = getSelectedCheckboxes<FacilityFeature>(featureGrid),
+                    availability = availability,
+                )
+
+                facilitiesTable.refresh()
+
+                facIdField.text = formatReference(updateFac.facilityId)
+
+                showInfo("Updated", "Facility updated successfully")
+            }
+
+
+        } catch (e: IllegalArgumentException) {
+            showError("Error!", e.message ?: "Invalid Data")
+        }
     }
+
 }

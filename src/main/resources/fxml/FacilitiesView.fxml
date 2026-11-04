@@ -59,7 +59,7 @@
                                 <Label text="Capacity" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
                                 <TextField fx:id="facIdField" disable="true" editable="false"
                                            promptText="auto-generated" GridPane.columnIndex="1"/>
-                                <Spinner fx:id="capacitySpinner" maxWidth="1.7976931348623157E308"
+                                <Spinner fx:id="capacitySpinner" editable="true" maxWidth="1.7976931348623157E308"
                                          GridPane.columnIndex="3" GridPane.rowIndex="1"/>
                                 <ComboBox fx:id="availabilitiesComboBox" maxWidth="1.7976931348623157E308"
                                           prefWidth="150.0" GridPane.columnIndex="1" GridPane.columnSpan="3"
@@ -102,10 +102,11 @@
                                 <ComboBox fx:id="typeComboBox" maxWidth="1.7976931348623157E308"
                                           GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="4"/>
                                 <Label text="Facility Type" GridPane.rowIndex="4"/>
-                                <GridPane hgap="25.0" vgap="15.0" GridPane.columnIndex="1" GridPane.columnSpan="3"
+                                <GridPane fx:id="featureGrid" hgap="25.0" vgap="15.0" GridPane.columnIndex="1"
+                                          GridPane.columnSpan="3"
                                           GridPane.hgrow="ALWAYS" GridPane.rowIndex="3">
                                     <columnConstraints>
-                                        <ColumnConstraints fx:id="featureGrid" hgrow="SOMETIMES" minWidth="10.0"
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0"
                                                            prefWidth="100.0"/>
                                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0"/>
                                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0"/>
@@ -119,23 +120,24 @@
                                         <Insets bottom="8.0" top="8.0"/>
                                     </padding>
                                     <children>
-                                        <CheckBox fx:id="temperatureCheckBox" mnemonicParsing="false"
+                                        <CheckBox userData="TEMPERATURE_CONTROL" mnemonicParsing="false"
                                                   text="Temperature Control" GridPane.rowIndex="1"/>
-                                        <CheckBox fx:id="treatmentCheckBox" mnemonicParsing="false"
+                                        <CheckBox userData="MEDICAL_TREATMENT" mnemonicParsing="false"
                                                   text="Medical Treatment"/>
-                                        <CheckBox fx:id="quarantineCheckBox" mnemonicParsing="false" text="Quarantine"
+                                        <CheckBox userData="QUARANTINE" mnemonicParsing="false" text="Quarantine"
                                                   GridPane.rowIndex="2"/>
-                                        <CheckBox fx:id="outdoorCheckBox" mnemonicParsing="false" text="Outdoor Access"
+                                        <CheckBox userData="OUTDOOR_ACCESS" mnemonicParsing="false"
+                                                  text="Outdoor Access"
                                                   GridPane.columnIndex="1"/>
-                                        <CheckBox fx:id="flightCheckBox" mnemonicParsing="false" text="Flight Space"
+                                        <CheckBox userData="FLIGHT_SPACE" mnemonicParsing="false" text="Flight Space"
                                                   GridPane.columnIndex="1" GridPane.rowIndex="1"/>
-                                        <CheckBox fx:id="heatingCheckBox" mnemonicParsing="false" text="Heating"
+                                        <CheckBox userData="HEATING" mnemonicParsing="false" text="Heating"
                                                   GridPane.columnIndex="1" GridPane.rowIndex="2"/>
-                                        <CheckBox fx:id="waterCheckBox" mnemonicParsing="false" text="Water Access"
+                                        <CheckBox userData="WATER_ACCESS" mnemonicParsing="false" text="Water Access"
                                                   GridPane.columnIndex="2"/>
-                                        <CheckBox fx:id="surgeryCheckBox" mnemonicParsing="false" text="Surgery"
+                                        <CheckBox userData="SURGERY" mnemonicParsing="false" text="Surgery"
                                                   GridPane.columnIndex="2" GridPane.rowIndex="1"/>
-                                        <CheckBox fx:id="rehabilitCheckBox" mnemonicParsing="false"
+                                        <CheckBox userData="REHABILITATION" mnemonicParsing="false"
                                                   text="Rehabilitation" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
                                     </children>
                                 </GridPane>

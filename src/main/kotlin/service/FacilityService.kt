@@ -43,7 +43,7 @@ class FacilityService(private val repository: FacilityRepository) {
         return repository.delete(id)
     }
 
-    fun updateCase(
+    fun update(
         facilityId: Int,
         name: String,
         location: Locations,

@@ -29,9 +29,23 @@ class Facility(
     var suitableSpecies: Set<Animals> = suitableSpecies
         private set
     var features: Set<FacilityFeature> = features
+        private set
 
     companion object {
         private var NextFacilityId = 1
+    }
+
+    init {
+        require(name.isNotBlank()) {
+            "Name can't be empty"
+        }
+
+        require(suitableSpecies.isNotEmpty()) {
+            "Species can't be empty"
+        }
+        require(features.isNotEmpty()) {
+            "Facilities can't be empty"
+        }
     }
 
     fun updateLocation(updatedLoc: Locations) {
@@ -54,9 +68,16 @@ class Facility(
         require(newCapacity >= 0) {
             "Quantity must be greater than -1"
         }
-        require(newSuitableSpecies.isEmpty()) {
-            "No suitable species available"
+        require(newSuitableSpecies.isNotEmpty()) {
+            "Species can't be empty"
         }
+        require(newFeatures.isNotEmpty()) {
+            "Facilities can't be empty"
+        }
+        require(newName.isNotBlank()) {
+            "Name can't be empty"
+        }
+
         name = newName
         types = newTypes
         location = newLocation
