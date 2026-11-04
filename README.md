@@ -4,7 +4,6 @@ kotlinc src/main/kotlin/domain/*.kt src/main/kotlin/Main.kt -include-runtime -d 
 kotlinc $(find src/main/kotlin -name "*.kt") -include-runtime -d app.jar
 java -jar app.jar
 
-
 ./gradlew run
 
 for check compile
@@ -13,18 +12,20 @@ for check compile
 for rescueCase view
 
 ## field in form/class attr
+
 caseIdField.text = formatCaseReference(rescueCase.caseId)
-        rescueDatePicker.value = rescueCase.reportedDate
-        locationField.text = rescueCase.location
-        speciesComboBox.value = rescueCase.reportedSpecies
-        animalCountSpinner.valueFactory.value = rescueCase.animalCount
-        statusComboBox.value = rescueCase.status
-        reportedConditionArea.text = rescueCase.reportedCondition
-        assessmentArea.text = rescueCase.initialAssessment
-        requiredCareComboBox.value = rescueCase.requiredCare
-        notesArea.text = rescueCase.description
+rescueDatePicker.value = rescueCase.reportedDate
+locationField.text = rescueCase.location
+speciesComboBox.value = rescueCase.reportedSpecies
+animalCountSpinner.valueFactory.value = rescueCase.animalCount
+statusComboBox.value = rescueCase.status
+reportedConditionArea.text = rescueCase.reportedCondition
+assessmentArea.text = rescueCase.initialAssessment
+requiredCareComboBox.value = rescueCase.requiredCare
+notesArea.text = rescueCase.description
 
 ## column names for facilities
+
 facilitiesTable - table name
 facIdColumn - id
 nameColumn - name
@@ -33,14 +34,16 @@ capacityColumn - capacity
 statusColumn - status
 
 ## form field names
+
 facIdField - ID
 facNameField - name
 locationComboBox - location
 capacitySpinner - capacity
-facilitiesArea - facilities available
 typeComboBox - type
 availabilitiesComboBox - availability
+
 ### check box grid
+
 facSpeciesGrid - grid name
 foxChackBox - fox
 hedgehogCheckBox - hedgehog
@@ -51,6 +54,7 @@ deerCheckBox - deer
 badgerCheckBox - badger
 
 ## checkbox grid for facility feature
+
 featureGrid - grid name Facility Available
 treatmentCheckBox - medical treatment
 temperatureCheckBox - Temperature Control
@@ -63,6 +67,7 @@ surgeryCheckBox - Surgery
 rehabilitCheckBox - Rehabilitation
 
 ## column names for equipment
+
 equipmentTable - table name
 eqIdColumn - ID
 typeColumn - type
@@ -71,14 +76,15 @@ quantityColumn - quantity
 availabilityColumn - availability
 
 ## field names for grid equipment
+
 eqIdField - ID
 typeComboBox - type
 locationComboBox - location
 quantitySpinner - quantity
 availabilitiesComboBox
 
-
 ## table for staff
+
 staffTable - staff table name
 staffIdColumn - ID
 nameColumn - name
@@ -87,11 +93,14 @@ qualificationsColumn - qualifications
 availabilityColumn - availability
 
 ## field for staff
+
 staffIdField - ID
 nameField - name
 roleComboBox - role
 availabilityComboBox - availability
+
 ### skills grid checkboxes
+
 skillsGrid - grid name
 handlingCheckBox - Wildlife Handling
 veterinaryCheckBox - Veterinary Medicine
@@ -102,11 +111,12 @@ aidCheckBox - First Aid
 rehabilitatioCheckBox - Rehabilitation
 
 #### Skils
+
 Wildlife Handling - working with wild amimals -
 Veterinary Medicine - medicine
 Animal Feeding - feeding
 Transport - transportation
-Enclosure Maintenance 
+Enclosure Maintenance
 First Aid - aid
 Rehabilitation
 

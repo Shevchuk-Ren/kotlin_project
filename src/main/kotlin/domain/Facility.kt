@@ -66,6 +66,10 @@ class Facility(
         availability = newAvailability
     }
 
+    fun checkAvailability(): Boolean {
+        return availability == Availability.AVAILABLE
+    }
+
     // species
 //    fun addSpecies(species: String) {
 //        setOfSpecies.add(species)
