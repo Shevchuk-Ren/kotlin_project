@@ -9,7 +9,6 @@
 <?import javafx.scene.control.Spinner?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
@@ -53,6 +52,7 @@
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                       <RowConstraints vgrow="NEVER" />
+                        <RowConstraints vgrow="NEVER" />
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
@@ -61,13 +61,12 @@
                         <Label text="Location" GridPane.rowIndex="1" />
                         <Label text="Suitable Species" GridPane.rowIndex="2" />
                         <Label text="Available Facilities" GridPane.rowIndex="3" />
-                        <Label text="Avalaibility" GridPane.rowIndex="4" />
+                        <Label text="Avalaibility" GridPane.rowIndex="5" />
                         <Label text="Facility Name" GridPane.columnIndex="2" />
                         <Label text="Capacity" GridPane.columnIndex="2" GridPane.rowIndex="1" />
                         <TextField fx:id="facIdField" disable="true" editable="false" promptText="auto-generated" GridPane.columnIndex="1" />
-                        <TextArea fx:id="facilitiesArea" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="3" />
                         <Spinner fx:id="capacitySpinner" maxWidth="1.7976931348623157E308" GridPane.columnIndex="3" GridPane.rowIndex="1" />
-                        <ComboBox fx:id="availabilitiesComboBox" maxWidth="1.7976931348623157E308" prefWidth="150.0" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.hgrow="ALWAYS" GridPane.rowIndex="4" />
+                        <ComboBox fx:id="availabilitiesComboBox" maxWidth="1.7976931348623157E308" prefWidth="150.0" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.hgrow="ALWAYS" GridPane.rowIndex="5" />
                         <TextField fx:id="facNameField" GridPane.columnIndex="3" />
                         <GridPane fx:id="facSpeciesGrid" hgap="25.0" prefWidth="442.0" vgap="15.0" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.hgrow="ALWAYS" GridPane.rowIndex="2">
                           <columnConstraints>
@@ -94,6 +93,34 @@
                            </padding>
                         </GridPane>
                         <ComboBox fx:id="locationComboBox" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <ComboBox fx:id="typeComboBox" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="4" />
+                        <Label text="Facility Type" GridPane.rowIndex="4" />
+                        <GridPane hgap="25.0" vgap="15.0" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.hgrow="ALWAYS" GridPane.rowIndex="3">
+                          <columnConstraints>
+                            <ColumnConstraints fx:id="featureGrid" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <padding>
+                              <Insets bottom="8.0" top="8.0" />
+                           </padding>
+                           <children>
+                              <CheckBox fx:id="temperatureCheckBox" mnemonicParsing="false" text="Temperature Control" GridPane.rowIndex="1" />
+                              <CheckBox fx:id="treatmentCheckBox" mnemonicParsing="false" text="Medical Treatment" />
+                              <CheckBox fx:id="quarantineCheckBox" mnemonicParsing="false" text="Quarantine" GridPane.rowIndex="2" />
+                              <CheckBox fx:id="outdoorCheckBox" mnemonicParsing="false" text="Outdoor Access" GridPane.columnIndex="1" />
+                              <CheckBox fx:id="flightCheckBox" mnemonicParsing="false" text="Flight Space" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <CheckBox fx:id="heatingCheckBox" mnemonicParsing="false" text="Heating" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <CheckBox fx:id="waterCheckBox" mnemonicParsing="false" text="Water Access" GridPane.columnIndex="2" />
+                              <CheckBox fx:id="surgeryCheckBox" mnemonicParsing="false" text="Surgery" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                              <CheckBox fx:id="rehabilitCheckBox" mnemonicParsing="false" text="Rehabilitation" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                           </children>
+                        </GridPane>
                      </children>
                      <padding>
                         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
