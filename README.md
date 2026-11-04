@@ -38,6 +38,7 @@ facNameField - name
 locationComboBox - location
 capacitySpinner - capacity
 facilitiesArea - facilities available
+typeComboBox - type
 availabilitiesComboBox - availability
 ### check box grid
 facSpeciesGrid - grid name
@@ -48,6 +49,18 @@ squirrelCheckBox - squirrel
 owlCheckBox - owl
 deerCheckBox - deer
 badgerCheckBox - badger
+
+## checkbox grid for facility feature
+featureGrid - grid name Facility Available
+treatmentCheckBox - medical treatment
+temperatureCheckBox - Temperature Control
+quarantineCheckBox - Quarantine
+outdoorCheckBox - Outdoor Access
+flightCheckBox - Flight Space
+heatingCheckBox - Heating
+waterCheckBox - Water Access
+surgeryCheckBox - Surgery
+rehabilitCheckBox - Rehabilitation
 
 ## column names for equipment
 equipmentTable - table name
