@@ -5,6 +5,8 @@ import domain.Facility
 import domain.enums.Availability
 import domain.enums.FacilityType
 import domain.enums.Locations
+import javafx.beans.property.ReadOnlyObjectWrapper
+import javafx.beans.property.ReadOnlyStringWrapper
 import javafx.collections.FXCollections
 import javafx.fxml.FXML
 import javafx.scene.control.*
@@ -76,11 +78,12 @@ class FacilitiesController {
             FacilityType.entries
         )
         availabilitiesComboBox.items.setAll(
-            Availability.values
+            Availability.entries
         )
         capacitySpinner.valueFactory = SpinnerValueFactory.IntegerSpinnerValueFactory(0, 500, 0)
 
 //        prepared values for table
+        setupTable()
 
 //        add listener for loading to form selected facility
         facilitiesTable.selectionModel.selectedItemProperty().addListener { _, _, selectedValue ->
@@ -122,6 +125,36 @@ class FacilitiesController {
         return confirmation.showAndWait().filter { it == ButtonType.OK }.isPresent
     }
 
+    private fun setupTable() {
+        facIdColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(formatReference(cell.value.facilityId))
+        }
+        nameColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(cell.value.name)
+        }
+        locationColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(cell.value.location.toString())
+        }
+
+        capacityColumn.setCellValueFactory { cell ->
+            ReadOnlyObjectWrapper(cell.value.capacity)
+        }
+        statusColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(cell.value.availability.toString())
+        }
+
+        facilitiesTable.items = facItems
+    }
+
+    private fun loadToForm(facility: Facility) {
+
+        facIdField.text = formatCaseReference(facility.facilityId)
+        facNameField.text = facility.name
+        locationComboBox.value = facility.location
+        capacitySpinner.valueFactory.value = facility.capacity
+        typeComboBox.value = facility.types
+        availabilitiesComboBox.value = facility.availability
+    }
 
     @FXML
     private fun handleDel() {
@@ -131,6 +164,15 @@ class FacilitiesController {
     @FXML
     private fun handleClear() {
         println("clear")
+
+        facilitiesTable.selectionModel.clearSelection()
+        locationComboBox.value = null
+        facNameField.clear()
+        typeComboBox.value = null
+        availabilitiesComboBox.value = null
+        capacitySpinner.valueFactory.value = 0
+        facIdField.clear()
+//        notice: add grid for species and features
     }
 
     @FXML
