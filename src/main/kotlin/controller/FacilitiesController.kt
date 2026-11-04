@@ -95,7 +95,7 @@ class FacilitiesController {
 
     }
 
-    private fun formatCaseReference(id: Int): String {
+    private fun formatReference(id: Int): String {
         return "Fc-${id.toString().padStart(3, '0')}"
     }
 
@@ -147,7 +147,7 @@ class FacilitiesController {
     }
 
     private fun loadToForm(facility: Facility) {
-
+//        notice: add grid for species and features
         facIdField.text = formatCaseReference(facility.facilityId)
         facNameField.text = facility.name
         locationComboBox.value = facility.location
@@ -155,6 +155,11 @@ class FacilitiesController {
         typeComboBox.value = facility.types
         availabilitiesComboBox.value = facility.availability
     }
+
+    private fun clearCheckBox(grid: GridPane) {
+        grid.children.filterIsInstance<CheckBox>().forEach { it.isSelected = false }
+    }
+
 
     @FXML
     private fun handleDel() {
@@ -172,7 +177,8 @@ class FacilitiesController {
         availabilitiesComboBox.value = null
         capacitySpinner.valueFactory.value = 0
         facIdField.clear()
-//        notice: add grid for species and features
+        clearCheckBox(facSpeciesGrid)
+        clearCheckBox(featureGrid)
     }
 
     @FXML
