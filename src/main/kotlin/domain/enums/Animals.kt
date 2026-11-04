@@ -6,5 +6,7 @@ enum class Animals {
     SQUIRREL,
     RABBIT,
     OWL,
-    
+    DEER,
+    BADGER
+
 }

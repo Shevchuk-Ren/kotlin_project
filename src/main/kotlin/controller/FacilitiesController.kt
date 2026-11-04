@@ -63,6 +63,67 @@ class FacilitiesController {
     private lateinit var facSpeciesGrid: GridPane
 
     @FXML
+    private lateinit var featureGrid: GridPane
+
+    @FXML
+    fun initialize() {
+
+//        prepared values
+        locationComboBox.items.setAll(
+            Locations.entries
+        )
+        typeComboBox.items.setAll(
+            FacilityType.entries
+        )
+        availabilitiesComboBox.items.setAll(
+            Availability.values
+        )
+        capacitySpinner.valueFactory = SpinnerValueFactory.IntegerSpinnerValueFactory(0, 500, 0)
+
+//        prepared values for table
+
+//        add listener for loading to form selected facility
+        facilitiesTable.selectionModel.selectedItemProperty().addListener { _, _, selectedValue ->
+
+            if (selectedValue != null) {
+                loadToForm(selectedValue)
+            }
+        }
+
+    }
+
+    private fun formatCaseReference(id: Int): String {
+        return "Fc-${id.toString().padStart(3, '0')}"
+    }
+
+    private fun showInfo(title: String, message: String) {
+        Alert(Alert.AlertType.INFORMATION).apply {
+            this.title = title
+            headerText = null
+            contentText = message
+        }.showAndWait()
+    }
+
+    private fun showError(title: String, message: String) {
+        Alert(Alert.AlertType.INFORMATION).apply {
+            this.title = title
+            headerText = null
+            contentText = message
+        }.showAndWait()
+    }
+
+    private fun checkAction(title: String, header: String, message: String): Boolean {
+        val confirmation = Alert(Alert.AlertType.CONFIRMATION).apply {
+            this.title = title
+            headerText = header
+            contentText = message
+        }
+
+        return confirmation.showAndWait().filter { it == ButtonType.OK }.isPresent
+    }
+
+
+    @FXML
     private fun handleDel() {
         println("delete")
     }
