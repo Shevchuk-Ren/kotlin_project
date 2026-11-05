@@ -1,17 +1,16 @@
 package controller
 
-import domain.enums.CaseStatus
+import domain.CaseRescue
 import domain.enums.Animals
 import domain.enums.CaseCare
-import domain.CaseRescue
-import repository.RescueCaseRepository
-import service.RescueCaseService
-
-import javafx.fxml.FXML
-import javafx.scene.control.*
-import javafx.collections.FXCollections
+import domain.enums.CaseStatus
 import javafx.beans.property.ReadOnlyObjectWrapper
 import javafx.beans.property.ReadOnlyStringWrapper
+import javafx.collections.FXCollections
+import javafx.fxml.FXML
+import javafx.scene.control.*
+import repository.RescueCaseRepository
+import service.RescueCaseService
 import java.time.LocalDate
 
 class CasesController {
@@ -44,51 +43,52 @@ class CasesController {
 
     @FXML
     private lateinit var caseIdField: TextField
-    
+
     @FXML
     private lateinit var rescueDatePicker: DatePicker
-    
+
     @FXML
     private lateinit var locationField: TextField
-    
+
     @FXML
     private lateinit var speciesComboBox: ComboBox<Animals>
-    
+
     @FXML
     private lateinit var animalCountSpinner: Spinner<Int>
-    
+
     @FXML
     private lateinit var statusComboBox: ComboBox<CaseStatus>
-    
+
     @FXML
     private lateinit var reportedConditionArea: TextArea
-    
+
     @FXML
     private lateinit var assessmentArea: TextArea
-    
+
     @FXML
     private lateinit var requiredCareComboBox: ComboBox<CaseCare>
-    
+
     @FXML
     private lateinit var notesArea: TextArea
-    
+
     @FXML
     private fun initialize() {
         speciesComboBox.items.setAll(
             Animals.entries
         )
-        
+
         speciesComboBox.value = Animals.entries.first()
-        
+
         requiredCareComboBox.items.setAll(
             CaseCare.entries
         )
-        
+
         statusComboBox.items.setAll(
             CaseStatus.entries
         )
-        
-        animalCountSpinner.valueFactory = 
+        statusComboBox.value = CaseStatus.entries.first()
+
+        animalCountSpinner.valueFactory =
             SpinnerValueFactory.IntegerSpinnerValueFactory(
                 1,
                 20,
@@ -96,15 +96,14 @@ class CasesController {
             )
         setupTable()
 
-        casesTable.selectionModel.selectedItemProperty().addListener {
-            _, _, selectedCase ->
+        casesTable.selectionModel.selectedItemProperty().addListener { _, _, selectedCase ->
 
-            if(selectedCase != null) {
+            if (selectedCase != null) {
                 loadCaseToForm(selectedCase)
             }
         }
     }
-    
+
     private fun formatCaseReference(caseId: Int): String {
         return "RC-${caseId.toString().padStart(3, '0')}"
     }
@@ -116,6 +115,7 @@ class CasesController {
             contentText = message
         }.showAndWait()
     }
+
     private fun showError(title: String, message: String) {
         Alert(Alert.AlertType.INFORMATION).apply {
             this.title = title
@@ -123,36 +123,43 @@ class CasesController {
             contentText = message
         }.showAndWait()
     }
+
     private fun checkAction(title: String, header: String, message: String): Boolean {
         val confirmation = Alert(Alert.AlertType.CONFIRMATION).apply {
             this.title = title
             headerText = header
             contentText = message
         }
-        
-        return confirmation.showAndWait().filter { it == ButtonType.OK}.isPresent
+
+        return confirmation.showAndWait().filter { it == ButtonType.OK }.isPresent
     }
 
     private fun setupTable() {
         caseIdColumn.setCellValueFactory { cell ->
-            ReadOnlyStringWrapper(formatCaseReference(cell.value.caseId))}
-        
+            ReadOnlyStringWrapper(formatCaseReference(cell.value.caseId))
+        }
+
         dateColumn.setCellValueFactory { cell ->
-            ReadOnlyStringWrapper(cell.value.reportedDate.toString())}
+            ReadOnlyStringWrapper(cell.value.reportedDate.toString())
+        }
         locationColumn.setCellValueFactory { cell ->
-            ReadOnlyStringWrapper(cell.value.location)}
+            ReadOnlyStringWrapper(cell.value.location)
+        }
         speciesColumn.setCellValueFactory { cell ->
-            ReadOnlyStringWrapper(cell.value.reportedSpecies.toString())}
+            ReadOnlyStringWrapper(cell.value.reportedSpecies.toString())
+        }
         animalCountColumn.setCellValueFactory { cell ->
-            ReadOnlyObjectWrapper(cell.value.animalCount)}
+            ReadOnlyObjectWrapper(cell.value.animalCount)
+        }
         statusColumn.setCellValueFactory { cell ->
-            ReadOnlyStringWrapper(cell.value.status.toString())}
-        
+            ReadOnlyStringWrapper(cell.value.status.toString())
+        }
+
         casesTable.items = caseItems
     }
 
     private fun loadCaseToForm(rescueCase: CaseRescue) {
-        
+
         caseIdField.text = formatCaseReference(rescueCase.caseId)
         rescueDatePicker.value = rescueCase.reportedDate
         locationField.text = rescueCase.location
@@ -164,7 +171,7 @@ class CasesController {
         requiredCareComboBox.value = rescueCase.requiredCare
         notesArea.text = rescueCase.description
     }
-    
+
     @FXML
     private fun handleClear() {
         println("Clear cleacked")
@@ -183,20 +190,25 @@ class CasesController {
 
         caseIdField.clear()
     }
+
     @FXML
     private fun handleDel() {
         println("Delete cleacked")
 
         val selectCase = casesTable.selectionModel.selectedItem
 
-        if(selectCase == null) {
+        if (selectCase == null) {
             showError("No case selected", "Please select case")
             return
         }
 
-        val confirmed = checkAction("Delete Case", "Delete ${formatCaseReference(selectCase.caseId)}?", "Are you sure you want to delete?")
+        val confirmed = checkAction(
+            "Delete Case",
+            "Delete ${formatCaseReference(selectCase.caseId)}?",
+            "Are you sure you want to delete?"
+        )
 
-        if(!confirmed) return
+        if (!confirmed) return
 
         val deleted = service.deleteCaseById(selectCase.caseId)
 
@@ -209,11 +221,9 @@ class CasesController {
             showError("Delete failed", "Rescue Case could not be found")
         }
 
-        
-
-
 
     }
+
     @FXML
     private fun handleSave() {
         try {
@@ -228,7 +238,7 @@ class CasesController {
             println("Save cleacked")
             val selectCase = casesTable.selectionModel.selectedItem
 
-            if(selectCase == null) {
+            if (selectCase == null) {
                 val newRescueCase = service.createCase(
                     reportedDate = date,
                     location = locationField.text,
@@ -239,25 +249,25 @@ class CasesController {
                     requiredCare = care,
                     status = status,
                     description = notesArea.text
-        )
-            caseItems.add(newRescueCase)
+                )
+                caseItems.add(newRescueCase)
 
-            caseIdField.text = formatCaseReference(newRescueCase.caseId)
-            casesTable.selectionModel.select(newRescueCase)
+                caseIdField.text = formatCaseReference(newRescueCase.caseId)
+                casesTable.selectionModel.select(newRescueCase)
 
-            showInfo("Saved", "Rescue Case created successfully")
+                showInfo("Saved", "Rescue Case created successfully")
             } else {
                 val updateCase = service.updateCase(
                     caseId = selectCase.caseId,
-                reportedDate = date,
-                location = locationField.text,
-                species = species,
-                animalCount = animalCountSpinner.value,
-                reportedCondition = reportedConditionArea.text,
-                initialAssessment = assessmentArea.text,
-                requiredCare = care,
-                status = status,
-                description = notesArea.text
+                    reportedDate = date,
+                    location = locationField.text,
+                    species = species,
+                    animalCount = animalCountSpinner.value,
+                    reportedCondition = reportedConditionArea.text,
+                    initialAssessment = assessmentArea.text,
+                    requiredCare = care,
+                    status = status,
+                    description = notesArea.text
                 )
 
                 casesTable.refresh()
@@ -266,14 +276,12 @@ class CasesController {
 
                 showInfo("Updated", "Rescue Case updated successfully")
             }
-     
 
-        
 
         } catch (e: IllegalArgumentException) {
-        showError("Error!", e.message ?: "Invalid Data")
+            showError("Error!", e.message ?: "Invalid Data")
+        }
+
     }
-        
-    } 
 
 }
