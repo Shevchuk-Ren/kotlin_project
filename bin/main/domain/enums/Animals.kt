@@ -3,5 +3,10 @@ package domain.enums
 enum class Animals {
     FOX,
     HEDGEHOG,
-    SQUIRREL
+    SQUIRREL,
+    RABBIT,
+    OWL,
+    DEER,
+    BADGER
+
 }

@@ -1,26 +1,60 @@
 package domain
 
-class Equipment(type: String, locations: Map<String, Int>) {
+import domain.enums.Availability
+import domain.enums.Locations
+import domain.enums.EquipmentType
+
+
+class Equipment(type: EquipmentType, location: Locations, quantity: Int, availability: Availability) {
+    
+    
+    
     val equipmentId: Int = NextEquipmentId++
-    val type: String = type
+    var type: EquipmentType = type
+        private set
+    var location: Locations = location
+        private set
+    var quantity: Int = quantity
+        private set
+    var availability: Availability = availability
+        private set
     
-    private val availableLocations = locations.toMutableMap()
+    // private val availableLocations = locations.toMutableMap()
     
+    init{
+        require(quantity >= 0) {
+            "Quantity must be greater than -1"
+        }
+    }
     
     companion object {
         private var NextEquipmentId = 1
     }
-    fun getAvailableLocations(): Set<String> =
-        availableLocations.filterValues {it > 0}.keys
-    
-    fun getQuantity(location: String): Int {
-        return availableLocations[location] ?: 0
+    fun updateDetails(
+        newType: EquipmentType,
+        newLocation: Locations,
+        newQuantity: Int,
+        newAvailability: Availability
+    ) {
+        require(newQuantity >= 0) {
+            "Quantity must be greater than -1"
+        }
+        type = newType
+        location = newLocation
+        quantity = newQuantity
+        availability = newAvailability
     }
+    // fun getAvailableLocations(): Set<String> =
+    //     availableLocations.filterValues {it > 0}.keys
     
-    fun getTotalQuantity(): Int {
-        return availableLocations.values.sum()
-    }
-    fun isAvailableLocation(location: String): Boolean {
-        return (availableLocations[location] ?: 0) > 0
-    }  
+    // fun getQuantity(location: String): Int {
+    //     return availableLocations[location] ?: 0
+    // }
+    
+    // fun getTotalQuantity(): Int {
+    //     return availableLocations.values.sum()
+    // }
+    // fun isAvailableLocation(location: String): Boolean {
+    //     return (availableLocations[location] ?: 0) > 0
+    // }
 }

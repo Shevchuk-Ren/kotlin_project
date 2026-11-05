@@ -21,17 +21,17 @@
           </Tab>
           <Tab text="Facilities">
             <content>
-              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+             <fx:include source="FacilitiesView.fxml"/>
             </content>
           </Tab>
             <Tab text="Equipment">
                <content>
-                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+                 <fx:include source="EquipmentView.fxml"/>
                </content>
             </Tab>
             <Tab text="Staff">
                <content>
-                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+                  <fx:include source="StaffView.fxml"/>
                </content>
             </Tab>
         </tabs>
