@@ -120,4 +120,10 @@ Enclosure Maintenance
 First Aid - aid
 Rehabilitation
 
+## Ideas for optimization
 
+Viktoriia:
+Task (b)
+
+- Add confirmation to edit button
+- Add search field

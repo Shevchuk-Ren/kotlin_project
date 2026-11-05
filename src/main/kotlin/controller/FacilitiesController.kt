@@ -78,6 +78,8 @@ class FacilitiesController {
         availabilitiesComboBox.items.setAll(
             Availability.entries
         )
+        availabilitiesComboBox.value = Availability.entries.first()
+
         capacitySpinner.valueFactory = SpinnerValueFactory.IntegerSpinnerValueFactory(0, 500, 0)
 
 //        prepared values for table
@@ -219,7 +221,7 @@ class FacilitiesController {
         locationComboBox.value = null
         facNameField.clear()
         typeComboBox.value = null
-        availabilitiesComboBox.value = null
+        availabilitiesComboBox.value = Availability.entries.first()
         capacitySpinner.valueFactory.value = 0
         facIdField.clear()
         clearCheckBox(facSpeciesGrid)

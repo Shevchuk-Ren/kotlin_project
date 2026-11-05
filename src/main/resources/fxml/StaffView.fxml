@@ -69,19 +69,23 @@
                                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
                                     </rowConstraints>
                                     <children>
-                                        <CheckBox fx:id="maintCheckBox" mnemonicParsing="false"
+                                        <CheckBox userData="MAINTENANCE" fx:id="maintCheckBox" mnemonicParsing="false"
                                                   text="Enclosure Maintenance" GridPane.rowIndex="2"/>
-                                        <CheckBox fx:id="handlingCheckBox" mnemonicParsing="false"
+                                        <CheckBox userData="HANDLING" fx:id="handlingCheckBox" mnemonicParsing="false"
                                                   text="Wildlife Handling"/>
-                                        <CheckBox fx:id="feedingCheckBox" mnemonicParsing="false" text="Animal Feeding"
+                                        <CheckBox userData="FEEDING" fx:id="feedingCheckBox" mnemonicParsing="false"
+                                                  text="Animal Feeding"
                                                   GridPane.rowIndex="1"/>
-                                        <CheckBox fx:id="veterinaryCheckBox" mnemonicParsing="false"
+                                        <CheckBox userData="MEDICINE" fx:id="veterinaryCheckBox" mnemonicParsing="false"
                                                   text="Veterinary Medicine" GridPane.columnIndex="1"/>
-                                        <CheckBox fx:id="transportCheckBox" mnemonicParsing="false" text="Transport"
+                                        <CheckBox userData="TRANSPORT" fx:id="transportCheckBox" mnemonicParsing="false"
+                                                  text="Transport"
                                                   GridPane.columnIndex="1" GridPane.rowIndex="1"/>
-                                        <CheckBox fx:id="rehabilitatioCheckBox" mnemonicParsing="false"
+                                        <CheckBox userData="REHABILITATION" fx:id="rehabilitatioCheckBox"
+                                                  mnemonicParsing="false"
                                                   text="Rehabilitation" GridPane.columnIndex="2"/>
-                                        <CheckBox fx:id="aidCheckBox" mnemonicParsing="false" text="First Aid"
+                                        <CheckBox userData="AID" fx:id="aidCheckBox" mnemonicParsing="false"
+                                                  text="First Aid"
                                                   GridPane.columnIndex="1" GridPane.rowIndex="2"/>
                                     </children>
                                     <padding>
