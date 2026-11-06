@@ -7,7 +7,7 @@ import domain.enums.FacilityFeature
 import domain.enums.FacilityType
 import domain.enums.StaffSkills
 
-class CareActivity(
+class CareResources(
     requirements: Set<CaseCare>,
     rehabilitationCase: String? = "",
     staffSkills: Set<StaffSkills>?,
