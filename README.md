@@ -120,6 +120,43 @@ Enclosure Maintenance
 First Aid - aid
 Rehabilitation
 
+## Animals View
+
+## table
+animalsCareTable - table name
+
+animalIdColumn - ID
+rescueIdColumn - Rescue Case
+speciesColumn - species
+statusColumn - status
+
+## main grid
+animalIdField - id
+caseCombobox - resque case
+speciesComboBox - species
+sexComboBox - sex
+conditionComboBox - condition
+requirementsGrid - Care requirements
+rehCaseTextArea - Rehabilitation Case
+staffSkillsGrid - staff skills
+equipmentGrid - Equipment
+featureGrid - Facilities Feature
+typeComboBox - Facility Type
+statusComboBox - Rehabilitation Status
+assignedFacComboBox - Assigned Facility
+facilityColumn - Facility Type
+
+### Equipment Type
+TRANSPORT - Transport Cage
+INCUBATOR -Incubator
+PROTECTIVE - Protective Equipment
+EXAMINATION - Examination Kit
+AID - First Aid Kit
+HEATING - Heating Pad
+SURGICAL - Surgical Kit
+FEEDING - Feeding Equipment
+SCALE - Weighing Scale
+
 ## Ideas for optimization
 
 Viktoriia:
