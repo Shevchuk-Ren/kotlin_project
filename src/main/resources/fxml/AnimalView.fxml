@@ -100,15 +100,15 @@
                                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                     </rowConstraints>
                                     <children>
-                                        <CheckBox userData="" mnemonicParsing="false" text="Protective Equipment" userData="BADGER" GridPane.rowIndex="2" />
-                                        <CheckBox userData="" mnemonicParsing="false" text="Transport Cage" userData="FOX" />
-                                        <CheckBox userData="" mnemonicParsing="false" text="Incubator" userData="SQUIRREL" GridPane.rowIndex="1" />
-                                        <CheckBox userData="" mnemonicParsing="false" text="Examination Kit" userData="HEDGEHOG" GridPane.columnIndex="1" />
-                                        <CheckBox userData="" mnemonicParsing="false" text="First Aid Kit" userData="OWL" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                        <CheckBox userData="" mnemonicParsing="false" text="Surgical Kit" userData="RABBIT" GridPane.columnIndex="2" />
-                                        <CheckBox userData="" mnemonicParsing="false" text="Feeding Equipment" userData="DEER" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                              <CheckBox mnemonicParsing="false" text="Heating Pad" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                              <CheckBox mnemonicParsing="false" text="Weighing Scale" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                                        <CheckBox userData="PROTECTIVE" mnemonicParsing="false" text="Protective Equipment" GridPane.rowIndex="2" />
+                                        <CheckBox userData="TRANSPORT" mnemonicParsing="false" text="Transport Cage" />
+                                        <CheckBox userData="INCUBATOR" mnemonicParsing="false" text="Incubator" GridPane.rowIndex="1" />
+                                        <CheckBox userData="EXAMINATION" mnemonicParsing="false" text="Examination Kit" GridPane.columnIndex="1" />
+                                        <CheckBox userData="AID" mnemonicParsing="false" text="First Aid Kit" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                        <CheckBox userData="SURGICAL" mnemonicParsing="false" text="Surgical Kit" GridPane.columnIndex="2" />
+                                        <CheckBox userData="FEEDING" mnemonicParsing="false" text="Feeding Equipment" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                              <CheckBox userData="HEATING" mnemonicParsing="false" text="Heating Pad" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <CheckBox userData="SCALE" mnemonicParsing="false" text="Weighing Scale" GridPane.columnIndex="2" GridPane.rowIndex="2" />
                                     </children>
                                     <padding>
                                         <Insets bottom="8.0" top="8.0" />
@@ -132,15 +132,15 @@
                                         <Insets bottom="8.0" top="8.0" />
                                     </padding>
                                     <children>
-                                        <CheckBox userData="" mnemonicParsing="false" text="Temperature Control" userData="TEMPERATURE_CONTROL" GridPane.rowIndex="1" />
-                                        <CheckBox userData="" mnemonicParsing="false" text="Medical Treatment" userData="MEDICAL_TREATMENT" />
-                                        <CheckBox userData="" mnemonicParsing="false" text="Quarantine" userData="QUARANTINE" GridPane.rowIndex="2" />
-                                        <CheckBox userData="" mnemonicParsing="false" text="Outdoor Access" userData="OUTDOOR_ACCESS" GridPane.columnIndex="1" />
-                                        <CheckBox userData="" mnemonicParsing="false" text="Flight Space" userData="FLIGHT_SPACE" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                        <CheckBox userData="" mnemonicParsing="false" text="Heating" userData="HEATING" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                                        <CheckBox userData="" mnemonicParsing="false" text="Water Access" userData="WATER_ACCESS" GridPane.columnIndex="2" />
-                                        <CheckBox userData="" mnemonicParsing="false" text="Surgery" userData="SURGERY" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                                        <CheckBox userData="" mnemonicParsing="false" text="Rehabilitation" userData="REHABILITATION" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                                        <CheckBox mnemonicParsing="false" text="Temperature Control" userData="TEMPERATURE_CONTROL" GridPane.rowIndex="1" />
+                                        <CheckBox mnemonicParsing="false" text="Medical Treatment" userData="MEDICAL_TREATMENT" />
+                                        <CheckBox mnemonicParsing="false" text="Quarantine" userData="QUARANTINE" GridPane.rowIndex="2" />
+                                        <CheckBox mnemonicParsing="false" text="Outdoor Access" userData="OUTDOOR_ACCESS" GridPane.columnIndex="1" />
+                                        <CheckBox mnemonicParsing="false" text="Flight Space" userData="FLIGHT_SPACE" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                        <CheckBox mnemonicParsing="false" text="Heating" userData="HEATING" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                        <CheckBox mnemonicParsing="false" text="Water Access" userData="WATER_ACCESS" GridPane.columnIndex="2" />
+                                        <CheckBox mnemonicParsing="false" text="Surgery" userData="SURGERY" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                        <CheckBox mnemonicParsing="false" text="Rehabilitation" userData="REHABILITATION" GridPane.columnIndex="2" GridPane.rowIndex="2" />
                                     </children>
                                 </GridPane>
                         <ComboBox fx:id="caseCombobox" maxWidth="1.7976931348623157E308" GridPane.columnIndex="3" GridPane.rowIndex="2" />
@@ -167,13 +167,13 @@
                                  <padding>
                                     <Insets bottom="8.0" top="8.0" />
                                  </padding></CheckBox>
-                              <CheckBox userData="" mnemonicParsing="false" text="Medication" GridPane.rowIndex="2" />
-                              <CheckBox userData="" mnemonicParsing="false" text="Wound Care" GridPane.columnIndex="1" />
-                              <CheckBox userData="" mnemonicParsing="false" text="Health Monitoring" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                              <CheckBox userData="" mnemonicParsing="false" text="Rehabilitation" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                              <CheckBox userData="" mnemonicParsing="false" text="Feeding Assistance" GridPane.columnIndex="2" />
-                              <CheckBox userData="" mnemonicParsing="false" text="Hydration" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                              <CheckBox userData="" mnemonicParsing="false" text="Quarantine Care" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                              <CheckBox userData="MEDICATION" mnemonicParsing="false" text="Medication" GridPane.rowIndex="2" />
+                              <CheckBox userData="WOUND_CARE" mnemonicParsing="false" text="Wound Care" GridPane.columnIndex="1" />
+                              <CheckBox userData="MONITORING" mnemonicParsing="false" text="Health Monitoring" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <CheckBox userData="REHABILITATION" mnemonicParsing="false" text="Rehabilitation" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <CheckBox userData="FEEDING" mnemonicParsing="false" text="Feeding Assistance" GridPane.columnIndex="2" />
+                              <CheckBox userData="HYDRATION" mnemonicParsing="false" text="Hydration" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                              <CheckBox userData="QUARANTINE" mnemonicParsing="false" text="Quarantine Care" GridPane.columnIndex="2" GridPane.rowIndex="2" />
                            </children>
                         </GridPane>
                         <GridPane fx:id="staffSkillsGrid" hgap="25.0" vgap="15.0" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.hgrow="ALWAYS" GridPane.rowIndex="8">
@@ -194,13 +194,13 @@
                               <Insets />
                            </GridPane.margin>
                            <children>
-                                        <CheckBox userData="" fx:id="maintCheckBox" mnemonicParsing="false" text="Enclosure Maintenance" userData="MAINTENANCE" GridPane.rowIndex="2" />
-                                        <CheckBox userData="" fx:id="handlingCheckBox" mnemonicParsing="false" text="Wildlife Handling" userData="HANDLING" />
-                                        <CheckBox userData="" fx:id="feedingCheckBox" mnemonicParsing="false" text="Animal Feeding" userData="FEEDING" GridPane.rowIndex="1" />
-                                        <CheckBox userData="" fx:id="veterinaryCheckBox" mnemonicParsing="false" text="Veterinary Medicine" userData="MEDICINE" GridPane.columnIndex="1" />
-                                        <CheckBox userData="" fx:id="transportCheckBox" mnemonicParsing="false" text="Transport" userData="TRANSPORT" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                        <CheckBox userData="" fx:id="rehabilitatioCheckBox" mnemonicParsing="false" text="Rehabilitation" userData="REHABILITATION" GridPane.columnIndex="2" />
-                                        <CheckBox userData="" fx:id="aidCheckBox" mnemonicParsing="false" text="First Aid" userData="AID" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                        <CheckBox fx:id="maintCheckBox" mnemonicParsing="false" text="Enclosure Maintenance" userData="MAINTENANCE" GridPane.rowIndex="2" />
+                                        <CheckBox fx:id="handlingCheckBox" mnemonicParsing="false" text="Wildlife Handling" userData="HANDLING" />
+                                        <CheckBox fx:id="feedingCheckBox" mnemonicParsing="false" text="Animal Feeding" userData="FEEDING" GridPane.rowIndex="1" />
+                                        <CheckBox fx:id="veterinaryCheckBox" mnemonicParsing="false" text="Veterinary Medicine" userData="MEDICINE" GridPane.columnIndex="1" />
+                                        <CheckBox fx:id="transportCheckBox" mnemonicParsing="false" text="Transport" userData="TRANSPORT" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                        <CheckBox fx:id="rehabilitatioCheckBox" mnemonicParsing="false" text="Rehabilitation" userData="REHABILITATION" GridPane.columnIndex="2" />
+                                        <CheckBox fx:id="aidCheckBox" mnemonicParsing="false" text="First Aid" userData="AID" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                                     </children>
                         </GridPane>
                         <Label text="Rehabitation case" GridPane.rowIndex="7" />
