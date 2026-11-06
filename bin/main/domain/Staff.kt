@@ -1,14 +1,34 @@
 package domain
 
-class Staff(name: String, role: String, skills: Set<String>) {
+import domain.enums.Availability
+import domain.enums.StaffRole
+import domain.enums.StaffSkills
+
+class Staff(name: String, role: StaffRole, availability: Availability, skills: Set<StaffSkills>) {
     val staffId: Int = NextStaffId++
-        
-    var role: String = role
+
+    var name: String = name
         private set
-        
-    private val setOfSkills = skills.toMutableSet()
-    
+    var role: StaffRole = role
+        private set
+    var availability: Availability = availability
+        private set
+    var skills: Set<StaffSkills> = skills
+        private set
+
     companion object {
         private var NextStaffId = 1
+    }
+
+    fun updateDetails(
+        newName: String,
+        newRole: StaffRole,
+        newAvailability: Availability,
+        newSkills: Set<StaffSkills>,
+    ) {
+        name = newName
+        role = newRole
+        availability = newAvailability
+        skills = newSkills
     }
 }
