@@ -18,8 +18,8 @@ class CareResourcesService(private val repository: CareResourcesRepository) {
         staffSkills: Set<StaffSkills>,
         equipment: Set<EquipmentType>,
         features: Set<FacilityFeature>,
-        facilityType: FacilityType?,
-        status: CaseStatus?,
+        facilityType: FacilityType,
+        status: CaseStatus,
         assignedFacility: String?
     ): CareResources {
         

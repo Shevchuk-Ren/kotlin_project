@@ -11,12 +11,12 @@ class CareResources(
     animalId: Int,
     requirements: Set<CaseCare>,
     rehabilitationCase: String? = "",
-    staffSkills: Set<StaffSkills>,
-    equipment: Set<EquipmentType>,
-    features: Set<FacilityFeature>,
-    facilityType: FacilityType?,
-    status: CaseStatus?,
-    assignedFacility: String?) {
+    staffSkills: Set<StaffSkills>? = emptySet(),
+    equipment: Set<EquipmentType>? = emptySet(),
+    features: Set<FacilityFeature>? = emptySet(),
+    facilityType: FacilityType,
+    status: CaseStatus,
+    assignedFacility: String? = "") {
         val rehabId: Int = nextRehabId++
         var requirements: Set<CaseCare>? = requirements
             private set

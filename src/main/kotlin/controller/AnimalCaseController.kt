@@ -7,7 +7,10 @@ import domain.enums.AnimalStatus
 import domain.enums.Animals
 import domain.enums.CaseCare
 import domain.enums.CaseStatus
+import domain.enums.EquipmentType
+import domain.enums.FacilityFeature
 import domain.enums.FacilityType
+import domain.enums.StaffSkills
 import javafx.beans.property.ReadOnlyObjectWrapper
 import javafx.beans.property.ReadOnlyStringWrapper
 import javafx.collections.FXCollections
@@ -30,6 +33,7 @@ class AnimalCaseController(
     
     private val animalCareItems = FXCollections.observableArrayList<AnimalCareRow>()
 
+    
     // table
     @FXML
     private lateinit var animalsCareTable: TableView<AnimalCareRow>
@@ -80,9 +84,7 @@ class AnimalCaseController(
     
     @FXML
     fun initialize() {
-        // caseCombobox.items.setAll(
-            
-        // )
+        loadRescueCases()
         speciesComboBox.items.setAll(
             Animals.entries
         )
@@ -112,6 +114,9 @@ class AnimalCaseController(
             if (selectedValue != null) {
                 loadToForm(selectedValue)
             }
+        }
+        caseCombobox.setOnShowing{
+                loadRescueCases()
         }
     }
     private fun formatReference(id: Int): String {
@@ -165,6 +170,18 @@ class AnimalCaseController(
         animalsCareTable.items = animalCareItems
     }
     
+    private fun loadRescueCases() {
+        val selectId = caseCombobox.value
+        
+        
+        val casesId = orchestrator.getCasesId()
+        
+        caseCombobox.items.setAll(
+            casesId
+        )
+        caseCombobox.value = selectId?.takeIf{ it in casesId}
+    }
+    
     private fun loadToForm(animalCase: AnimalCareRow) {
         
         animalIdField.text = formatReference(animalCase.animal.animalId)
@@ -181,6 +198,8 @@ class AnimalCaseController(
         statusComboBox.value = animalCase.resources.status
         assignedFacComboBox.value = animalCase.resources.assignedFacility
     }
+    
+    
     
     private fun clearCheckBox(grid: GridPane) {
         grid.children.filterIsInstance<CheckBox>().forEach { it.isSelected = false }
@@ -211,11 +230,30 @@ class AnimalCaseController(
     private fun handleSave() {
         println("save")
         try {
-            println(orchestrator.getCaseIdList())
-            // val selectAnimalCase = animalsCareTable.selectionModel.selectedItem
-            // if (selectAnimalCase == null) {
-            //     println("h")
-            // }
+            val selectAnimalCase = animalsCareTable.selectionModel.selectedItem
+            
+            if (selectAnimalCase == null) {
+                val newAnimalCase = orchestrator.createAnimalCase(
+                    caseId = caseCombobox.value,
+                    species = speciesComboBox.value,
+                    sex = sexComboBox.value,
+                    condition = conditionComboBox.value,
+                    requirements = getSelectedCheckboxes<CaseCare>(requirementsGrid),
+                    rehabilitationCase = rehCaseTextArea.text,
+                    staffSkills = getSelectedCheckboxes<StaffSkills>(staffSkillsGrid),
+                    equipment = getSelectedCheckboxes<EquipmentType>(equipmentGrid),
+                    features = getSelectedCheckboxes<FacilityFeature>(featureGrid),
+                    facilityType = typeComboBox.value,
+                    status = statusComboBox.value,
+                    assignedFacility = assignedFacComboBox.value
+                    
+                )
+                animalCareItems.add(newAnimalCase)
+                
+                animalIdField.text = formatReference(newAnimalCase.animal.animalId)
+                animalsCareTable.selectionModel.select(newAnimalCase)
+            }
+            
                 
             
         } catch(e: IllegalArgumentException) {

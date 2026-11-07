@@ -34,7 +34,7 @@
                   <fx:include source="StaffView.fxml"/>
                </content>
             </Tab>
-            <Tab text="Animals">
+            <Tab text="Animals" fx:id="animalAdmTab">
                <content>
                   <fx:include source="AnimalView.fxml"/>
                </content>
