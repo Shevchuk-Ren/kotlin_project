@@ -10,6 +10,8 @@ class Animal(
              condition: AnimalStatus, 
              rehabitationCaseId: Int?) {
     val animalId: Int = nextAnimalId++
+    var caseId: Int = caseId
+    private set
     var species: Animals = species
     private set
     var sex: AnimalSex = sex
@@ -29,12 +31,13 @@ class Animal(
     }
     
     fun updateDetails(
+        newCaseId: Int,
         newSpecies: Animals,
         newSex: AnimalSex, 
         newCondition: AnimalStatus,
         newRehabitationCaseId: Int?
     ) {
-        
+        caseId = newCaseId
         species = newSpecies
         sex  = newSex
         condition = newCondition
