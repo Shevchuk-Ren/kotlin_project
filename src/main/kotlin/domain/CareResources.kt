@@ -8,6 +8,7 @@ import domain.enums.FacilityType
 import domain.enums.StaffSkills
 
 class CareResources(
+    animalId: Int,
     requirements: Set<CaseCare>,
     rehabilitationCase: String? = "",
     staffSkills: Set<StaffSkills>?,
@@ -32,6 +33,8 @@ class CareResources(
         var status: CaseStatus? = status
             private set
         var assignedFacility: String? = assignedFacility
+            private set
+        var animalId: Int = animalId
             private set
         
         companion object {
