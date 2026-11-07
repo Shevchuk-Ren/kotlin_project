@@ -8,15 +8,13 @@ class Animal(
     species: Animals, 
              sex: AnimalSex, 
              condition: AnimalStatus, 
-             rehabitationCaseId: Int?) {
+             ) {
     val animalId: Int = nextAnimalId++
     var caseId: Int = caseId
     private set
     var species: Animals = species
     private set
     var sex: AnimalSex = sex
-    private set
-    var rehabitationCaseId: Int? = rehabitationCaseId
     private set
         
     var condition: AnimalStatus = condition
@@ -41,10 +39,6 @@ class Animal(
         species = newSpecies
         sex  = newSex
         condition = newCondition
-        require(rehabitationCaseId == null || rehabitationCaseId == newRehabitationCaseId) {
-            "Animal to already assigned to another rehabilitation case "
-        }
-        rehabitationCaseId = newRehabitationCaseId
     }
         
 }
