@@ -19,8 +19,7 @@ class AnimalService(private val repository: AnimalRepository) {
             caseId = caseId,
             species = species,
             sex = sex,
-            condition = condition, 
-            rehabitationCaseId = rehabitationCaseId
+            condition = condition
         )
 
 

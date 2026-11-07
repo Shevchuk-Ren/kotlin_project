@@ -12,6 +12,7 @@ import kotlin.math.asin
 
 class CareResourcesService(private val repository: CareResourcesRepository) {
     fun createResources(
+        animalId: Int,
         requirements: Set<CaseCare>,
         rehabilitationCase: String? = "",
         staffSkills: Set<StaffSkills>?,
@@ -23,6 +24,7 @@ class CareResourcesService(private val repository: CareResourcesRepository) {
     ): CareResources {
         
         val addResources = CareResources(
+        animalId = animalId,
         requirements = requirements,
         rehabilitationCase = rehabilitationCase,
         staffSkills = staffSkills,
