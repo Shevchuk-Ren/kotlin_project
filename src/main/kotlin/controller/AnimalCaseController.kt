@@ -5,6 +5,7 @@ import domain.CareResources
 import domain.enums.AnimalSex
 import domain.enums.AnimalStatus
 import domain.enums.Animals
+import domain.enums.CaseCare
 import domain.enums.CaseStatus
 import domain.enums.FacilityType
 import javafx.beans.property.ReadOnlyObjectWrapper
@@ -14,11 +15,18 @@ import javafx.fxml.FXML
 import javafx.scene.control.*
 import javafx.scene.layout.GridPane
 import model.AnimalCareRow
+import orchestrator.AnimalCaseOrchestrator
 import repository.RescueCaseRepository
+import service.AnimalService
+import service.CareResourcesService
+import service.FacilityService
 import service.RescueCaseService
 import java.time.LocalDate
 
-class AnimalCaseController {
+class AnimalCaseController(
+    private val orchestrator: AnimalCaseOrchestrator
+) {
+    
     
     private val animalCareItems = FXCollections.observableArrayList<AnimalCareRow>()
 
@@ -70,16 +78,152 @@ class AnimalCaseController {
     @FXML
     private lateinit var assignedFacComboBox: ComboBox<String?>
     
+    @FXML
+    fun initialize() {
+        // caseCombobox.items.setAll(
+            
+        // )
+        speciesComboBox.items.setAll(
+            Animals.entries
+        )
+        conditionComboBox.items.setAll(
+            AnimalStatus.entries
+        )
+        typeComboBox.items.setAll(
+            FacilityType.entries
+        )
+        statusComboBox.items.setAll(
+            CaseStatus.entries
+        )
+        sexComboBox.items.setAll(
+            AnimalSex.entries
+        )
+        statusComboBox.value = CaseStatus.entries.first()
+        
+        // assignedFacComboBox.items.setAll(
+        //     CaseStatus.entries
+        // )
+
+        // setupTable()
+
+//        listener
+        animalsCareTable.selectionModel.selectedItemProperty().addListener { _, _, selectedValue ->
+
+            if (selectedValue != null) {
+                loadToForm(selectedValue)
+            }
+        }
+    }
+    private fun formatReference(id: Int): String {
+        return "AC-${id.toString().padStart(3, '0')}"
+    }
+
+    private fun showInfo(title: String, message: String) {
+        Alert(Alert.AlertType.INFORMATION).apply {
+            this.title = title
+            headerText = null
+            contentText = message
+        }.showAndWait()
+    }
+
+    private fun showError(title: String, message: String) {
+        Alert(Alert.AlertType.INFORMATION).apply {
+            this.title = title
+            headerText = null
+            contentText = message
+        }.showAndWait()
+    }
+
+    private fun checkAction(title: String, header: String, message: String): Boolean {
+        val confirmation = Alert(Alert.AlertType.CONFIRMATION).apply {
+            this.title = title
+            headerText = header
+            contentText = message
+        }
+
+        return confirmation.showAndWait().filter { it == ButtonType.OK }.isPresent
+    }
     
+    private fun setupTable() {
+        animalIdColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(formatReference(cell.value.animal.animalId))
+        }
+
+        rescueIdColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(cell.value.animal.caseId.toString())
+        }
+        speciesColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(cell.value.animal.species.toString())
+        }
+
+        statusColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(cell.value.resources.status.toString())
+        }
+        facilityColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(cell.value.resources.assignedFacility?: "-")
+        }
+        animalsCareTable.items = animalCareItems
+    }
     
+    private fun loadToForm(animalCase: AnimalCareRow) {
+        
+        animalIdField.text = formatReference(animalCase.animal.animalId)
+        caseCombobox.value = animalCase.animal.caseId
+        speciesComboBox.value = animalCase.animal.species
+        sexComboBox.value = animalCase.animal.sex
+        conditionComboBox.value = animalCase.animal.condition
+        loadCheckBox(requirementsGrid, animalCase.resources.requirements?: emptySet())
+        rehCaseTextArea.text = animalCase.resources.rehabilitationCase
+        loadCheckBox(staffSkillsGrid, animalCase.resources.staffSkills?: emptySet())
+        loadCheckBox(equipmentGrid, animalCase.resources.equipment?: emptySet())
+        loadCheckBox(featureGrid, animalCase.resources.features?: emptySet())
+        typeComboBox.value = animalCase.resources.facilityType
+        statusComboBox.value = animalCase.resources.status
+        assignedFacComboBox.value = animalCase.resources.assignedFacility
+    }
     
-    
-    
+    private fun clearCheckBox(grid: GridPane) {
+        grid.children.filterIsInstance<CheckBox>().forEach { it.isSelected = false }
+    }
+
+    //    generics
+    private inline fun <reified T : Enum<T>> getSelectedCheckboxes(
+        grid: GridPane
+    ): Set<T> {
+        val item = grid.children
+            .filterIsInstance<CheckBox>()
+            .filter { it.isSelected }
+            .map { enumValueOf<T>(it.userData as String) }
+            .toSet()
+        println(item)
+        return item
+    }
+
+    private fun <T : Enum<T>> loadCheckBox(grid: GridPane, values: Set<T>) {
+        val selectedValues = values.map { it.name }.toSet()
+        grid.children.filterIsInstance<CheckBox>().forEach { checkbox ->
+            checkbox.isSelected = checkbox.userData in selectedValues
+        }
+    }
     
     
     @FXML
     private fun handleSave() {
         println("save")
+        try {
+            println(orchestrator.getCaseIdList())
+            // val selectAnimalCase = animalsCareTable.selectionModel.selectedItem
+            // if (selectAnimalCase == null) {
+            //     println("h")
+            // }
+                
+            
+        } catch(e: IllegalArgumentException) {
+            
+        }
+        
+        
+        
     }
     @FXML
     private fun handleDel() {

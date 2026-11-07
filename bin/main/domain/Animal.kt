@@ -1,22 +1,24 @@
 package domain
+import domain.enums.Animals
 import domain.enums.AnimalSex
 import domain.enums.AnimalStatus
 
-class Animal(species: String, 
+class Animal(
+    caseId: Int,
+    species: Animals, 
              sex: AnimalSex, 
              condition: AnimalStatus, 
-             requiredCare: String,
-             assessment: String = "") {
+             ) {
     val animalId: Int = nextAnimalId++
-    val species: String = species
-    val sex: AnimalSex = sex
+    var caseId: Int = caseId
+    private set
+    var species: Animals = species
+    private set
+    var sex: AnimalSex = sex
+    private set
         
     var condition: AnimalStatus = condition
         private set
-        
-    var requiredCare: String = requiredCare
-    
-    var assesment: String = assessment
     
     companion object {
         private var nextAnimalId = 1
@@ -26,11 +28,17 @@ class Animal(species: String,
          condition = changeCond
     }
     
-    fun updateRequiredCare(changeCare: String) {
-        requiredCare = changeCare
+    fun updateDetails(
+        newCaseId: Int,
+        newSpecies: Animals,
+        newSex: AnimalSex, 
+        newCondition: AnimalStatus,
+        newRehabitationCaseId: Int?
+    ) {
+        caseId = newCaseId
+        species = newSpecies
+        sex  = newSex
+        condition = newCondition
     }
-    
-    fun updateAssesment(changeAssesment: String) {
-        assesment = changeAssesment
-    }
+        
 }

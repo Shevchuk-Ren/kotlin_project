@@ -15,9 +15,9 @@ class CareResourcesService(private val repository: CareResourcesRepository) {
         animalId: Int,
         requirements: Set<CaseCare>,
         rehabilitationCase: String? = "",
-        staffSkills: Set<StaffSkills>?,
-        equipment: Set<EquipmentType>?,
-        features: Set<FacilityFeature>?,
+        staffSkills: Set<StaffSkills>,
+        equipment: Set<EquipmentType>,
+        features: Set<FacilityFeature>,
         facilityType: FacilityType?,
         status: CaseStatus?,
         assignedFacility: String?
@@ -54,11 +54,11 @@ class CareResourcesService(private val repository: CareResourcesRepository) {
         rehabId: Int,
         requirements: Set<CaseCare>,
         rehabilitationCase: String? = "",
-        staffSkills: Set<StaffSkills>?,
-        equipment: Set<EquipmentType>?,
-        features: Set<FacilityFeature>?,
-        facilityType: FacilityType?,
-        status: CaseStatus?,
+        staffSkills: Set<StaffSkills>,
+        equipment: Set<EquipmentType>,
+        features: Set<FacilityFeature>,
+        facilityType: FacilityType,
+        status: CaseStatus,
         assignedFacility: String?): CareResources {
             val editResources = repository.findById(rehabId) ?: throw IllegalArgumentException("Equipment $rehabId not found")
 

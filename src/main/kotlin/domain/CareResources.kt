@@ -11,9 +11,9 @@ class CareResources(
     animalId: Int,
     requirements: Set<CaseCare>,
     rehabilitationCase: String? = "",
-    staffSkills: Set<StaffSkills>?,
-    equipment: Set<EquipmentType>?,
-    features: Set<FacilityFeature>?,
+    staffSkills: Set<StaffSkills>,
+    equipment: Set<EquipmentType>,
+    features: Set<FacilityFeature>,
     facilityType: FacilityType?,
     status: CaseStatus?,
     assignedFacility: String?) {
@@ -44,11 +44,11 @@ class CareResources(
         fun updateDetails(
             newRequirements: Set<CaseCare>,
             newRehabilitationCase: String? = "",
-            newStaffSkills: Set<StaffSkills>?,
-            newEquipment: Set<EquipmentType>?,
-            newFeatures: Set<FacilityFeature>?,
-            newFacilityType: FacilityType?,
-            newStatus: CaseStatus?,
+            newStaffSkills: Set<StaffSkills>,
+            newEquipment: Set<EquipmentType>,
+            newFeatures: Set<FacilityFeature>,
+            newFacilityType: FacilityType,
+            newStatus: CaseStatus,
             newAssignedFacility: String?
     ) {
         requirements = newRequirements
