@@ -9,8 +9,7 @@ enum class EquipmentType(val displayName: String) {
     HEATING("Heating Pad"),
     SURGICAL("Surgical Kit"),
     FEEDING("Feeding Equipment"),
-    SCALE("Weighing Scale"),
-    PTOTECTIVE("Protective Equipment");
-
+    SCALE("Weighing Scale");
+    
     override fun toString(): String = displayName
 }
