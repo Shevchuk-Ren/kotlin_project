@@ -20,7 +20,7 @@ class CareResourcesService(private val repository: CareResourcesRepository) {
         features: Set<FacilityFeature>,
         facilityType: FacilityType?,
         status: CaseStatus,
-        assignedFacility: String?
+        assignedFacility: Int?
     ): CareResources {
         
         val addResources = CareResources(
@@ -62,7 +62,7 @@ class CareResourcesService(private val repository: CareResourcesRepository) {
         features: Set<FacilityFeature>,
         facilityType: FacilityType,
         status: CaseStatus,
-        assignedFacility: String?): CareResources {
+        assignedFacility: Int?): CareResources {
             val editResources = repository.findById(rehabId) ?: throw IllegalArgumentException("Equipment $rehabId not found")
 
             editResources.updateDetails(
