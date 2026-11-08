@@ -14,7 +14,7 @@ class CareResources(
     staffSkills: Set<StaffSkills>? = emptySet(),
     equipment: Set<EquipmentType>? = emptySet(),
     features: Set<FacilityFeature>? = emptySet(),
-    facilityType: FacilityType,
+    facilityType: FacilityType?,
     status: CaseStatus,
     assignedFacility: String? = "") {
         val rehabId: Int = nextRehabId++

@@ -18,7 +18,7 @@ class CareResourcesService(private val repository: CareResourcesRepository) {
         staffSkills: Set<StaffSkills>,
         equipment: Set<EquipmentType>,
         features: Set<FacilityFeature>,
-        facilityType: FacilityType,
+        facilityType: FacilityType?,
         status: CaseStatus,
         assignedFacility: String?
     ): CareResources {
@@ -49,6 +49,9 @@ class CareResourcesService(private val repository: CareResourcesRepository) {
     }
     fun deleteById(id: Int): Boolean {
         return repository.delete(id)
+    }
+    fun findByAnimalId(id: Int): CareResources? {
+        return repository.findByAnimalId(id)
     }
     fun update(
         rehabId: Int,

@@ -1,9 +1,11 @@
 package orchestrator
 
 import domain.CaseRescue
+import domain.Facility
 import domain.enums.AnimalSex
 import domain.enums.AnimalStatus
 import domain.enums.Animals
+import domain.enums.Availability
 import domain.enums.CaseCare
 import domain.enums.CaseStatus
 import domain.enums.EquipmentType
@@ -24,7 +26,6 @@ class AnimalCaseOrchestrator(
 ) {
     fun getCasesId(): List<Int> {
         val items = caseService.getAllCases().map {it.caseId}.sorted()
-        println(items)
         return items
     }
     
@@ -38,7 +39,7 @@ class AnimalCaseOrchestrator(
         staffSkills: Set<StaffSkills>?,
         equipment: Set<EquipmentType>?,
         features: Set<FacilityFeature>?,
-        facilityType: FacilityType,
+        facilityType: FacilityType?,
         status: CaseStatus,
         assignedFacility: String? = "" 
     ): AnimalCareRow {
@@ -66,5 +67,49 @@ class AnimalCaseOrchestrator(
             animal = addAnimal,
             resources = addResources
         )
+    }
+    
+    fun deleteAnimalCaseById(id: Int) {
+        println("delete")
+        val animal = animalService.getById(id)
+        ?: throw IllegalArgumentException("Animal $id not found")
+        val resources = resourcesService.findByAnimalId(id)
+        ?: throw IllegalArgumentException("Resources with animal ID $id not found")
+        
+        resourcesService.deleteById(resources.rehabId)
+        animalService.deleteById(animal.animalId)
+    }
+    
+    fun getAllFacilities(): List<Facility> {
+        val allItems = facilityService.getAllItems()
+        return allItems
+    }
+    
+    fun checkFacilityCapacity(name: String): Int {
+        return resourcesService.getAllResources().count{ it.assignedFacility == name }
+        
+    }
+    fun getSuitableFacilities(
+        species: Animals,
+        requiredFeatures: Set<FacilityFeature>?,
+        facilityType: FacilityType?,
+        animalId: Int? = null
+    ): List<Facility> {
+        val allItems = facilityService.getAllItems()
+        
+        val suitable = allItems.filter { facility ->
+            val isSpecies = species in facility.suitableSpecies
+            
+            val isType = facilityType == null || facility.types == facilityType
+            
+            val isFeatures = requiredFeatures == null || facility.features.containsAll(requiredFeatures)
+            
+            val isAvailable = facility.availability == Availability.AVAILABLE
+            
+            val checkFacility = facility.capacity > checkFacilityCapacity(facility.name)
+        
+            isSpecies && isType && isFeatures && isAvailable
+        }
+        return suitable
     }
 }

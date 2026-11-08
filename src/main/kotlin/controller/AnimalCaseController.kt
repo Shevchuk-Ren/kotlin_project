@@ -5,6 +5,7 @@ import domain.CareResources
 import domain.enums.AnimalSex
 import domain.enums.AnimalStatus
 import domain.enums.Animals
+import domain.enums.Availability
 import domain.enums.CaseCare
 import domain.enums.CaseStatus
 import domain.enums.EquipmentType
@@ -18,6 +19,7 @@ import javafx.fxml.FXML
 import javafx.scene.control.*
 import javafx.scene.layout.GridPane
 import model.AnimalCareRow
+import model.FacilityOption
 import orchestrator.AnimalCaseOrchestrator
 import repository.RescueCaseRepository
 import service.AnimalService
@@ -80,11 +82,13 @@ class AnimalCaseController(
     @FXML
     private lateinit var statusComboBox: ComboBox<CaseStatus>
     @FXML
-    private lateinit var assignedFacComboBox: ComboBox<String?>
+    private lateinit var assignedFacComboBox: ComboBox<String>
     
     @FXML
     fun initialize() {
         loadRescueCases()
+        loadAssignedFacilities()
+        
         speciesComboBox.items.setAll(
             Animals.entries
         )
@@ -102,11 +106,8 @@ class AnimalCaseController(
         )
         statusComboBox.value = CaseStatus.entries.first()
         
-        // assignedFacComboBox.items.setAll(
-        //     CaseStatus.entries
-        // )
 
-        // setupTable()
+        setupTable()
 
 //        listener
         animalsCareTable.selectionModel.selectedItemProperty().addListener { _, _, selectedValue ->
@@ -117,6 +118,9 @@ class AnimalCaseController(
         }
         caseCombobox.setOnShowing{
                 loadRescueCases()
+        }
+        assignedFacComboBox.setOnShowing{
+                loadAssignedFacilities()
         }
     }
     private fun formatReference(id: Int): String {
@@ -132,7 +136,7 @@ class AnimalCaseController(
     }
 
     private fun showError(title: String, message: String) {
-        Alert(Alert.AlertType.INFORMATION).apply {
+        Alert(Alert.AlertType.ERROR).apply {
             this.title = title
             headerText = null
             contentText = message
@@ -181,6 +185,37 @@ class AnimalCaseController(
         )
         caseCombobox.value = selectId?.takeIf{ it in casesId}
     }
+    private fun loadFacilities() {
+        val selectFacility = assignedFacComboBox.value
+        
+        
+        val facilitiesList = orchestrator.getAllFacilities().map{it.name}
+        
+        assignedFacComboBox.items.setAll(
+            facilitiesList
+        )
+        assignedFacComboBox.value = selectFacility?.takeIf{it in facilitiesList}
+    }
+    private fun loadAssignedFacilities() {
+        val selectFacility = assignedFacComboBox.value
+        val facilityType = typeComboBox.value
+        val species = speciesComboBox.value
+        val requiredFeatures = getSelectedCheckboxes<FacilityFeature>(featureGrid)
+        
+        if (species == null) {
+            assignedFacComboBox.items.clear()
+            assignedFacComboBox.value = null
+            return
+        }
+        
+         
+        val facilitiesList = orchestrator.getSuitableFacilities(species, requiredFeatures,facilityType).map{it.name}
+        
+        assignedFacComboBox.items.setAll(
+            facilitiesList
+        )
+        assignedFacComboBox.value = selectFacility?.takeIf{it in facilitiesList}
+    }
     
     private fun loadToForm(animalCase: AnimalCareRow) {
         
@@ -205,14 +240,16 @@ class AnimalCaseController(
         grid.children.filterIsInstance<CheckBox>().forEach { it.isSelected = false }
     }
 
-    //    generics
     private inline fun <reified T : Enum<T>> getSelectedCheckboxes(
         grid: GridPane
     ): Set<T> {
         val item = grid.children
             .filterIsInstance<CheckBox>()
             .filter { it.isSelected }
-            .map { enumValueOf<T>(it.userData as String) }
+            .map { checkbox ->
+                val value = checkbox.userData as? String?: throw IllegalArgumentException("Missing userData for checkbox: ${checkbox.text}")
+                enumValueOf<T>(value)
+             }
             .toSet()
         println(item)
         return item
@@ -232,12 +269,20 @@ class AnimalCaseController(
         try {
             val selectAnimalCase = animalsCareTable.selectionModel.selectedItem
             
+            val sex = sexComboBox.value ?: throw IllegalArgumentException("Please select a sex")
+
+            val species = speciesComboBox.value ?: throw IllegalArgumentException("Please select species")
+
+            val caseId = caseCombobox.value ?: throw IllegalArgumentException("Please select a case")
+
+            val condition = conditionComboBox.value ?: throw IllegalArgumentException("Please select conditon")
+            
             if (selectAnimalCase == null) {
                 val newAnimalCase = orchestrator.createAnimalCase(
-                    caseId = caseCombobox.value,
-                    species = speciesComboBox.value,
-                    sex = sexComboBox.value,
-                    condition = conditionComboBox.value,
+                    caseId = caseId,
+                    species = species,
+                    sex = sex,
+                    condition = condition,
                     requirements = getSelectedCheckboxes<CaseCare>(requirementsGrid),
                     rehabilitationCase = rehCaseTextArea.text,
                     staffSkills = getSelectedCheckboxes<StaffSkills>(staffSkillsGrid),
@@ -252,12 +297,14 @@ class AnimalCaseController(
                 
                 animalIdField.text = formatReference(newAnimalCase.animal.animalId)
                 animalsCareTable.selectionModel.select(newAnimalCase)
+                
+                showInfo("Saved", "Animal case created successfully")
             }
             
                 
             
         } catch(e: IllegalArgumentException) {
-            
+             showError("Error!", e.message ?: "Invalid Data")
         }
         
         
@@ -266,9 +313,51 @@ class AnimalCaseController(
     @FXML
     private fun handleDel() {
         println("del")
+        
+        try {
+            val selectAnimalCase = animalsCareTable.selectionModel.selectedItem
+
+            if (selectAnimalCase == null) {
+                showError("No case selected", "Please select animal case first")
+                return
+            }
+
+            val confirmed = checkAction(
+                "Delete Animal Case",
+                "Delete ${formatReference(selectAnimalCase.animal.animalId)}?",
+                "Are you sure you want to delete?"
+            )
+
+            if (!confirmed) return
+            
+            orchestrator.deleteAnimalCaseById(selectAnimalCase.animal.animalId)
+
+            animalCareItems.remove(selectAnimalCase)
+            handleClear()
+
+            showInfo("Deleted", "Animal Case deleted successfully")
+
+        } catch (e: IllegalArgumentException) {
+            showError("Delete failed", e.message ?: "Animal Case could not be found")
+        }
     }
     @FXML
     private fun handleClear() {
         println("clear")
+        
+        animalsCareTable.selectionModel.clearSelection()
+        animalIdField.clear()
+        caseCombobox.value = null
+        speciesComboBox.value = null
+        sexComboBox.value = null
+        conditionComboBox.value = null
+        clearCheckBox(requirementsGrid)
+        rehCaseTextArea.clear()
+        clearCheckBox(staffSkillsGrid)
+        clearCheckBox(equipmentGrid)
+        clearCheckBox(featureGrid)
+        typeComboBox.value = null
+        statusComboBox.value = CaseStatus.entries.first()
+        assignedFacComboBox.value = null
     }
 }
