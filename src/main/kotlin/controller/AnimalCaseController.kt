@@ -125,6 +125,22 @@ class AnimalCaseController(
                 loadToForm(selectedValue)
             }
         }
+        typeComboBox.valueProperty().addListener { _, _,_ ->
+            assignedFacComboBox.items.clear()
+            assignedFacComboBox.value = null
+            assignedFacLabel.text = "Open Assigned Facility to find suitable faciliries"
+         }
+         speciesComboBox.valueProperty().addListener { _, _,_ ->
+            assignedFacComboBox.items.clear()
+            assignedFacComboBox.value = null
+            assignedFacLabel.text = "Open Assigned Facility to find suitable faciliries"
+         }
+         featureGrid.children.filterIsInstance<CheckBox>().forEach { checkbox ->
+             checkbox.selectedProperty().addListener { _, _, _ ->
+            assignedFacComboBox.items.clear()
+            assignedFacComboBox.value = null
+            assignedFacLabel.text = "Open Assigned Facility to find suitable faciliries"}
+         }
         caseCombobox.setOnShowing{
                 loadRescueCases()
         }
