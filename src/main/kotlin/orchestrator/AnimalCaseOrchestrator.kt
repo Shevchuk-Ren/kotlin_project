@@ -41,7 +41,7 @@ class AnimalCaseOrchestrator(
         features: Set<FacilityFeature>?,
         facilityType: FacilityType?,
         status: CaseStatus,
-        assignedFacility: String? = "" 
+        assignedFacility: Int? 
     ): AnimalCareRow {
         val addAnimal = animalService.createAnimal(
             caseId = caseId,
@@ -58,7 +58,7 @@ class AnimalCaseOrchestrator(
             staffSkills = staffSkills ?: emptySet(),
             equipment = equipment ?: emptySet(),
             features = features ?: emptySet(),
-            facilityType = facilityType,
+            facilityType = getFacilityTypeById(assignedFacility, facilityType),
             status = status,
             assignedFacility = assignedFacility
         )
@@ -80,13 +80,14 @@ class AnimalCaseOrchestrator(
         staffSkills: Set<StaffSkills>?,
         equipment: Set<EquipmentType>?,
         features: Set<FacilityFeature>?,
-        facilityType: FacilityType,
+        facilityType: FacilityType? = null,
         status: CaseStatus,
-        assignedFacility: String? = ""
+        assignedFacility: Int?
     ): AnimalCareRow {
 
         val resources = resourcesService.findByAnimalId(animalId)
         ?: throw IllegalArgumentException("Resources with animal ID $animalId not found")
+        
         
         val updateResources = resourcesService.update(
             rehabId = resources.rehabId,
@@ -95,7 +96,7 @@ class AnimalCaseOrchestrator(
             staffSkills = staffSkills ?: emptySet(),
             equipment = equipment ?: emptySet(),
             features = features ?: emptySet(),
-            facilityType = facilityType,
+            facilityType = getFacilityTypeById(assignedFacility, facilityType),
             status = status,
             assignedFacility = assignedFacility
         )
@@ -128,16 +129,22 @@ class AnimalCaseOrchestrator(
         val allItems = facilityService.getAllItems()
         return allItems
     }
-    
-    fun checkFacilityCapacity(name: String): Int {
-        return resourcesService.getAllResources().count{ it.assignedFacility == name }
+    fun checkRescueCaseCapacity(id: Int, animalId: Int?= null): Boolean {
+        val case = caseService.getCaseById(id)
+        val count = animalService.getAllAnimals().count{ it.caseId == id && (animalId == null || it.animalId == animalId)}
+        
+        return count == case?.animalCount
+    }
+    fun checkFacilityCapacity(id: Int, animalId: Int? = null): Int {
+        return resourcesService.getAllResources().count{ it.assignedFacility == id && (animalId == null || it.animalId == animalId)}
         
     }
+    
     fun getSuitableFacilities(
         species: Animals,
         requiredFeatures: Set<FacilityFeature>?,
         facilityType: FacilityType?,
-        animalId: Int? = null
+        animalId: Int?
     ): List<Facility> {
         val allItems = facilityService.getAllItems()
         
@@ -150,10 +157,47 @@ class AnimalCaseOrchestrator(
             
             val isAvailable = facility.availability == Availability.AVAILABLE
             
-            val checkFacility = facility.capacity > checkFacilityCapacity(facility.name)
+            val checkFacility = facility.capacity > checkFacilityCapacity(facility.facilityId, animalId)
         
-            isSpecies && isType && isFeatures && isAvailable
+            isSpecies && isType && isFeatures && isAvailable && checkFacility
         }
         return suitable
+    }
+    
+    fun checkAssignedFacility(
+        assignedFacility: Int,
+        species: Animals,
+        requiredFeatures: Set<FacilityFeature>?,
+        facilityType: FacilityType?,
+        animalId: Int? = null,
+    ): Boolean {
+        val facility = facilityService.getById(assignedFacility)?: throw IllegalArgumentException("Assigned facility not found")
+        val isSpecies = facility.suitableSpecies.contains(species)
+            
+        val isType = facilityType == null || facility.types == facilityType
+            
+        val isFeatures = requiredFeatures == null || facility.features.containsAll(requiredFeatures)
+            
+        val isAvailable = facility.availability == Availability.AVAILABLE
+            
+        val checkFacility = facility.capacity > checkFacilityCapacity(facility.facilityId, animalId)
+        
+        
+        return isSpecies && isType && isFeatures && isAvailable && checkFacility
+    }
+    fun getFacilityTypeById(id: Int?, type: FacilityType? = null): FacilityType? {
+        if(id != null && type == null) {
+            val facility = facilityService.getById(id)?: throw IllegalArgumentException("Facility by $id not found")
+
+            return facility.types
+        }
+        return type
+    }
+    fun getFacilityNameById(facilityId: Int?): String {
+        if(facilityId == null) return "-"
+        
+        val facility = facilityService.getById(facilityId)?: return "Unknown Facility"
+        
+        return "${facility.name} - ${facility.location}"
     }
 }

@@ -16,7 +16,7 @@ class CareResources(
     features: Set<FacilityFeature>? = emptySet(),
     facilityType: FacilityType?,
     status: CaseStatus,
-    assignedFacility: String? = "") {
+    assignedFacility: Int?) {
         val rehabId: Int = nextRehabId++
         var requirements: Set<CaseCare>? = requirements
             private set
@@ -32,7 +32,7 @@ class CareResources(
             private set
         var status: CaseStatus? = status
             private set
-        var assignedFacility: String? = assignedFacility
+        var assignedFacility: Int? = assignedFacility
             private set
         var animalId: Int = animalId
             private set
@@ -47,9 +47,9 @@ class CareResources(
             newStaffSkills: Set<StaffSkills>,
             newEquipment: Set<EquipmentType>,
             newFeatures: Set<FacilityFeature>,
-            newFacilityType: FacilityType,
+            newFacilityType: FacilityType?,
             newStatus: CaseStatus,
-            newAssignedFacility: String?
+            newAssignedFacility: Int?
     ) {
         requirements = newRequirements
         rehabilitationCase = newRehabilitationCase
