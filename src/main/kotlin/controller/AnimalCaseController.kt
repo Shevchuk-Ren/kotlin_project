@@ -353,6 +353,7 @@ class AnimalCaseController(
                         throw IllegalArgumentException("Update assigned facility")
                     } 
                 }
+
                 val newAnimalCase = orchestrator.createAnimalCase(
                     caseId = caseId,
                     species = species,

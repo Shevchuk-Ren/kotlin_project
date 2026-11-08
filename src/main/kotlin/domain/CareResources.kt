@@ -47,7 +47,7 @@ class CareResources(
             newStaffSkills: Set<StaffSkills>,
             newEquipment: Set<EquipmentType>,
             newFeatures: Set<FacilityFeature>,
-            newFacilityType: FacilityType,
+            newFacilityType: FacilityType?,
             newStatus: CaseStatus,
             newAssignedFacility: Int?
     ) {
