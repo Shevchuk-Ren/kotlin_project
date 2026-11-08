@@ -8,7 +8,7 @@ import domain.enums.Locations
 class Equipment(type: EquipmentType, location: Locations, quantity: Int, availability: Availability) {
 
 
-    val equipmentId: Int = NextEquipmentId++
+    val equipmentId: Int = nextEquipmentId++
     var type: EquipmentType = type
         private set
     var location: Locations = location
@@ -27,7 +27,7 @@ class Equipment(type: EquipmentType, location: Locations, quantity: Int, availab
     }
 
     companion object {
-        private var NextEquipmentId = 1
+        private var nextEquipmentId = 1
 
         fun restoreNextId(lastId: Int) {
             nextEquipmentId = maxOf(lastId, nextEquipmentId)
