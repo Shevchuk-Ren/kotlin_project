@@ -27,7 +27,10 @@
                      <font>
                         <Font size="22.0" />
                      </font></Label>
-                  <Label alignment="TOP_RIGHT" text="Equipment Inventory" />
+                  <Label alignment="TOP_RIGHT" text="Equipment Inventory">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font></Label>
                   <TableView fx:id="equipmentTable" maxWidth="1.7976931348623157E308" prefHeight="220.0" prefWidth="200.0">
                     <columns>
                       <TableColumn fx:id="eqIdColumn" prefWidth="100.0" text="ID" />
@@ -40,7 +43,10 @@
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                      </columnResizePolicy>
                   </TableView>
-                  <Label text="Equipment Details" />
+                  <Label text="Equipment Details">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font></Label>
                   <GridPane alignment="TOP_CENTER" hgap="12.0" vgap="15.0">
                     <columnConstraints>
                       <ColumnConstraints hgrow="NEVER" maxWidth="150.0" minWidth="-Infinity" prefWidth="150.0" />

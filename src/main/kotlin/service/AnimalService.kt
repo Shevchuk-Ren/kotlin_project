@@ -12,15 +12,13 @@ class AnimalService(private val repository: AnimalRepository) {
         species: Animals, 
         sex: AnimalSex, 
         condition: AnimalStatus, 
-        rehabitationCaseId: Int?
     ): Animal {
         
         val addAnimal = Animal(
             caseId = caseId,
             species = species,
             sex = sex,
-            condition = condition, 
-            rehabitationCaseId = rehabitationCaseId
+            condition = condition
         )
 
 
@@ -43,16 +41,14 @@ class AnimalService(private val repository: AnimalRepository) {
         caseId: Int,
         species: Animals, 
         sex: AnimalSex, 
-        condition: AnimalStatus, 
-        rehabitationCaseId: Int?): Animal {
+        condition: AnimalStatus): Animal {
             val editAnimal = repository.findById(animalId) ?: throw IllegalArgumentException("Equipment $animalId not found")
 
             editAnimal.updateDetails(
                 newCaseId = caseId,
                 newSpecies = species,
                 newSex = sex,
-                newCondition = condition, 
-                newRehabitationCaseId = rehabitationCaseId
+                newCondition = condition
 
             )
             repository.save(editAnimal)

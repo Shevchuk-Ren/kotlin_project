@@ -19,18 +19,20 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="0.0" minWidth="0.0" prefHeight="917.0" prefWidth="1133.0" xmlns="http://javafx.com/javafx/25.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.CasesController">
    <center>
       <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <content>
             <VBox alignment="TOP_CENTER" prefHeight="906.0" prefWidth="1120.0" spacing="20.0">
                <children>
-                  <Label alignment="TOP_CENTER" text="Rescue Cases Managment" >
+                  <Label alignment="TOP_CENTER" text="Rescue Cases Managment">
                   <font>
                         <Font size="22.0" />
                      </font></Label>
-                     <Label alignment="TOP_RIGHT" text="Cases" />
+                     <Label alignment="TOP_RIGHT" text="Cases">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font></Label>
                   <TableView fx:id="casesTable" maxWidth="1.7976931348623157E308" prefHeight="220.0" prefWidth="200.0">
                     <columns>
                       <TableColumn fx:id="caseIdColumn" prefWidth="100.0" text="Reference" />
@@ -44,6 +46,11 @@
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                      </columnResizePolicy>
                   </TableView>
+                  <Label text="Case Details">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
                   <GridPane alignment="TOP_CENTER" hgap="12.0" vgap="15.0">
                     <columnConstraints>
                       <ColumnConstraints hgrow="NEVER" maxWidth="150.0" minWidth="-Infinity" prefWidth="150.0" />
@@ -70,7 +77,7 @@
                         <Label text="Species" GridPane.columnIndex="2" GridPane.rowIndex="1" />
                         <Label text="Status" GridPane.columnIndex="2" GridPane.rowIndex="2" />
                         <Label text="Initial Assessment" GridPane.columnIndex="2" GridPane.rowIndex="3" />
-                        <TextField fx:id="caseIdField" editable="false" disable="true" promptText="auto-generated" GridPane.columnIndex="1" />
+                        <TextField fx:id="caseIdField" disable="true" editable="false" promptText="auto-generated" GridPane.columnIndex="1" />
                         <TextField fx:id="locationField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                         <TextArea fx:id="notesArea" prefHeight="200.0" prefWidth="200.0" wrapText="true" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.hgrow="ALWAYS" GridPane.rowIndex="5" />
                         <TextArea fx:id="assessmentArea" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="3" />

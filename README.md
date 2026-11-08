@@ -129,6 +129,7 @@ animalIdColumn - ID
 rescueIdColumn - Rescue Case
 speciesColumn - species
 statusColumn - status
+facilityColumn - Facility Type
 
 ## main grid
 animalIdField - id
@@ -144,7 +145,7 @@ featureGrid - Facilities Feature
 typeComboBox - Facility Type
 statusComboBox - Rehabilitation Status
 assignedFacComboBox - Assigned Facility
-facilityColumn - Facility Type
+
 
 ### Equipment Type
 TRANSPORT - Transport Cage

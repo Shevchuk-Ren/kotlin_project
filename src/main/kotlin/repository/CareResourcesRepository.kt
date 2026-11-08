@@ -18,4 +18,7 @@ class CareResourcesRepository {
     fun delete(id: Int): Boolean {
         return resources.remove(id) != null
     }
+    fun findByAnimalId(animalId: Int): CareResources? {
+        return resources.values.find{it.animalId == animalId}
+    }
 }

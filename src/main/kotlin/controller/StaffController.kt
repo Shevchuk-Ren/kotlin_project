@@ -13,9 +13,10 @@ import repository.StaffRepository
 import service.StaffService
 
 
-class StaffController {
-    private val repository = StaffRepository()
-    private val service = StaffService(repository)
+class StaffController(
+    private val service:StaffService
+    ) {
+
     private val staffsItems = FXCollections.observableArrayList<Staff>()
 
     //    table

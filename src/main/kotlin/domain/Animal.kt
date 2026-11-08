@@ -32,8 +32,7 @@ class Animal(
         newCaseId: Int,
         newSpecies: Animals,
         newSex: AnimalSex, 
-        newCondition: AnimalStatus,
-        newRehabitationCaseId: Int?
+        newCondition: AnimalStatus
     ) {
         caseId = newCaseId
         species = newSpecies

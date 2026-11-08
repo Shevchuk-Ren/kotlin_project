@@ -12,17 +12,19 @@ import kotlin.math.asin
 
 class CareResourcesService(private val repository: CareResourcesRepository) {
     fun createResources(
+        animalId: Int,
         requirements: Set<CaseCare>,
         rehabilitationCase: String? = "",
-        staffSkills: Set<StaffSkills>?,
-        equipment: Set<EquipmentType>?,
-        features: Set<FacilityFeature>?,
+        staffSkills: Set<StaffSkills>,
+        equipment: Set<EquipmentType>,
+        features: Set<FacilityFeature>,
         facilityType: FacilityType?,
-        status: CaseStatus?,
+        status: CaseStatus,
         assignedFacility: String?
     ): CareResources {
         
         val addResources = CareResources(
+        animalId = animalId,
         requirements = requirements,
         rehabilitationCase = rehabilitationCase,
         staffSkills = staffSkills,
@@ -48,15 +50,18 @@ class CareResourcesService(private val repository: CareResourcesRepository) {
     fun deleteById(id: Int): Boolean {
         return repository.delete(id)
     }
+    fun findByAnimalId(id: Int): CareResources? {
+        return repository.findByAnimalId(id)
+    }
     fun update(
         rehabId: Int,
         requirements: Set<CaseCare>,
         rehabilitationCase: String? = "",
-        staffSkills: Set<StaffSkills>?,
-        equipment: Set<EquipmentType>?,
-        features: Set<FacilityFeature>?,
-        facilityType: FacilityType?,
-        status: CaseStatus?,
+        staffSkills: Set<StaffSkills>,
+        equipment: Set<EquipmentType>,
+        features: Set<FacilityFeature>,
+        facilityType: FacilityType,
+        status: CaseStatus,
         assignedFacility: String?): CareResources {
             val editResources = repository.findById(rehabId) ?: throw IllegalArgumentException("Equipment $rehabId not found")
 
