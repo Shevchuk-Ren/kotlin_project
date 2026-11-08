@@ -38,7 +38,7 @@
                                 <TableColumn fx:id="animalIdColumn" prefWidth="100.0" text="ID" />
                                 <TableColumn fx:id="rescueIdColumn" prefWidth="137.0" text="Rescue Case" />
                                 <TableColumn fx:id="speciesColumn" prefWidth="211.0" text="Species" />
-                                <TableColumn fx:id="capacityColumn" prefWidth="207.0" text="Condition" />
+                                <TableColumn fx:id="conditionColumn" prefWidth="207.0" text="Condition" />
                                 <TableColumn fx:id="statusColumn" prefWidth="227.0" text="Status" />
                         <TableColumn fx:id="facilityColumn" prefWidth="207.0" text="Facility" />
                             </columns>
@@ -82,6 +82,7 @@
                                 <Label text="Equipment" GridPane.rowIndex="9" />
                                 <Label text="Facilities Features" GridPane.rowIndex="10" />
                                 <Label text="Assigned Facility" GridPane.rowIndex="12" />
+                                    <Label text="Select facility" GridPane.columnIndex="1" GridPane.rowIndex="13" fx:id="assignedFacLabel" />
                                 <Label text="Rescue Case" GridPane.columnIndex="2" GridPane.rowIndex="2" />
                                 <Label text="Sex" GridPane.columnIndex="2" GridPane.rowIndex="3" />
                                 <TextField fx:id="animalIdField" disable="true" editable="false" promptText="auto-generated" GridPane.columnIndex="1" GridPane.rowIndex="2" />

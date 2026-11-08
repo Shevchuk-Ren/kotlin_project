@@ -48,6 +48,8 @@ class AnimalCaseController(
     @FXML
     private lateinit var statusColumn: TableColumn<AnimalCareRow, String>
     @FXML
+    private lateinit var conditionColumn: TableColumn<AnimalCareRow, String>
+    @FXML
     private lateinit var facilityColumn: TableColumn<AnimalCareRow, String>
     
     // GRID
@@ -84,9 +86,16 @@ class AnimalCaseController(
     @FXML
     private lateinit var assignedFacComboBox: ComboBox<String>
     
+    // label
+    @FXML
+    private lateinit var assignedFacLabel: Label
+    
     @FXML
     fun initialize() {
+        assignedFacLabel.text = "Select facility to check availability"
+        
         loadRescueCases()
+    
         loadAssignedFacilities()
         
         speciesComboBox.items.setAll(
@@ -168,6 +177,9 @@ class AnimalCaseController(
         statusColumn.setCellValueFactory { cell ->
             ReadOnlyStringWrapper(cell.value.resources.status.toString())
         }
+        conditionColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(cell.value.animal.condition.toString())
+        }
         facilityColumn.setCellValueFactory { cell ->
             ReadOnlyStringWrapper(cell.value.resources.assignedFacility?: "-")
         }
@@ -215,6 +227,13 @@ class AnimalCaseController(
             facilitiesList
         )
         assignedFacComboBox.value = selectFacility?.takeIf{it in facilitiesList}
+        
+        assignedFacLabel.text = 
+            if (facilitiesList.isEmpty()) {
+                "No suitable facilities found"
+            } else {
+                "${facilitiesList.size} suitable found"
+            }
     }
     
     private fun loadToForm(animalCase: AnimalCareRow) {
@@ -299,6 +318,28 @@ class AnimalCaseController(
                 animalsCareTable.selectionModel.select(newAnimalCase)
                 
                 showInfo("Saved", "Animal case created successfully")
+            } else {
+                val updateAnimal = orchestrator.updateAnimalCase(
+                    animalId = selectAnimalCase.animal.animalId,
+                    caseId = caseId,
+                    species = species,
+                    sex = sex,
+                    condition = condition,
+                    requirements = getSelectedCheckboxes<CaseCare>(requirementsGrid),
+                    rehabilitationCase = rehCaseTextArea.text,
+                    staffSkills = getSelectedCheckboxes<StaffSkills>(staffSkillsGrid),
+                    equipment = getSelectedCheckboxes<EquipmentType>(equipmentGrid),
+                    features = getSelectedCheckboxes<FacilityFeature>(featureGrid),
+                    facilityType = typeComboBox.value,
+                    status = statusComboBox.value,
+                    assignedFacility = assignedFacComboBox.value
+                )
+
+                animalsCareTable.refresh()
+
+                animalIdField.text = formatReference(updateAnimal.animal.animalId)
+
+                showInfo("Updated", "Facility updated successfully")
             }
             
                 

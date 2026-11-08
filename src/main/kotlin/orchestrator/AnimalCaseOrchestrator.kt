@@ -69,8 +69,52 @@ class AnimalCaseOrchestrator(
         )
     }
     
+    fun updateAnimalCase(
+        animalId: Int,
+        caseId: Int,
+        species: Animals,
+        sex: AnimalSex,
+        condition: AnimalStatus,
+        requirements: Set<CaseCare>,
+        rehabilitationCase: String? = "",
+        staffSkills: Set<StaffSkills>?,
+        equipment: Set<EquipmentType>?,
+        features: Set<FacilityFeature>?,
+        facilityType: FacilityType,
+        status: CaseStatus,
+        assignedFacility: String? = ""
+    ): AnimalCareRow {
+
+        val resources = resourcesService.findByAnimalId(animalId)
+        ?: throw IllegalArgumentException("Resources with animal ID $animalId not found")
+        
+        val updateResources = resourcesService.update(
+            rehabId = resources.rehabId,
+            requirements = requirements,
+            rehabilitationCase = rehabilitationCase,
+            staffSkills = staffSkills ?: emptySet(),
+            equipment = equipment ?: emptySet(),
+            features = features ?: emptySet(),
+            facilityType = facilityType,
+            status = status,
+            assignedFacility = assignedFacility
+        )
+        
+        val updateAnimal = animalService.update(
+            animalId = animalId,
+            caseId = caseId,
+            species = species, 
+            sex = sex, 
+            condition = condition
+        )
+        return AnimalCareRow( 
+            animal = updateAnimal,
+            resources = updateResources
+        )
+    }
+    
     fun deleteAnimalCaseById(id: Int) {
-        println("delete")
+
         val animal = animalService.getById(id)
         ?: throw IllegalArgumentException("Animal $id not found")
         val resources = resourcesService.findByAnimalId(id)
