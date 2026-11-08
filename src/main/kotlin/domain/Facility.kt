@@ -12,7 +12,7 @@ class Facility(
     availability: Availability
 ) {
 
-    val facilityId: Int = NextFacilityId++
+    val facilityId: Int = nextFacilityId++
 
     var name: String = name
         private set
@@ -32,7 +32,11 @@ class Facility(
         private set
 
     companion object {
-        private var NextFacilityId = 1
+        private var nextFacilityId = 1
+
+        fun restoreNextId(lastId: Int) {
+            nextFacilityId = maxOf(lastId, nextFacilityId)
+        }
     }
 
     init {

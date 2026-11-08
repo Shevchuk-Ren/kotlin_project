@@ -1,9 +1,8 @@
 package domain
 
-import domain.enums.CaseStatus
 import domain.enums.Animals
 import domain.enums.CaseCare
-
+import domain.enums.CaseStatus
 import java.time.LocalDate
 import java.time.LocalDateTime
 
@@ -20,7 +19,6 @@ class CaseRescue(
 ) {
 
 
-    
     val caseDate: LocalDateTime = LocalDateTime.now()
     var reportedSpecies: Animals = species
         private set
@@ -40,34 +38,40 @@ class CaseRescue(
 
     var status: CaseStatus = status
         private set
-    
+
     var requiredCare: CaseCare = requiredCare
         private set
 
 
     init {
         validateDetails(location, reportedCondition, animalCount)
-        
+
     }
 
     val caseId: Int = nextCaseId++
+
     companion object {
         private var nextCaseId = 1
+
+        fun restoreNextId(lastId: Int) {
+            nextCaseId = maxOf(lastId, nextCaseId)
+        }
     }
 
     private fun validateDetails(
         location: String,
         condition: String,
-        animalCount: Int) {
+        animalCount: Int
+    ) {
 
         require(location.isNotBlank()) {
             "Location can't be empty"
         }
-    
+
         require(condition.isNotBlank()) {
             "Condition can't be empty"
         }
-    
+
         require(animalCount > 0) {
             "Animal count must be greater than 0"
         }
@@ -95,7 +99,7 @@ class CaseRescue(
         newrequiredCare: CaseCare,
         newstatus: CaseStatus,
         newdescription: String
-    ){
+    ) {
         validateDetails(newlocation, newreportedCondition, newanimalCount)
 
         reportedSpecies = newspecies
