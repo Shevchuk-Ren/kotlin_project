@@ -1,14 +1,15 @@
 package persistence.dto
 
-import domain.enums.*
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class FacilityData(
     val facilityId: Int,
     val name: String,
-    val location: Locations,
+    val location: String,
     val capacity: Int,
-    val suitableSpecies: Set<Animals>,
-    val types: FacilityType,
-    val features: Set<FacilityFeature>,
-    val availability: Availability
+    val suitableSpecies: Set<String>,
+    val types: String,
+    val features: Set<String>,
+    val availability: String
 )

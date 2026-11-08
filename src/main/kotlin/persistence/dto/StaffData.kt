@@ -1,13 +1,13 @@
 package persistence.dto
 
-import domain.enums.Availability
-import domain.enums.StaffRole
-import domain.enums.StaffSkills
+import kotlinx.serialization.Serializable
 
+
+@Serializable
 data class StaffData(
     val staffId: Int,
     val name: String,
-    val role: StaffRole,
-    val availability: Availability,
-    val skills: Set<StaffSkills>
+    val role: String,
+    val availability: String,
+    val skills: Set<String>
 )

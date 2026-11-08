@@ -1,13 +1,13 @@
 package persistence.dto
 
 import domain.enums.Availability
-import domain.enums.EquipmentType
-import domain.enums.Locations
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class EquipmentData(
     val equipmentId: Int,
-    val type: EquipmentType,
-    val location: Locations,
+    val type: String,
+    val location: String,
     val quantity: Int,
     val availability: Availability
 )

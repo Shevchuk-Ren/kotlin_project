@@ -1,13 +1,12 @@
 package persistence.dto
 
-import domain.enums.AnimalSex
-import domain.enums.AnimalStatus
-import domain.enums.Animals
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class AnimalData(
     val animalId: Int,
     val caseId: Int,
-    val species: Animals,
-    val sex: AnimalSex,
-    val condition: AnimalStatus,
+    val species: String,
+    val sex: String,
+    val condition: String,
 )

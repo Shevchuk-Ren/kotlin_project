@@ -1,16 +1,17 @@
 package persistence.dto
 
-import domain.enums.*
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class CareResourcesData(
     val rehabId: Int,
     val animalId: Int,
-    val requirements: Set<CaseCare>,
+    val requirements: Set<String>,
     val rehabilitationCase: String? = "",
-    val staffSkills: Set<StaffSkills>? = emptySet(),
-    val equipment: Set<EquipmentType>? = emptySet(),
-    val features: Set<FacilityFeature>? = emptySet(),
-    val facilityType: FacilityType?,
-    val status: CaseStatus,
+    val staffSkills: Set<String>? = emptySet(),
+    val equipment: Set<String>? = emptySet(),
+    val features: Set<String>? = emptySet(),
+    val facilityType: String,
+    val status: String,
     val assignedFacility: Int?
 )
