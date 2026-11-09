@@ -1,6 +1,5 @@
-package persistence.dto
+package persistence.dt0
 
-import domain.enums.CaseCare
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -12,7 +11,7 @@ data class CaseRescueData(
     val animalCount: Int = 0,
     val reportedCondition: String,
     val initialAssessment: String,
-    val requiredCare: CaseCare,
+    val requiredCare: String,
     val status: String,
     val description: String = "",
     val caseDate: String

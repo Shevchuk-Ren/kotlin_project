@@ -15,11 +15,13 @@ class CaseRescue(
     initialAssessment: String,
     requiredCare: CaseCare,
     status: CaseStatus,
-    description: String = ""
+    description: String = "",
+    val caseId: Int = nextCaseId++,
+    val caseDate: LocalDateTime = LocalDateTime.now()
 ) {
 
 
-    val caseDate: LocalDateTime = LocalDateTime.now()
+    //    val caseDate: LocalDateTime = LocalDateTime.now()
     var reportedSpecies: Animals = species
         private set
     var reportedDate: LocalDate = reportedDate
@@ -48,13 +50,13 @@ class CaseRescue(
 
     }
 
-    val caseId: Int = nextCaseId++
+//    val caseId: Int = nextCaseId++
 
     companion object {
         private var nextCaseId = 1
 
         fun restoreNextId(lastId: Int) {
-            nextCaseId = maxOf(lastId, nextCaseId)
+            nextCaseId = maxOf(lastId, nextCaseId, lastId + 1)
         }
     }
 

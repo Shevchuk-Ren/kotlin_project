@@ -1,4 +1,4 @@
-package persistence.dto
+package persistence.dt0
 
 import domain.enums.Availability
 import kotlinx.serialization.Serializable
