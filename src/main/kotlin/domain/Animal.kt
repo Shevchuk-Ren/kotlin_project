@@ -9,8 +9,9 @@ class Animal(
     species: Animals,
     sex: AnimalSex,
     condition: AnimalStatus,
-) {
     val animalId: Int = nextAnimalId++
+) {
+
     var caseId: Int = caseId
         private set
     var species: Animals = species

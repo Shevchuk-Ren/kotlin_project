@@ -9,10 +9,10 @@ class Facility(
     suitableSpecies: Set<Animals>,
     types: FacilityType,
     features: Set<FacilityFeature>,
-    availability: Availability
+    availability: Availability,
+    val facilityId: Int = nextFacilityId++
 ) {
 
-    val facilityId: Int = nextFacilityId++
 
     var name: String = name
         private set
