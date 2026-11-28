@@ -9,13 +9,12 @@ import javafx.collections.FXCollections
 import javafx.fxml.FXML
 import javafx.scene.control.*
 import javafx.scene.layout.GridPane
-import repository.StaffRepository
 import service.StaffService
 
 
 class StaffController(
-    private val service:StaffService
-    ) {
+    private val service: StaffService
+) {
 
     private val staffsItems = FXCollections.observableArrayList<Staff>()
 
@@ -66,6 +65,7 @@ class StaffController(
         availabilityComboBox.value = Availability.entries.first()
 
         setupTable()
+        loadAllItems()
 
 //        listener
         staffTable.selectionModel.selectedItemProperty().addListener { _, _, selectedValue ->
@@ -74,6 +74,10 @@ class StaffController(
                 loadToForm(selectedValue)
             }
         }
+    }
+
+    private fun loadAllItems() {
+        staffsItems.setAll(service.getAllItems())
     }
 
     private fun formatReference(id: Int): String {

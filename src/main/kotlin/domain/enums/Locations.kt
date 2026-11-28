@@ -9,5 +9,7 @@ enum class Locations(val displayName: String) {
     LARGE_MAMMAL_SHELTER("Large Mammal Shelter"),
     QUARANTINE("Quarantine"),
     EMERGENCY_CARE("Emergency Care"),
-    VEHICLE("Vehicle")
+    VEHICLE("Vehicle");
+
+    override fun toString(): String = displayName
 }

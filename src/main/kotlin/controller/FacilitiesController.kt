@@ -9,14 +9,12 @@ import javafx.collections.FXCollections
 import javafx.fxml.FXML
 import javafx.scene.control.*
 import javafx.scene.layout.GridPane
-import repository.FacilityRepository
 import service.FacilityService
 
 class FacilitiesController(
     private val service: FacilityService
 ) {
 
-    
 
     private val facItems = FXCollections.observableArrayList<Facility>()
 
@@ -86,6 +84,8 @@ class FacilitiesController(
 
 //        prepared values for table
         setupTable()
+//load facilities
+        loadFacilities()
 
 //        add listener for loading to form selected facility
         facilitiesTable.selectionModel.selectedItemProperty().addListener { _, _, selectedValue ->
@@ -95,6 +95,10 @@ class FacilitiesController(
             }
         }
 
+    }
+
+    private fun loadFacilities() {
+        facItems.setAll(service.getAllItems())
     }
 
     private fun formatReference(id: Int): String {

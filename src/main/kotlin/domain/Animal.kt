@@ -26,7 +26,7 @@ class Animal(
         private var nextAnimalId = 1
 
         fun restoreNextId(lastId: Int) {
-            nextAnimalId = maxOf(lastId, nextAnimalId)
+            nextAnimalId = maxOf(lastId, nextAnimalId, lastId + 1)
         }
     }
 

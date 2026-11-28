@@ -38,7 +38,7 @@ class CareResources(
         private var nextRehabId = 1
 
         fun restoreNextId(lastId: Int) {
-            nextRehabId = maxOf(lastId, nextRehabId)
+            nextRehabId = maxOf(lastId, nextRehabId, lastId + 1)
         }
     }
 

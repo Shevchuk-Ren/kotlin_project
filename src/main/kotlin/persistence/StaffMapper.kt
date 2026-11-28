@@ -20,7 +20,7 @@ fun Staff.toData(): StaffData {
 fun StaffData.toDomain(): Staff {
     return Staff(
         name = name,
-        role = StaffRole.valueOf(name),
+        role = StaffRole.valueOf(role),
         availability = Availability.valueOf(availability),
         skills = skills.map { StaffSkills.valueOf(it) }.toSet(),
         staffId = staffId,

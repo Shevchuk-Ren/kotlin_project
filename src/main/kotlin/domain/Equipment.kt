@@ -34,7 +34,7 @@ class Equipment(
         private var nextEquipmentId = 1
 
         fun restoreNextId(lastId: Int) {
-            nextEquipmentId = maxOf(lastId, nextEquipmentId)
+            nextEquipmentId = maxOf(lastId, nextEquipmentId, lastId + 1)
         }
     }
 

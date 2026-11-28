@@ -25,7 +25,7 @@ class Staff(
         private var nextStaffId = 1
 
         fun restoreNextId(lastId: Int) {
-            nextStaffId = maxOf(lastId, nextStaffId)
+            nextStaffId = maxOf(lastId, nextStaffId, lastId + 1)
         }
     }
 

@@ -1,0 +1,217 @@
+{
+    "schemaVersion": 1,
+    "rescueCases": [
+        {
+            "caseId": 1,
+            "reportedDate": "2026-11-28",
+            "location": "Bushy Park, London",
+            "species": "RABBIT",
+            "animalCount": 1,
+            "reportedCondition": "Superficial wounds and signs of distress",
+            "initialAssessment": "Minor injuries with no obvious fractures",
+            "requiredCare": "WOUND_CARE",
+            "status": "OPEN",
+            "description": "Requires observation before release into its natural habitat",
+            "caseDate": "2026-11-28T22:22:04.505542100"
+        },
+        {
+            "caseId": 2,
+            "reportedDate": "2026-11-28",
+            "location": "Richmond Park, London",
+            "species": "FOX",
+            "animalCount": 1,
+            "reportedCondition": "Injured hind leg, difficulty walking and visible wounds",
+            "initialAssessment": "Suspected soft tissue injury and mild dehydration",
+            "requiredCare": "ASSESSMENT",
+            "status": "OPEN",
+            "description": "Found by a park visitor near a footpath. Transported to the rescue centre for treatment",
+            "caseDate": "2026-11-28T22:23:27.785537900"
+        }
+    ],
+    "facilities": [
+        {
+            "facilityId": 1,
+            "name": "Medical room 1",
+            "location": "EMERGENCY_CARE",
+            "capacity": 4,
+            "suitableSpecies": [
+                "SQUIRREL",
+                "HEDGEHOG",
+                "RABBIT"
+            ],
+            "types": "MEDICAL_ROOM",
+            "features": [
+                "TEMPERATURE_CONTROL",
+                "MEDICAL_TREATMENT",
+                "QUARANTINE",
+                "HEATING",
+                "WATER_ACCESS",
+                "SURGERY",
+                "REHABILITATION"
+            ],
+            "availability": "AVAILABLE"
+        },
+        {
+            "facilityId": 2,
+            "name": "Medical room 3",
+            "location": "VETERINARY_CLINIC",
+            "capacity": 6,
+            "suitableSpecies": [
+                "BADGER",
+                "FOX",
+                "OWL",
+                "DEER"
+            ],
+            "types": "INDOOR_ENCLOSURE",
+            "features": [
+                "TEMPERATURE_CONTROL",
+                "MEDICAL_TREATMENT",
+                "QUARANTINE",
+                "FLIGHT_SPACE",
+                "HEATING",
+                "WATER_ACCESS",
+                "SURGERY",
+                "REHABILITATION"
+            ],
+            "availability": "AVAILABLE"
+        },
+        {
+            "facilityId": 3,
+            "name": "Medicsal Room 2",
+            "location": "RESCUE_CENTRE",
+            "capacity": 20,
+            "suitableSpecies": [
+                "BADGER",
+                "FOX",
+                "SQUIRREL",
+                "HEDGEHOG",
+                "OWL",
+                "RABBIT",
+                "DEER"
+            ],
+            "types": "MEDICAL_ROOM",
+            "features": [
+                "MEDICAL_TREATMENT",
+                "QUARANTINE",
+                "SURGERY"
+            ],
+            "availability": "AVAILABLE"
+        }
+    ],
+    "equipments": [
+        {
+            "equipmentId": 1,
+            "type": "AID",
+            "location": "VETERINARY_CLINIC",
+            "quantity": 6,
+            "availability": "AVAILABLE"
+        },
+        {
+            "equipmentId": 2,
+            "type": "AID",
+            "location": "RESCUE_CENTRE",
+            "quantity": 3,
+            "availability": "AVAILABLE"
+        },
+        {
+            "equipmentId": 3,
+            "type": "PROTECTIVE",
+            "location": "REHABILITATION_CENTRE",
+            "quantity": 7,
+            "availability": "AVAILABLE"
+        },
+        {
+            "equipmentId": 4,
+            "type": "HEATING",
+            "location": "SMALL_MAMMAL_SHELTER",
+            "quantity": 2,
+            "availability": "AVAILABLE"
+        }
+    ],
+    "staff": [
+        {
+            "staffId": 1,
+            "name": "Lola CocaPoca",
+            "role": "VET_NURSE",
+            "availability": "AVAILABLE",
+            "skills": [
+                "REHABILITATION"
+            ]
+        },
+        {
+            "staffId": 2,
+            "name": "Emily Carter",
+            "role": "REHABILITATOR",
+            "availability": "AVAILABLE",
+            "skills": [
+                "FEEDING",
+                "REHABILITATION"
+            ]
+        },
+        {
+            "staffId": 4,
+            "name": "Daniel Thompson",
+            "role": "VETERINARIAN",
+            "availability": "AVAILABLE",
+            "skills": [
+                "MEDICINE",
+                "AID"
+            ]
+        },
+        {
+            "staffId": 5,
+            "name": "Olivia Bennett",
+            "role": "VOLUNTEER",
+            "availability": "AVAILABLE",
+            "skills": [
+                "HANDLING",
+                "FEEDING",
+                "TRANSPORT"
+            ]
+        }
+    ],
+    "animals": [
+        {
+            "animalId": 1,
+            "caseId": 1,
+            "species": "RABBIT",
+            "sex": "MALE",
+            "condition": "INJURED"
+        }
+    ],
+    "careResurces": [
+        {
+            "rehabId": 1,
+            "animalId": 1,
+            "requirements": [
+                "AID",
+                "WOUND_CARE",
+                "REHABILITATION",
+                "HYDRATION"
+            ],
+            "rehabilitationCase": "",
+            "staffSkills": [
+                "MEDICINE",
+                "TRANSPORT",
+                "REHABILITATION"
+            ],
+            "equipment": [
+                "TRANSPORT",
+                "AID"
+            ],
+            "features": [
+                "TEMPERATURE_CONTROL",
+                "MEDICAL_TREATMENT",
+                "QUARANTINE",
+                "OUTDOOR_ACCESS",
+                "HEATING",
+                "WATER_ACCESS",
+                "SURGERY",
+                "REHABILITATION"
+            ],
+            "facilityType": "MEDICAL_ROOM",
+            "status": "OPEN",
+            "assignedFacility": null
+        }
+    ]
+}

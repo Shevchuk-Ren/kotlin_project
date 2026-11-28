@@ -1,18 +1,6 @@
 package controller
 
-import domain.Animal
-import domain.CareResources
-import domain.enums.AnimalSex
-import domain.enums.AnimalStatus
-import domain.enums.Animals
-import domain.enums.Availability
-import domain.enums.CaseCare
-import domain.enums.CaseStatus
-import domain.enums.EquipmentType
-import domain.enums.FacilityFeature
-import domain.enums.FacilityType
-import domain.enums.StaffSkills
-import javafx.beans.property.ReadOnlyObjectWrapper
+import domain.enums.*
 import javafx.beans.property.ReadOnlyStringWrapper
 import javafx.collections.FXCollections
 import javafx.fxml.FXML
@@ -21,37 +9,37 @@ import javafx.scene.layout.GridPane
 import model.AnimalCareRow
 import model.FacilityOption
 import orchestrator.AnimalCaseOrchestrator
-import repository.RescueCaseRepository
-import service.AnimalService
-import service.CareResourcesService
-import service.FacilityService
-import service.RescueCaseService
-import java.time.LocalDate
 
 class AnimalCaseController(
     private val orchestrator: AnimalCaseOrchestrator
 ) {
-    
-    
+
+
     private val animalCareItems = FXCollections.observableArrayList<AnimalCareRow>()
 
-    
+
     // table
     @FXML
     private lateinit var animalsCareTable: TableView<AnimalCareRow>
+
     @FXML
     private lateinit var animalIdColumn: TableColumn<AnimalCareRow, String>
+
     @FXML
     private lateinit var rescueIdColumn: TableColumn<AnimalCareRow, String>
-        @FXML
+
+    @FXML
     private lateinit var speciesColumn: TableColumn<AnimalCareRow, String>
+
     @FXML
     private lateinit var statusColumn: TableColumn<AnimalCareRow, String>
+
     @FXML
     private lateinit var conditionColumn: TableColumn<AnimalCareRow, String>
+
     @FXML
     private lateinit var facilityColumn: TableColumn<AnimalCareRow, String>
-    
+
     // GRID
     // fiels for animal class
     @FXML
@@ -65,38 +53,46 @@ class AnimalCaseController(
 
     @FXML
     private lateinit var sexComboBox: ComboBox<AnimalSex>
+
     @FXML
     private lateinit var conditionComboBox: ComboBox<AnimalStatus>
-    
+
     // fields for care resources
     @FXML
     private lateinit var requirementsGrid: GridPane
+
     @FXML
     private lateinit var rehCaseTextArea: TextArea
+
     @FXML
     private lateinit var staffSkillsGrid: GridPane
+
     @FXML
     private lateinit var equipmentGrid: GridPane
+
     @FXML
     private lateinit var featureGrid: GridPane
+
     @FXML
     private lateinit var typeComboBox: ComboBox<FacilityType>
+
     @FXML
     private lateinit var statusComboBox: ComboBox<CaseStatus>
+
     @FXML
     private lateinit var assignedFacComboBox: ComboBox<FacilityOption>
-    
+
     // label
     @FXML
     private lateinit var assignedFacLabel: Label
-    
+
     @FXML
     fun initialize() {
         assignedFacLabel.text = "Select facility to check availability"
-        
+
         loadRescueCases()
-    
-        
+
+
         speciesComboBox.items.setAll(
             Animals.entries
         )
@@ -113,9 +109,10 @@ class AnimalCaseController(
             AnimalSex.entries
         )
         statusComboBox.value = CaseStatus.entries.first()
-        
+
 
         setupTable()
+        loadAllItems()
 
 //        listener
         animalsCareTable.selectionModel.selectedItemProperty().addListener { _, _, selectedValue ->
@@ -124,29 +121,35 @@ class AnimalCaseController(
                 loadToForm(selectedValue)
             }
         }
-        typeComboBox.valueProperty().addListener { _, _,_ ->
+        typeComboBox.valueProperty().addListener { _, _, _ ->
             assignedFacComboBox.items.clear()
             assignedFacComboBox.value = null
             assignedFacLabel.text = "Open Assigned Facility to find suitable faciliries"
-         }
-         speciesComboBox.valueProperty().addListener { _, _,_ ->
-            assignedFacComboBox.items.clear()
-            assignedFacComboBox.value = null
-            assignedFacLabel.text = "Open Assigned Facility to find suitable faciliries"
-         }
-         featureGrid.children.filterIsInstance<CheckBox>().forEach { checkbox ->
-             checkbox.selectedProperty().addListener { _, _, _ ->
-            assignedFacComboBox.items.clear()
-            assignedFacComboBox.value = null
-            assignedFacLabel.text = "Open Assigned Facility to find suitable faciliries"}
-         }
-        caseCombobox.setOnShowing{
-                loadRescueCases()
         }
-        assignedFacComboBox.setOnShowing{
-                loadAssignedFacilities()
+        speciesComboBox.valueProperty().addListener { _, _, _ ->
+            assignedFacComboBox.items.clear()
+            assignedFacComboBox.value = null
+            assignedFacLabel.text = "Open Assigned Facility to find suitable faciliries"
+        }
+        featureGrid.children.filterIsInstance<CheckBox>().forEach { checkbox ->
+            checkbox.selectedProperty().addListener { _, _, _ ->
+                assignedFacComboBox.items.clear()
+                assignedFacComboBox.value = null
+                assignedFacLabel.text = "Open Assigned Facility to find suitable faciliries"
+            }
+        }
+        caseCombobox.setOnShowing {
+            loadRescueCases()
+        }
+        assignedFacComboBox.setOnShowing {
+            loadAssignedFacilities()
         }
     }
+
+    private fun loadAllItems() {
+        animalCareItems.setAll(orchestrator.getAllAnimalCaseItems())
+    }
+
     private fun formatReference(id: Int): String {
         return "AC-${id.toString().padStart(3, '0')}"
     }
@@ -176,7 +179,7 @@ class AnimalCaseController(
 
         return confirmation.showAndWait().filter { it == ButtonType.OK }.isPresent
     }
-    
+
     private fun setupTable() {
         animalIdColumn.setCellValueFactory { cell ->
             ReadOnlyStringWrapper(formatReference(cell.value.animal.animalId))
@@ -185,7 +188,7 @@ class AnimalCaseController(
         rescueIdColumn.setCellValueFactory { cell ->
             ReadOnlyStringWrapper(cell.value.animal.caseId.toString())
         }
-        
+
         speciesColumn.setCellValueFactory { cell ->
             ReadOnlyStringWrapper(cell.value.animal.species.toString())
         }
@@ -201,43 +204,49 @@ class AnimalCaseController(
         }
         animalsCareTable.items = animalCareItems
     }
-    
+
     private fun loadRescueCases() {
         val selectId = caseCombobox.value
-        
-        
+
+
         val casesId = orchestrator.getCasesId()
-        
+
         caseCombobox.items.setAll(
             casesId
         )
-        caseCombobox.value = selectId?.takeIf{ it in casesId}
+        caseCombobox.value = selectId?.takeIf { it in casesId }
     }
+
     private fun loadFacilities() {
         val selectFacility = assignedFacComboBox.value
-        
-        
-        val facilitiesList = orchestrator.getAllFacilities().map{
-            facility ->
+
+
+        val facilitiesList = orchestrator.getAllFacilities().map { facility ->
             FacilityOption(
                 id = facility.facilityId,
                 label = "${facility.name} - ${facility.location}"
             )
         }
-        
+
         assignedFacComboBox.items.setAll(
             facilitiesList
         )
-        assignedFacComboBox.value = selectFacility?.takeIf{it in facilitiesList}
+        assignedFacComboBox.value = selectFacility?.takeIf { it in facilitiesList }
     }
+
     private fun loadAssignedFacilities() {
         val selectFacility = assignedFacComboBox.value?.id
         val facilityType = typeComboBox.value
         val species = speciesComboBox.value
         val requiredFeatures = getSelectedCheckboxes<FacilityFeature>(featureGrid)
 
-        
-        val facilitiesList = orchestrator.getSuitableFacilities(species, requiredFeatures,facilityType, animalId = animalsCareTable.selectionModel.selectedItem?.animal?.animalId).map{ facility ->
+
+        val facilitiesList = orchestrator.getSuitableFacilities(
+            species,
+            requiredFeatures,
+            facilityType,
+            animalId = animalsCareTable.selectionModel.selectedItem?.animal?.animalId
+        ).map { facility ->
             FacilityOption(
                 id = facility.facilityId,
                 label = "${facility.name} - ${facility.location}"
@@ -248,48 +257,46 @@ class AnimalCaseController(
             assignedFacComboBox.value = null
             return
         }
-        
-        
+
+
         assignedFacComboBox.items.setAll(
             facilitiesList
         )
         // assignedFacComboBox.value = selectFacility?.takeIf{it in facilitiesList}
-        assignedFacComboBox.value = facilitiesList.find {it.id == selectFacility}
-        
-        assignedFacLabel.text = 
+        assignedFacComboBox.value = facilitiesList.find { it.id == selectFacility }
+
+        assignedFacLabel.text =
             if (facilitiesList.isEmpty()) {
                 "No suitable facilities found"
             } else {
                 "${facilitiesList.size} suitable found"
             }
-        
-        
-        
+
+
     }
-    
+
     private fun loadToForm(animalCase: AnimalCareRow) {
-        
+
         animalIdField.text = formatReference(animalCase.animal.animalId)
         caseCombobox.value = animalCase.animal.caseId
         speciesComboBox.value = animalCase.animal.species
         sexComboBox.value = animalCase.animal.sex
         conditionComboBox.value = animalCase.animal.condition
-        loadCheckBox(requirementsGrid, animalCase.resources.requirements?: emptySet())
+        loadCheckBox(requirementsGrid, animalCase.resources.requirements ?: emptySet())
         rehCaseTextArea.text = animalCase.resources.rehabilitationCase
-        loadCheckBox(staffSkillsGrid, animalCase.resources.staffSkills?: emptySet())
-        loadCheckBox(equipmentGrid, animalCase.resources.equipment?: emptySet())
-        loadCheckBox(featureGrid, animalCase.resources.features?: emptySet())
+        loadCheckBox(staffSkillsGrid, animalCase.resources.staffSkills ?: emptySet())
+        loadCheckBox(equipmentGrid, animalCase.resources.equipment ?: emptySet())
+        loadCheckBox(featureGrid, animalCase.resources.features ?: emptySet())
         typeComboBox.value = animalCase.resources.facilityType
         statusComboBox.value = animalCase.resources.status
-        
+
         loadAssignedFacilities()
         assignedFacComboBox.value = assignedFacComboBox.items.find {
             it.id == animalCase.resources.assignedFacility
         }
     }
-    
-    
-    
+
+
     private fun clearCheckBox(grid: GridPane) {
         grid.children.filterIsInstance<CheckBox>().forEach { it.isSelected = false }
     }
@@ -301,9 +308,10 @@ class AnimalCaseController(
             .filterIsInstance<CheckBox>()
             .filter { it.isSelected }
             .map { checkbox ->
-                val value = checkbox.userData as? String?: throw IllegalArgumentException("Missing userData for checkbox: ${checkbox.text}")
+                val value = checkbox.userData as? String
+                    ?: throw IllegalArgumentException("Missing userData for checkbox: ${checkbox.text}")
                 enumValueOf<T>(value)
-             }
+            }
             .toSet()
         println(item)
         return item
@@ -315,14 +323,14 @@ class AnimalCaseController(
             checkbox.isSelected = checkbox.userData in selectedValues
         }
     }
-    
-    
+
+
     @FXML
     private fun handleSave() {
         println("save")
         try {
             val selectAnimalCase = animalsCareTable.selectionModel.selectedItem
-            
+
             val sex = sexComboBox.value ?: throw IllegalArgumentException("Please select a sex")
 
             val species = speciesComboBox.value ?: throw IllegalArgumentException("Please select species")
@@ -330,28 +338,28 @@ class AnimalCaseController(
             val caseId = caseCombobox.value ?: throw IllegalArgumentException("Please select a case")
 
             val condition = conditionComboBox.value ?: throw IllegalArgumentException("Please select conditon")
-            
+
             val requiredFeatures = getSelectedCheckboxes<FacilityFeature>(featureGrid)
             val facilityType = typeComboBox.value
             val assignedFacility = assignedFacComboBox.value?.id
             val animalId = selectAnimalCase?.animal?.animalId
 
-            
+
             if (selectAnimalCase == null) {
 
-                if (assignedFacility != null){
+                if (assignedFacility != null) {
                     val suitable = orchestrator.checkAssignedFacility(
                         assignedFacility,
-                        species, 
-                        requiredFeatures = requiredFeatures, 
-                            facilityType = facilityType,
-                                
-                        
-                    )
-                    if(!suitable) {
+                        species,
+                        requiredFeatures = requiredFeatures,
+                        facilityType = facilityType,
+
+
+                        )
+                    if (!suitable) {
                         loadAssignedFacilities()
                         throw IllegalArgumentException("Update assigned facility")
-                    } 
+                    }
                 }
 
                 val newAnimalCase = orchestrator.createAnimalCase(
@@ -367,29 +375,29 @@ class AnimalCaseController(
                     facilityType = facilityType,
                     status = statusComboBox.value,
                     assignedFacility = assignedFacComboBox.value?.id
-                    
+
                 )
                 animalCareItems.add(newAnimalCase)
-                
+
                 animalIdField.text = formatReference(newAnimalCase.animal.animalId)
                 animalsCareTable.selectionModel.select(newAnimalCase)
-                
+
                 showInfo("Saved", "Animal case created successfully")
             } else {
-                if (assignedFacility != null){
+                if (assignedFacility != null) {
                     val suitable = orchestrator.checkAssignedFacility(
                         assignedFacility,
-                        species, 
-                        requiredFeatures = requiredFeatures, 
-                            facilityType = facilityType,
-                                animalId = animalId
-                                
-                        
+                        species,
+                        requiredFeatures = requiredFeatures,
+                        facilityType = facilityType,
+                        animalId = animalId
+
+
                     )
-                    if(!suitable) {
+                    if (!suitable) {
                         loadAssignedFacilities()
                         throw IllegalArgumentException("Update assigned facility first")
-                    } 
+                    }
                 }
                 val updateAnimal = orchestrator.updateAnimalCase(
                     animalId = selectAnimalCase.animal.animalId,
@@ -413,20 +421,19 @@ class AnimalCaseController(
 
                 showInfo("Updated", "Facility updated successfully")
             }
-            
-                
-            
-        } catch(e: IllegalArgumentException) {
-             showError("Error!", e.message ?: "Invalid Data")
+
+
+        } catch (e: IllegalArgumentException) {
+            showError("Error!", e.message ?: "Invalid Data")
         }
-        
-        
-        
+
+
     }
+
     @FXML
     private fun handleDel() {
         println("del")
-        
+
         try {
             val selectAnimalCase = animalsCareTable.selectionModel.selectedItem
 
@@ -442,7 +449,7 @@ class AnimalCaseController(
             )
 
             if (!confirmed) return
-            
+
             orchestrator.deleteAnimalCaseById(selectAnimalCase.animal.animalId)
 
             animalCareItems.remove(selectAnimalCase)
@@ -454,10 +461,11 @@ class AnimalCaseController(
             showError("Delete failed", e.message ?: "Animal Case could not be found")
         }
     }
+
     @FXML
     private fun handleClear() {
         println("clear")
-        
+
         animalsCareTable.selectionModel.clearSelection()
         animalIdField.clear()
         caseCombobox.value = null

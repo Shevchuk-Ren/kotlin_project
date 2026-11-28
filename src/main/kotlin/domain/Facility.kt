@@ -35,7 +35,7 @@ class Facility(
         private var nextFacilityId = 1
 
         fun restoreNextId(lastId: Int) {
-            nextFacilityId = maxOf(lastId, nextFacilityId)
+            nextFacilityId = maxOf(lastId, nextFacilityId, lastId + 1)
         }
     }
 
