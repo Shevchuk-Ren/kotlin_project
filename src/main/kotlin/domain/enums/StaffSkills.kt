@@ -9,5 +9,7 @@ enum class StaffSkills(val displayName: String) {
     RECORD_KEEPER("Record Keeper"),
     AID("First Aid"),
     SURGEON("Surgeon"),
-    MAINTENANCE("Enclosure Maintenance"),
+    MAINTENANCE("Enclosure Maintenance");
+
+    override fun toString() = displayName
 }
