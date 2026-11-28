@@ -1,6 +1,5 @@
 package persistence.dt0
 
-import domain.enums.Availability
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -9,5 +8,5 @@ data class EquipmentData(
     val type: String,
     val location: String,
     val quantity: Int,
-    val availability: Availability
+    val availability: String,
 )

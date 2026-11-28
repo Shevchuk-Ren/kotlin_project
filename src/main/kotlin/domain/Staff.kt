@@ -4,8 +4,13 @@ import domain.enums.Availability
 import domain.enums.StaffRole
 import domain.enums.StaffSkills
 
-class Staff(name: String, role: StaffRole, availability: Availability, skills: Set<StaffSkills>) {
+class Staff(
+    name: String,
+    role: StaffRole,
+    availability: Availability,
+    skills: Set<StaffSkills>,
     val staffId: Int = nextStaffId++
+) {
 
     var name: String = name
         private set

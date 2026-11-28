@@ -5,10 +5,14 @@ import domain.enums.EquipmentType
 import domain.enums.Locations
 
 
-class Equipment(type: EquipmentType, location: Locations, quantity: Int, availability: Availability) {
-
-
+class Equipment(
+    type: EquipmentType,
+    location: Locations,
+    quantity: Int,
+    availability: Availability,
     val equipmentId: Int = nextEquipmentId++
+) {
+
     var type: EquipmentType = type
         private set
     var location: Locations = location

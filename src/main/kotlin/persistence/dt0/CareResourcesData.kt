@@ -11,7 +11,7 @@ data class CareResourcesData(
     val staffSkills: Set<String>? = emptySet(),
     val equipment: Set<String>? = emptySet(),
     val features: Set<String>? = emptySet(),
-    val facilityType: String,
+    val facilityType: String? = null,
     val status: String,
-    val assignedFacility: Int?
+    val assignedFacility: Int? = null
 )
