@@ -307,5 +307,6 @@
             "status": "OPEN",
             "assignedFacility": 4
         }
-    ]
+    ],
+    "staffAvailability": []
 }

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane
+    xmlns="http://javafx.com/javafx/25.0.1"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="controller.CarePlanController"
+    prefWidth="1133.0"
+    prefHeight="917.0">
+
+    <center>
+        <ScrollPane
+            fitToWidth="true"
+            vbarPolicy="AS_NEEDED">
+
+            <content>
+                <VBox
+                    alignment="TOP_CENTER"
+                    spacing="20.0"
+                    prefWidth="1120.0">
+
+                    <padding>
+                        <Insets
+                            top="20"
+                            right="20"
+                            bottom="20"
+                            left="20"/>
+                    </padding>
+
+                    <Label text="Care Plan Management">
+                        <font>
+                            <Font size="22"/>
+                        </font>
+                    </Label>
+
+                    <Label text="Staff Availability">
+                        <font>
+                            <Font name="System Bold" size="18"/>
+                        </font>
+                    </Label>
+
+                    <GridPane
+                        alignment="TOP_CENTER"
+                        hgap="15"
+                        vgap="20"
+                        maxWidth="1000">
+
+                        <columnConstraints>
+                            <ColumnConstraints
+                                prefWidth="150"
+                                hgrow="NEVER"/>
+                            <ColumnConstraints
+                                minWidth="100"
+                                hgrow="ALWAYS"/>
+                            <ColumnConstraints
+                                prefWidth="150"
+                                hgrow="NEVER"/>
+                            <ColumnConstraints
+                                minWidth="100"
+                                hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label
+                            text="Staff Member"
+                            GridPane.columnIndex="0"
+                            GridPane.rowIndex="0"/>
+
+                        <ComboBox
+                            fx:id="staffComboBox"
+                            maxWidth="Infinity"
+                            GridPane.columnIndex="1"
+                            GridPane.rowIndex="0"/>
+
+                        <Label
+                            text="Available Date"
+                            GridPane.columnIndex="2"
+                            GridPane.rowIndex="0"/>
+
+                        <DatePicker
+                            fx:id="datePicker"
+                            maxWidth="Infinity"
+                            GridPane.columnIndex="3"
+                            GridPane.rowIndex="0"/>
+
+                        <Label
+                            text="Start Time"
+                            GridPane.columnIndex="0"
+                            GridPane.rowIndex="1"/>
+
+                        <ComboBox
+                            fx:id="startComboBox"
+                            maxWidth="Infinity"
+                            GridPane.columnIndex="1"
+                            GridPane.rowIndex="1"/>
+
+                        <Label
+                            text="End Time"
+                            GridPane.columnIndex="2"
+                            GridPane.rowIndex="1"/>
+
+                        <ComboBox
+                            fx:id="endComboBox"
+                            maxWidth="Infinity"
+                            GridPane.columnIndex="3"
+                            GridPane.rowIndex="1"/>
+
+                    </GridPane>
+
+                    <HBox
+                        alignment="CENTER_RIGHT"
+                        spacing="12"
+                        maxWidth="1000">
+
+                        <padding>
+                            <Insets top="10" bottom="10"/>
+                        </padding>
+
+                        <Button
+                            text="Clear"
+                            onAction="#handleAvailabilityClear"/>
+
+                        <Button
+                            text="Delete"
+                            onAction="#handleAvailabilityDelete"/>
+
+                        <Button
+                            text="Save"
+                            onAction="#handleAvailabilitySave"/>
+
+                    </HBox>
+
+                    <Label text="Staff Availability Records">
+                        <font>
+                            <Font name="System Bold" size="18"/>
+                        </font>
+                    </Label>
+
+                    <TableView
+                        fx:id="availabilityTable"
+                        prefHeight="220"
+                        maxWidth="Infinity">
+
+                        <columnResizePolicy>
+                            <TableView
+                                fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+
+                        <columns>
+                            <TableColumn
+                                fx:id="staffColumn"
+                                text="Staff Member"/>
+
+                            <TableColumn
+                                fx:id="dateColumn"
+                                text="Date"/>
+
+                            <TableColumn
+                                fx:id="startColumn"
+                                text="Start Time"/>
+
+                            <TableColumn
+                                fx:id="endColumn"
+                                text="End Time"/>
+                        </columns>
+                    </TableView>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

@@ -39,6 +39,11 @@
                   <fx:include source="AnimalView.fxml"/>
                </content>
             </Tab>
+             <Tab text="Care Plans">
+               <content>
+                  <fx:include source="CarePlanView.fxml"/>
+               </content>
+            </Tab>
         </tabs>
       </TabPane>
    </center>

@@ -43,6 +43,13 @@ class DesktopMain : Application() {
             staffService,
             resourcesService
         )
+        
+        val staffAvailabilityRepository = StaffAvailabilityRepository()
+
+        val staffAvailabilityService = StaffAvailabilityService(
+            staffAvailabilityRepository,
+            staffService
+            )
 
 //        persistence
         val persistenceManager = PersistenceManager()
@@ -53,7 +60,8 @@ class DesktopMain : Application() {
             equipmentRepository,
             staffRepository,
             animalRepository,
-            resourcesRepository
+            resourcesRepository,
+            staffAvailabilityRepository
 
         )
 //        restored saved data before loading fxml
@@ -89,10 +97,14 @@ class DesktopMain : Application() {
 
                 AnimalCaseController::class.java ->
                     AnimalCaseController(animalCaseOrchestrator)
+                
+                CarePlanController::class.java ->
+                    CarePlanController(staffAvailabilityService,staffService)
 
                 else ->
                     controllerClass.getDeclaredConstructor().newInstance()
             }
+            
         }
 
 

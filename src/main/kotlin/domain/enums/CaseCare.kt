@@ -9,7 +9,8 @@ enum class CaseCare(val displayName: String) {
     REHABILITATION("Rehabilitation"),
     FEEDING("Feeding Assistance"),
     HYDRATION("Hydration"),
-    QUARANTINE("Quarantine Care");
+    QUARANTINE("Quarantine Care"),
+    CLEANING("Enclosure Cleaning");
 
     override fun toString(): String = displayName
     

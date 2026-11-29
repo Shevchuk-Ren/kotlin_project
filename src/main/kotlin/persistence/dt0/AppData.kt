@@ -1,5 +1,6 @@
 package persistence.dt0
 
+
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -10,5 +11,6 @@ data class AppData(
     val equipments: List<EquipmentData> = emptyList(),
     val staff: List<StaffData> = emptyList(),
     val animals: List<AnimalData> = emptyList(),
-    val careResurces: List<CareResourcesData> = emptyList()
+    val careResurces: List<CareResourcesData> = emptyList(),
+    val staffAvailability: List<StaffAvailabilityData> = emptyList()
 )
