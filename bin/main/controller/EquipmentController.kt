@@ -12,9 +12,11 @@ import javafx.scene.control.*
 import repository.EquipmentRepository
 import service.EquipmentService
 
-class EquipmentController {
-    private val repository = EquipmentRepository()
-    private val service = EquipmentService(repository)
+class EquipmentController(
+    private val service: EquipmentService
+) {
+    
+
 
     // table
     private val equipItems = FXCollections.observableArrayList<Equipment>()

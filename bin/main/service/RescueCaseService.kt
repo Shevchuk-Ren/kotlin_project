@@ -76,6 +76,10 @@ class RescueCaseService(private val repository: RescueCaseRepository) {
             repository.save(rescueCase)
 
             return rescueCase
-        } 
+        }
+    
+    fun getAllCaseIds(): List<Int> {
+        return repository.findAll().map { it.caseId }.toList()
+    }
 
 }

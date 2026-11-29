@@ -15,12 +15,12 @@ class CareResourcesService(private val repository: CareResourcesRepository) {
         animalId: Int,
         requirements: Set<CaseCare>,
         rehabilitationCase: String? = "",
-        staffSkills: Set<StaffSkills>?,
-        equipment: Set<EquipmentType>?,
-        features: Set<FacilityFeature>?,
+        staffSkills: Set<StaffSkills>,
+        equipment: Set<EquipmentType>,
+        features: Set<FacilityFeature>,
         facilityType: FacilityType?,
-        status: CaseStatus?,
-        assignedFacility: String?
+        status: CaseStatus,
+        assignedFacility: Int?
     ): CareResources {
         
         val addResources = CareResources(
@@ -50,16 +50,19 @@ class CareResourcesService(private val repository: CareResourcesRepository) {
     fun deleteById(id: Int): Boolean {
         return repository.delete(id)
     }
+    fun findByAnimalId(id: Int): CareResources? {
+        return repository.findByAnimalId(id)
+    }
     fun update(
         rehabId: Int,
         requirements: Set<CaseCare>,
         rehabilitationCase: String? = "",
-        staffSkills: Set<StaffSkills>?,
-        equipment: Set<EquipmentType>?,
-        features: Set<FacilityFeature>?,
+        staffSkills: Set<StaffSkills>,
+        equipment: Set<EquipmentType>,
+        features: Set<FacilityFeature>,
         facilityType: FacilityType?,
-        status: CaseStatus?,
-        assignedFacility: String?): CareResources {
+        status: CaseStatus,
+        assignedFacility: Int?): CareResources {
             val editResources = repository.findById(rehabId) ?: throw IllegalArgumentException("Equipment $rehabId not found")
 
             editResources.updateDetails(
