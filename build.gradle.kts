@@ -3,6 +3,7 @@ plugins {
     kotlin("plugin.serialization") version "2.4.20"
     application
     id("org.openjfx.javafxplugin") version "0.1.0"
+    scala
 }
 
 group = "org.wildlife"
@@ -31,6 +32,7 @@ javafx {
 dependencies {
     testImplementation(kotlin("test"))
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
+    implementation("org.scala-lang:scala3-library_3:3.9.0")
 }
 
 tasks.test {

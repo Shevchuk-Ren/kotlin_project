@@ -12,9 +12,11 @@ import javafx.scene.layout.GridPane
 import repository.FacilityRepository
 import service.FacilityService
 
-class FacilitiesController {
-    private val repository = FacilityRepository()
-    private val service = FacilityService(repository)
+class FacilitiesController(
+    private val service: FacilityService
+) {
+
+    
 
     private val facItems = FXCollections.observableArrayList<Facility>()
 

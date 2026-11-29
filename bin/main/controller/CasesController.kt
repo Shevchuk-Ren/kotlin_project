@@ -13,9 +13,10 @@ import repository.RescueCaseRepository
 import service.RescueCaseService
 import java.time.LocalDate
 
-class CasesController {
-    private val repository = RescueCaseRepository()
-    private val service = RescueCaseService(repository)
+class CasesController(
+    private val service: RescueCaseService
+) {
+    
 
     private val caseItems = FXCollections.observableArrayList<CaseRescue>()
 
