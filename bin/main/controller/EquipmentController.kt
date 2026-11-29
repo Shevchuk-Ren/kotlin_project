@@ -9,13 +9,11 @@ import javafx.beans.property.ReadOnlyStringWrapper
 import javafx.collections.FXCollections
 import javafx.fxml.FXML
 import javafx.scene.control.*
-import repository.EquipmentRepository
 import service.EquipmentService
 
 class EquipmentController(
     private val service: EquipmentService
 ) {
-    
 
 
     // table
@@ -81,6 +79,7 @@ class EquipmentController(
                 0
             )
         setupTable()
+        loadAllItems()
 
         equipmentTable.selectionModel.selectedItemProperty().addListener { _, _, selectedCase ->
 
@@ -88,6 +87,10 @@ class EquipmentController(
                 loadEquipToForm(selectedCase)
             }
         }
+    }
+
+    private fun loadAllItems() {
+        equipItems.setAll(service.getAllEquiptments())
     }
 
     // formatter

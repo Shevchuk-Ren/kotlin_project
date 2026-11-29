@@ -3,16 +3,19 @@ package orchestrator
 import domain.Facility
 import domain.enums.*
 import model.AnimalCareRow
+import model.MatchingResult
 import service.AnimalService
 import service.CareResourcesService
 import service.FacilityService
 import service.RescueCaseService
+import service.ResourceMatchingService
 
 class AnimalCaseOrchestrator(
     private val animalService: AnimalService,
     private val resourcesService: CareResourcesService,
     private val facilityService: FacilityService,
-    private val caseService: RescueCaseService
+    private val caseService: RescueCaseService,
+    private val matchingService: ResourceMatchingService
 ) {
     fun getCasesId(): List<Int> {
         val items = caseService.getAllCases().map { it.caseId }.sorted()
@@ -131,7 +134,7 @@ class AnimalCaseOrchestrator(
 
     fun checkFacilityCapacity(id: Int, animalId: Int? = null): Int {
         return resourcesService.getAllResources()
-            .count { it.assignedFacility == id && (animalId == null || it.animalId == animalId) }
+            .count { it.assignedFacility == id && (animalId == null || it.animalId != animalId) }
 
     }
 
@@ -215,4 +218,33 @@ class AnimalCaseOrchestrator(
         }
 
     }
+    
+    fun findResourceMatches(
+    species: Animals,
+    facilityType: FacilityType?,
+    features: Set<FacilityFeature>,
+    equipment: Set<EquipmentType>,
+    skills: Set<StaffSkills>,
+    preferredFacilityId: Int?,
+    currentAnimalId: Int?
+): List<MatchingResult> {
+
+    return matchingService.findMatches(
+        species = species,
+        facilityType = facilityType,
+        features = features,
+        equipment = equipment,
+        skills = skills,
+        preferredFacilityId = preferredFacilityId,
+        currentAnimalId = currentAnimalId
+    )
+}
+fun getMatchingFacilityName(id: Int): String =
+    matchingService.getFacilityName(id)
+
+fun getMatchingEquipmentNames(ids: List<Int>): String =
+    matchingService.getEquipmentNames(ids)
+
+fun getMatchingStaffNames(ids: List<Int>): String =
+    matchingService.getStaffNames(ids)
 }

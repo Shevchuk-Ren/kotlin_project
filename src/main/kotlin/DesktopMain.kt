@@ -36,6 +36,13 @@ class DesktopMain : Application() {
 
         val resourcesRepository = CareResourcesRepository()
         val resourcesService = CareResourcesService(resourcesRepository)
+        
+        val matchingService = ResourceMatchingService(
+            facilityService,
+            equipmentService,
+            staffService,
+            resourcesService
+        )
 
 //        persistence
         val persistenceManager = PersistenceManager()
@@ -58,7 +65,8 @@ class DesktopMain : Application() {
             animalService = animalService,
             resourcesService = resourcesService,
             facilityService = facilityService,
-            caseService = rescueService
+            caseService = rescueService,
+            matchingService = matchingService
         )
 
         val loader = FXMLLoader(

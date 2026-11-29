@@ -9,10 +9,10 @@ class Facility(
     suitableSpecies: Set<Animals>,
     types: FacilityType,
     features: Set<FacilityFeature>,
-    availability: Availability
+    availability: Availability,
+    val facilityId: Int = nextFacilityId++
 ) {
 
-    val facilityId: Int = NextFacilityId++
 
     var name: String = name
         private set
@@ -32,7 +32,11 @@ class Facility(
         private set
 
     companion object {
-        private var NextFacilityId = 1
+        private var nextFacilityId = 1
+
+        fun restoreNextId(lastId: Int) {
+            nextFacilityId = maxOf(lastId, nextFacilityId, lastId + 1)
+        }
     }
 
     init {

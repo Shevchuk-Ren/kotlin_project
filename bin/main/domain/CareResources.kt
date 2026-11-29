@@ -1,11 +1,6 @@
 package domain
 
-import domain.enums.CaseCare
-import domain.enums.CaseStatus
-import domain.enums.EquipmentType
-import domain.enums.FacilityFeature
-import domain.enums.FacilityType
-import domain.enums.StaffSkills
+import domain.enums.*
 
 class CareResources(
     animalId: Int,
@@ -16,40 +11,46 @@ class CareResources(
     features: Set<FacilityFeature>? = emptySet(),
     facilityType: FacilityType?,
     status: CaseStatus,
-    assignedFacility: Int?) {
-        val rehabId: Int = nextRehabId++
-        var requirements: Set<CaseCare>? = requirements
-            private set
-        var rehabilitationCase: String? = rehabilitationCase
-            private set
-        var staffSkills: Set<StaffSkills>? = staffSkills
-            private set
-        var equipment: Set<EquipmentType>? = equipment
-            private set
-        var features: Set<FacilityFeature>? = features
-            private set
-        var facilityType: FacilityType? = facilityType
-            private set
-        var status: CaseStatus? = status
-            private set
-        var assignedFacility: Int? = assignedFacility
-            private set
-        var animalId: Int = animalId
-            private set
-        
-        companion object {
-            private var nextRehabId = 1
-            }
-            
-        fun updateDetails(
-            newRequirements: Set<CaseCare>,
-            newRehabilitationCase: String? = "",
-            newStaffSkills: Set<StaffSkills>,
-            newEquipment: Set<EquipmentType>,
-            newFeatures: Set<FacilityFeature>,
-            newFacilityType: FacilityType?,
-            newStatus: CaseStatus,
-            newAssignedFacility: Int?
+    assignedFacility: Int?,
+    val rehabId: Int = nextRehabId++
+) {
+
+    var requirements: Set<CaseCare>? = requirements
+        private set
+    var rehabilitationCase: String? = rehabilitationCase
+        private set
+    var staffSkills: Set<StaffSkills>? = staffSkills
+        private set
+    var equipment: Set<EquipmentType>? = equipment
+        private set
+    var features: Set<FacilityFeature>? = features
+        private set
+    var facilityType: FacilityType? = facilityType
+        private set
+    var status: CaseStatus = status
+        private set
+    var assignedFacility: Int? = assignedFacility
+        private set
+    var animalId: Int = animalId
+        private set
+
+    companion object {
+        private var nextRehabId = 1
+
+        fun restoreNextId(lastId: Int) {
+            nextRehabId = maxOf(lastId, nextRehabId, lastId + 1)
+        }
+    }
+
+    fun updateDetails(
+        newRequirements: Set<CaseCare>,
+        newRehabilitationCase: String? = "",
+        newStaffSkills: Set<StaffSkills>,
+        newEquipment: Set<EquipmentType>,
+        newFeatures: Set<FacilityFeature>,
+        newFacilityType: FacilityType?,
+        newStatus: CaseStatus,
+        newAssignedFacility: Int?
     ) {
         requirements = newRequirements
         rehabilitationCase = newRehabilitationCase
@@ -60,5 +61,5 @@ class CareResources(
         status = newStatus
         assignedFacility = newAssignedFacility
     }
-            
-    }
+
+}

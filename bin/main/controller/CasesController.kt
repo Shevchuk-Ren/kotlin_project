@@ -9,14 +9,13 @@ import javafx.beans.property.ReadOnlyStringWrapper
 import javafx.collections.FXCollections
 import javafx.fxml.FXML
 import javafx.scene.control.*
-import repository.RescueCaseRepository
 import service.RescueCaseService
 import java.time.LocalDate
 
 class CasesController(
     private val service: RescueCaseService
 ) {
-    
+
 
     private val caseItems = FXCollections.observableArrayList<CaseRescue>()
 
@@ -96,6 +95,7 @@ class CasesController(
                 1
             )
         setupTable()
+        loadAllCases()
 
         casesTable.selectionModel.selectedItemProperty().addListener { _, _, selectedCase ->
 
@@ -103,6 +103,10 @@ class CasesController(
                 loadCaseToForm(selectedCase)
             }
         }
+    }
+
+    private fun loadAllCases() {
+        caseItems.setAll(service.getAllCases())
     }
 
     private fun formatCaseReference(caseId: Int): String {

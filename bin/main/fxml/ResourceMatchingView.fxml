@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/25.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.ResourceMatchingController"
+      spacing="15"
+      prefWidth="950"
+      prefHeight="550">
+
+    <padding>
+        <Insets top="20" right="20"
+                bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Resource Matching"
+           style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+    <Label fx:id="matchingInfoLabel"
+           text="Matching resources..."
+           wrapText="true"/>
+
+    <TableView fx:id="matchingTable"
+               VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="facilityColumn"
+                         text="Facility"
+                         prefWidth="250"/>
+            <TableColumn fx:id="equipmentColumn"
+                         text="Equipment"
+                         prefWidth="320"/>
+            <TableColumn fx:id="staffColumn"
+                         text="Staff"
+                         prefWidth="320"/>
+        </columns>
+    </TableView>
+
+    <HBox alignment="CENTER_RIGHT">
+        <Button text="Close"
+                onAction="#handleClose"/>
+    </HBox>
+
+</VBox>
+

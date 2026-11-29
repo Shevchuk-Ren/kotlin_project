@@ -93,6 +93,53 @@
             "features": [
                 "MEDICAL_TREATMENT",
                 "QUARANTINE",
+                "HEATING",
+                "SURGERY"
+            ],
+            "availability": "AVAILABLE"
+        },
+        {
+            "facilityId": 4,
+            "name": "Medical Surgery",
+            "location": "EMERGENCY_CARE",
+            "capacity": 2,
+            "suitableSpecies": [
+                "BADGER",
+                "FOX",
+                "SQUIRREL",
+                "HEDGEHOG",
+                "OWL",
+                "RABBIT",
+                "DEER"
+            ],
+            "types": "QUARANTINE_ROOM",
+            "features": [
+                "TEMPERATURE_CONTROL",
+                "MEDICAL_TREATMENT",
+                "QUARANTINE",
+                "HEATING",
+                "SURGERY",
+                "REHABILITATION"
+            ],
+            "availability": "AVAILABLE"
+        },
+        {
+            "facilityId": 5,
+            "name": "Surgery",
+            "location": "RESCUE_CENTRE",
+            "capacity": 3,
+            "suitableSpecies": [
+                "BADGER",
+                "FOX",
+                "SQUIRREL",
+                "HEDGEHOG",
+                "OWL",
+                "RABBIT",
+                "DEER"
+            ],
+            "types": "MEDICAL_ROOM",
+            "features": [
+                "MEDICAL_TREATMENT",
                 "SURGERY"
             ],
             "availability": "AVAILABLE"
@@ -126,6 +173,27 @@
             "location": "SMALL_MAMMAL_SHELTER",
             "quantity": 2,
             "availability": "AVAILABLE"
+        },
+        {
+            "equipmentId": 5,
+            "type": "AID",
+            "location": "EMERGENCY_CARE",
+            "quantity": 2,
+            "availability": "AVAILABLE"
+        },
+        {
+            "equipmentId": 6,
+            "type": "FEEDING",
+            "location": "EMERGENCY_CARE",
+            "quantity": 2,
+            "availability": "AVAILABLE"
+        },
+        {
+            "equipmentId": 7,
+            "type": "FEEDING",
+            "location": "RESCUE_CENTRE",
+            "quantity": 10,
+            "availability": "AVAILABLE"
         }
     ],
     "staff": [
@@ -135,7 +203,10 @@
             "role": "VET_NURSE",
             "availability": "AVAILABLE",
             "skills": [
-                "REHABILITATION"
+                "FEEDING",
+                "MEDICINE",
+                "REHABILITATION",
+                "AID"
             ]
         },
         {
@@ -177,6 +248,13 @@
             "species": "RABBIT",
             "sex": "MALE",
             "condition": "INJURED"
+        },
+        {
+            "animalId": 2,
+            "caseId": 2,
+            "species": "FOX",
+            "sex": "FEMALE",
+            "condition": "INJURED"
         }
     ],
     "careResurces": [
@@ -196,22 +274,39 @@
                 "REHABILITATION"
             ],
             "equipment": [
-                "TRANSPORT",
                 "AID"
             ],
             "features": [
-                "TEMPERATURE_CONTROL",
-                "MEDICAL_TREATMENT",
                 "QUARANTINE",
-                "OUTDOOR_ACCESS",
-                "HEATING",
-                "WATER_ACCESS",
-                "SURGERY",
-                "REHABILITATION"
+                "HEATING"
             ],
             "facilityType": "MEDICAL_ROOM",
             "status": "OPEN",
             "assignedFacility": null
+        },
+        {
+            "rehabId": 2,
+            "animalId": 2,
+            "requirements": [
+                "AID",
+                "WOUND_CARE",
+                "HYDRATION"
+            ],
+            "rehabilitationCase": "",
+            "staffSkills": [
+                "FEEDING",
+                "AID"
+            ],
+            "equipment": [
+                "AID",
+                "FEEDING"
+            ],
+            "features": [
+                "MEDICAL_TREATMENT"
+            ],
+            "facilityType": "QUARANTINE_ROOM",
+            "status": "OPEN",
+            "assignedFacility": 4
         }
     ]
 }

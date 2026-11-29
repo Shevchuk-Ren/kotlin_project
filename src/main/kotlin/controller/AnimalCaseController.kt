@@ -9,6 +9,11 @@ import javafx.scene.layout.GridPane
 import model.AnimalCareRow
 import model.FacilityOption
 import orchestrator.AnimalCaseOrchestrator
+import javafx.fxml.FXMLLoader
+import javafx.scene.Parent
+import javafx.scene.Scene
+import javafx.stage.Modality
+import javafx.stage.Stage
 
 class AnimalCaseController(
     private val orchestrator: AnimalCaseOrchestrator
@@ -323,6 +328,80 @@ class AnimalCaseController(
             checkbox.isSelected = checkbox.userData in selectedValues
         }
     }
+    
+@FXML
+private fun handleFindMatching() {
+    try {
+        println("Open")
+        val species = speciesComboBox.value
+            ?: throw IllegalArgumentException("Please select an animal species first")
+
+        val requiredFeatures =
+            getSelectedCheckboxes<FacilityFeature>(featureGrid)
+
+        val requiredEquipment =
+            getSelectedCheckboxes<EquipmentType>(equipmentGrid)
+
+        val requiredSkills =
+            getSelectedCheckboxes<StaffSkills>(staffSkillsGrid)
+
+        val facilityType = typeComboBox.value
+
+        val preferredFacilityId = assignedFacComboBox.value?.id
+
+        val currentAnimalId =
+            animalsCareTable.selectionModel.selectedItem?.animal?.animalId
+
+        val loader = FXMLLoader(
+            javaClass.getResource("/fxml/ResourceMatchingView.fxml")
+                ?: error("ResourceMatchingView.fxml not found")
+        )
+        loader.setControllerFactory { controllerClass ->
+    when (controllerClass) {
+        ResourceMatchingController::class.java ->
+            ResourceMatchingController(orchestrator)
+
+        else ->
+            controllerClass.getDeclaredConstructor().newInstance()
+    }
+}
+
+
+        val root = loader.load<Parent>()
+
+        val controller = loader.getController<ResourceMatchingController>()
+
+        controller.setMatchingRequirements(
+            species = species,
+            facilityType = facilityType,
+            features = requiredFeatures,
+            equipment = requiredEquipment,
+            skills = requiredSkills,
+            preferredFacilityId = preferredFacilityId,
+            currentAnimalId = currentAnimalId
+        )
+
+        Stage().apply {
+            title = "Resource Matching"
+            scene = Scene(root, 950.0, 550.0)
+            initModality(Modality.WINDOW_MODAL)
+            initOwner(animalsCareTable.scene.window)
+        }.showAndWait()
+
+    } catch (e: Exception) {
+    e.printStackTrace()
+
+    var cause: Throwable? = e
+    while (cause?.cause != null) {
+        cause = cause.cause
+    }
+
+    showError(
+        "Resource Matching",
+        "${cause?.javaClass?.simpleName}: ${cause?.message}"
+    )
+}
+}
 
 
     @FXML

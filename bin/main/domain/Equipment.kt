@@ -1,15 +1,18 @@
 package domain
 
 import domain.enums.Availability
-import domain.enums.Locations
 import domain.enums.EquipmentType
+import domain.enums.Locations
 
 
-class Equipment(type: EquipmentType, location: Locations, quantity: Int, availability: Availability) {
-    
-    
-    
-    val equipmentId: Int = NextEquipmentId++
+class Equipment(
+    type: EquipmentType,
+    location: Locations,
+    quantity: Int,
+    availability: Availability,
+    val equipmentId: Int = nextEquipmentId++
+) {
+
     var type: EquipmentType = type
         private set
     var location: Locations = location
@@ -18,18 +21,23 @@ class Equipment(type: EquipmentType, location: Locations, quantity: Int, availab
         private set
     var availability: Availability = availability
         private set
-    
+
     // private val availableLocations = locations.toMutableMap()
-    
-    init{
+
+    init {
         require(quantity >= 0) {
             "Quantity must be greater than -1"
         }
     }
-    
+
     companion object {
-        private var NextEquipmentId = 1
+        private var nextEquipmentId = 1
+
+        fun restoreNextId(lastId: Int) {
+            nextEquipmentId = maxOf(lastId, nextEquipmentId, lastId + 1)
+        }
     }
+
     fun updateDetails(
         newType: EquipmentType,
         newLocation: Locations,
@@ -46,11 +54,11 @@ class Equipment(type: EquipmentType, location: Locations, quantity: Int, availab
     }
     // fun getAvailableLocations(): Set<String> =
     //     availableLocations.filterValues {it > 0}.keys
-    
+
     // fun getQuantity(location: String): Int {
     //     return availableLocations[location] ?: 0
     // }
-    
+
     // fun getTotalQuantity(): Int {
     //     return availableLocations.values.sum()
     // }
