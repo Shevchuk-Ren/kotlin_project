@@ -4,8 +4,13 @@ import domain.enums.Availability
 import domain.enums.StaffRole
 import domain.enums.StaffSkills
 
-class Staff(name: String, role: StaffRole, availability: Availability, skills: Set<StaffSkills>) {
-    val staffId: Int = NextStaffId++
+class Staff(
+    name: String,
+    role: StaffRole,
+    availability: Availability,
+    skills: Set<StaffSkills>,
+    val staffId: Int = nextStaffId++
+) {
 
     var name: String = name
         private set
@@ -17,7 +22,11 @@ class Staff(name: String, role: StaffRole, availability: Availability, skills: S
         private set
 
     companion object {
-        private var NextStaffId = 1
+        private var nextStaffId = 1
+
+        fun restoreNextId(lastId: Int) {
+            nextStaffId = maxOf(lastId, nextStaffId, lastId + 1)
+        }
     }
 
     fun updateDetails(
