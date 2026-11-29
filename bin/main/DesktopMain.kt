@@ -99,7 +99,7 @@ class DesktopMain : Application() {
                     AnimalCaseController(animalCaseOrchestrator)
                 
                 CarePlanController::class.java ->
-                    CarePlanController(staffAvailabilityService,staffService)
+                    CarePlanController(staffAvailabilityService,staffService, animalCaseOrchestrator)
 
                 else ->
                     controllerClass.getDeclaredConstructor().newInstance()

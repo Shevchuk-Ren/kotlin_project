@@ -308,5 +308,13 @@
             "assignedFacility": 4
         }
     ],
-    "staffAvailability": []
+    "staffAvailability": [
+        {
+            "availabilityId": 1,
+            "staffId": 1,
+            "date": "2026-11-29",
+            "startTime": "09:00",
+            "endTime": "18:30"
+        }
+    ]
 }

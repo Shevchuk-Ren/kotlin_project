@@ -3,22 +3,32 @@ package controller
 
 import domain.Staff
 import domain.StaffAvailability
+import domain.enums.CaseCare
 import javafx.beans.property.ReadOnlyStringWrapper
 import javafx.collections.FXCollections
 import javafx.fxml.FXML
 import javafx.scene.control.*
 import javafx.util.StringConverter
+import model.AnimalCareRow
+import model.CareActivityInput
+import model.ScheduledCareActivity
+import orchestrator.AnimalCaseOrchestrator
 import service.StaffAvailabilityService
 import service.StaffService
 import java.time.LocalTime
 
 class CarePlanController(
     private val availabilityService: StaffAvailabilityService,
-    private val staffService: StaffService
+    private val staffService: StaffService,
+    private val animalCaseOrchestrator: AnimalCaseOrchestrator
 ) {
 
     private val availabilityItems =
         FXCollections.observableArrayList<StaffAvailability>()
+    private val activityItems =
+    FXCollections.observableArrayList<CareActivityInput>()
+
+    private var nextActivityId = 1
 
     // Staff Availability table
 
@@ -41,6 +51,46 @@ class CarePlanController(
     @FXML
     private lateinit var endColumn:
         TableColumn<StaffAvailability, String>
+    
+    
+
+
+    @FXML
+    private lateinit var activityTable:
+        TableView<CareActivityInput>
+
+    @FXML
+    private lateinit var activityAnimalColumn:
+        TableColumn<CareActivityInput, String>
+
+    @FXML
+    private lateinit var activityTypeColumn:
+        TableColumn<CareActivityInput, String>
+
+    @FXML
+    private lateinit var activityDurationColumn:
+        TableColumn<CareActivityInput, String>
+
+    @FXML
+    private lateinit var activityWindowColumn:
+        TableColumn<CareActivityInput, String>
+
+    @FXML
+    private lateinit var activityDependencyColumn:
+        TableColumn<CareActivityInput, String>
+
+    @FXML
+    private lateinit var dependsOnComboBox:
+        ComboBox<CareActivityInput>
+    
+    @FXML
+    private lateinit var generationStatusLabel: Label
+    
+    
+    
+    @FXML
+    private lateinit var scheduleTable:
+    TableView<ScheduledCareActivity>
 
     // Staff Availability form
 
@@ -55,6 +105,26 @@ class CarePlanController(
 
     @FXML
     private lateinit var endComboBox: ComboBox<LocalTime>
+    
+    @FXML
+    private lateinit var animalComboBox: ComboBox<AnimalCareRow>
+
+    @FXML
+    private lateinit var activityComboBox: ComboBox<CaseCare>
+    
+    
+    @FXML
+    private lateinit var planningDatePicker: DatePicker
+
+    @FXML
+    private lateinit var durationSpinner: Spinner<Int>
+
+    @FXML
+    private lateinit var earliestStartComboBox: ComboBox<LocalTime>
+
+    @FXML
+    private lateinit var latestEndComboBox: ComboBox<LocalTime>
+
 
     @FXML
     fun initialize() {
@@ -81,6 +151,16 @@ class CarePlanController(
 
         startComboBox.items.setAll(times)
         endComboBox.items.setAll(times)
+        earliestStartComboBox.items.setAll(times)
+        latestEndComboBox.items.setAll(times)
+        
+        durationSpinner.valueFactory =
+        SpinnerValueFactory.IntegerSpinnerValueFactory(
+        5,
+        480,
+        30,
+        5
+        )
 
         staffComboBox.setOnShowing {
             loadStaff()
@@ -98,6 +178,29 @@ class CarePlanController(
                     loadAvailabilityToForm(selected)
                 }
             }
+        
+        loadAnimals()
+
+        animalComboBox.valueProperty().addListener { _, _, _ ->
+        loadCareRequirements() }
+
+        animalComboBox.setOnShowing {loadAnimals()
+        }
+        
+        setupActivityTable()
+
+    activityTable.selectionModel
+        .selectedItemProperty()
+        .addListener { _, _, selected ->
+            if (selected != null) {
+                loadActivityToForm(selected)
+            }
+        }
+
+    animalComboBox.valueProperty()
+        .addListener { _, _, _ ->
+            loadDependencies()
+        }
     }
 
     private fun loadStaff() {
@@ -142,12 +245,65 @@ class CarePlanController(
 
         availabilityTable.items = availabilityItems
     }
+    
+    
+private fun setupActivityTable() {
+
+    activityAnimalColumn.setCellValueFactory { cell ->
+        val animalId = cell.value.animalId
+
+        val animal = animalCaseOrchestrator
+            .getAllAnimalCaseItems()
+            .find { it.animal.animalId == animalId }
+
+        ReadOnlyStringWrapper(
+            animal?.toString() ?: "AC-$animalId"
+        )
+    }
+
+    activityTypeColumn.setCellValueFactory { cell ->
+        ReadOnlyStringWrapper(
+            cell.value.activityType.toString()
+        )
+    }
+
+    activityDurationColumn.setCellValueFactory { cell ->
+        ReadOnlyStringWrapper(
+            "${cell.value.durationMinutes} min"
+        )
+    }
+
+    activityWindowColumn.setCellValueFactory { cell ->
+        ReadOnlyStringWrapper(
+            "${cell.value.earliestStart} - ${cell.value.latestEnd}"
+        )
+    }
+
+    activityDependencyColumn.setCellValueFactory { cell ->
+        val dependencyId = cell.value.dependsOnActivityId
+
+        ReadOnlyStringWrapper(
+            dependencyId?.let { "Activity #$it" } ?: "None"
+        )
+    }
+
+    activityTable.items = activityItems
+}
+
 
     private fun loadAvailability() {
         availabilityItems.setAll(
             availabilityService.getAllItems()
         )
     }
+    
+    private fun loadAnimals() {
+        val selectedAnimalId = animalComboBox.value?.animal?.animalId
+        val animals = animalCaseOrchestrator.getAllAnimalCaseItems()
+
+        animalComboBox.items.setAll(animals)
+        animalComboBox.value = animals.find {it.animal.animalId == selectedAnimalId}
+}
 
     private fun loadAvailabilityToForm(
         availability: StaffAvailability
@@ -162,6 +318,67 @@ class CarePlanController(
         startComboBox.value = availability.startTime
         endComboBox.value = availability.endTime
     }
+    
+    private fun loadCareRequirements() {
+        val selectedAnimal = animalComboBox.value
+        val requirements = selectedAnimal?.resources?.requirements.orEmpty().sortedBy { it.displayName }
+
+        activityComboBox.items.setAll(requirements)
+        activityComboBox.value = null
+    }
+    
+    
+private fun loadDependencies() {
+    val animalId = animalComboBox.value?.animal?.animalId
+    val selectedActivity =
+        activityTable.selectionModel.selectedItem
+
+    val dependencies = activityItems.filter { activity ->
+        activity.animalId == animalId &&
+        (
+            selectedActivity == null ||
+            activity.activityId < selectedActivity.activityId
+        )
+    }
+
+    dependsOnComboBox.items.setAll(dependencies)
+
+    dependsOnComboBox.value =
+        dependencies.find {
+            it.activityId ==
+                dependsOnComboBox.value?.activityId
+        }
+    }
+    
+    
+private fun loadActivityToForm(
+    activity: CareActivityInput
+) {
+    loadAnimals()
+
+    animalComboBox.value =
+        animalComboBox.items.find {
+            it.animal.animalId == activity.animalId
+        }
+
+    loadCareRequirements()
+
+    activityComboBox.value = activity.activityType
+    durationSpinner.valueFactory.value =
+        activity.durationMinutes
+
+    earliestStartComboBox.value = activity.earliestStart
+    latestEndComboBox.value = activity.latestEnd
+
+    loadDependencies()
+
+    dependsOnComboBox.value =
+        dependsOnComboBox.items.find {
+            it.activityId == activity.dependsOnActivityId
+        }
+}
+
+
 
     @FXML
     private fun handleAvailabilitySave() {
@@ -316,4 +533,173 @@ class CarePlanController(
             .filter { it == ButtonType.OK }
             .isPresent
     }
+    
+    
+@FXML
+private fun handleActivitySave() {
+    try {
+        val animal = animalComboBox.value
+            ?: throw IllegalArgumentException(
+                "Please select an animal"
+            )
+
+        val activityType = activityComboBox.value
+            ?: throw IllegalArgumentException(
+                "Please select a care requirement"
+            )
+
+        val date = planningDatePicker.value
+            ?: throw IllegalArgumentException(
+                "Please select planning date"
+            )
+
+        val duration = durationSpinner.value
+
+        val earliest = earliestStartComboBox.value
+            ?: throw IllegalArgumentException(
+                "Please select earliest start"
+            )
+
+        val latest = latestEndComboBox.value
+            ?: throw IllegalArgumentException(
+                "Please select latest end"
+            )
+
+        require(
+            java.time.Duration.between(
+                earliest,
+                latest
+            ).toMinutes() >= duration
+        ) {
+            "Activity duration exceeds the time window"
+        }
+
+        val selected =
+            activityTable.selectionModel.selectedItem
+
+        val dependencyId =
+            dependsOnComboBox.value?.activityId
+
+        val newActivity = CareActivityInput(
+            activityId = selected?.activityId
+                ?: nextActivityId,
+            animalId = animal.animal.animalId,
+            activityType = activityType,
+            durationMinutes = duration,
+            earliestStart = earliest,
+            latestEnd = latest,
+            dependsOnActivityId = dependencyId
+        )
+
+        if (selected == null) {
+
+            activityItems.add(newActivity)
+            nextActivityId++
+
+            showInfo(
+                "Saved",
+                "Care activity added to daily plan"
+            )
+
+        } else {
+
+            if (!checkAction(
+                    "Update Care Activity",
+                    "Update selected activity?",
+                    "Are you sure you want to update?"
+                )
+            ) return
+
+            val index = activityItems.indexOf(selected)
+
+            activityItems[index] = newActivity
+
+            showInfo(
+                "Updated",
+                "Care activity updated successfully"
+            )
+        }
+
+        planningDatePicker.isDisable = true
+
+        handleActivityClear()
+
+    } catch (e: IllegalArgumentException) {
+        showError(
+            "Care Activity",
+            e.message ?: "Invalid data"
+        )
+    }
+  }
+    
+@FXML
+private fun handleActivityDelete() {
+    try {
+        val selected =
+            activityTable.selectionModel.selectedItem
+                ?: throw IllegalArgumentException(
+                    "Please select an activity first"
+                )
+
+        val hasDependents = activityItems.any {
+            it.dependsOnActivityId == selected.activityId
+        }
+
+        require(!hasDependents) {
+            "Another activity depends on this one. " +
+                "Remove the dependency first."
+        }
+
+        if (!checkAction(
+                "Delete Care Activity",
+                "Delete selected activity?",
+                "Are you sure you want to delete?"
+            )
+        ) return
+
+        activityItems.remove(selected)
+
+        planningDatePicker.isDisable =
+            activityItems.isNotEmpty()
+
+        handleActivityClear()
+
+        showInfo(
+            "Deleted",
+            "Care activity removed successfully"
+        )
+
+    } catch (e: IllegalArgumentException) {
+        showError(
+            "Delete Failed",
+            e.message ?: "Cannot delete activity"
+        )
+    }
+   }
+   
+   
+@FXML
+private fun handleActivityClear() {
+    activityTable.selectionModel.clearSelection()
+
+    animalComboBox.value = null
+    activityComboBox.value = null
+
+    durationSpinner.valueFactory.value = 30
+
+    earliestStartComboBox.value = null
+    latestEndComboBox.value = null
+
+    dependsOnComboBox.value = null
+    dependsOnComboBox.items.clear()
+}
+
+@FXML
+private fun handleGenerateCarePlan() {
+    showInfo(
+        "Care Plan",
+        "Scala care plan generator"
+    )
+}
+
 }

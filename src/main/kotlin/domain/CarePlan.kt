@@ -1,5 +1,6 @@
 package domain
 
+import model.ScheduledCareActivity
 import java.time.LocalDate
 
 class CarePlan(
