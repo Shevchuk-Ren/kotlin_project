@@ -463,6 +463,13 @@ private fun handleFindMatching() {
 
                 showInfo("Saved", "Animal case created successfully")
             } else {
+                val confirmed = checkAction(
+                "Update Animal Case",
+                "Update ${formatReference(selectAnimalCase.animal.animalId)}?",
+                "Are you sure you want to update?"
+            )
+
+                if (!confirmed) return
                 if (assignedFacility != null) {
                     val suitable = orchestrator.checkAssignedFacility(
                         assignedFacility,

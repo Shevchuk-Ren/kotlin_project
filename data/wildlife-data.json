@@ -134,8 +134,7 @@
                 "SQUIRREL",
                 "HEDGEHOG",
                 "OWL",
-                "RABBIT",
-                "DEER"
+                "RABBIT"
             ],
             "types": "MEDICAL_ROOM",
             "features": [
@@ -233,7 +232,7 @@
             "staffId": 5,
             "name": "Olivia Bennett",
             "role": "VOLUNTEER",
-            "availability": "AVAILABLE",
+            "availability": "IN_USE",
             "skills": [
                 "HANDLING",
                 "FEEDING",
