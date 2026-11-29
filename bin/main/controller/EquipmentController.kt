@@ -227,6 +227,13 @@ class EquipmentController(
 
                 showInfo("Saved", "Equipment created successfully")
             } else {
+                val confirmed = checkAction(
+                "Update Equipment",
+                "Update ${formatReference(selectEq.equipmentId)}?",
+                "Are you sure you want to update?"
+            )
+
+                if (!confirmed) return
                 val updateEq = service.updateEquipment(
                     equipmentId = selectEq.equipmentId,
                     type = typeComboBox.value,

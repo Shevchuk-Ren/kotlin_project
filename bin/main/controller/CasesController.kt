@@ -262,6 +262,13 @@ class CasesController(
 
                 showInfo("Saved", "Rescue Case created successfully")
             } else {
+                val confirmed = checkAction(
+                "Update Rescue Case",
+                "Update ${formatCaseReference(selectCase.caseId)}?",
+                "Are you sure you want to update?"
+            )
+
+                if (!confirmed) return
                 val updateCase = service.updateCase(
                     caseId = selectCase.caseId,
                     reportedDate = date,

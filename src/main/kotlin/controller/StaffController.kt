@@ -235,6 +235,13 @@ class StaffController(
 
                 showInfo("Saved", "Facility created successfully")
             } else {
+                val confirmed = checkAction(
+                "Update Staff",
+                "Update ${formatReference(selectStaff.staffId)}?",
+                "Are you sure you want to update?"
+            )
+
+                if (!confirmed) return
                 val updateStaff = service.update(
                     staffId = selectStaff.staffId,
                     name = nameField.text,
