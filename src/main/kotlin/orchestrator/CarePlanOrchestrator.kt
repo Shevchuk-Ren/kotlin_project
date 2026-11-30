@@ -1,6 +1,7 @@
 
 package orchestrator
 
+import domain.CarePlan
 import model.CareActivityInput
 import model.CarePlanGenerationResult
 import service.CarePlanService
@@ -29,5 +30,19 @@ class CarePlanOrchestrator(
 
     fun getEquipmentNames(ids: List<Int>): String {
         return matchingService.getEquipmentNames(ids)
+    }
+    
+    fun saveCarePlan(
+        date: LocalDate,
+        result: CarePlanGenerationResult): CarePlan {
+        return carePlanService.saveCarePlan(date, result)
+    }
+
+    fun getCarePlanByDate(date: LocalDate): CarePlan? {
+        return carePlanService.getCarePlanByDate(date)
+    }
+
+    fun deleteCarePlan(planId: Int) {
+        carePlanService.deleteCarePlan(planId)
     }
 }

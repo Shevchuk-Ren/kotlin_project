@@ -320,5 +320,67 @@
             "startTime": "08:00",
             "endTime": "20:00"
         }
+    ],
+    "carePlans": [
+        {
+            "planId": 1,
+            "date": "2026-11-30",
+            "activities": [
+                {
+                    "activityId": 2,
+                    "animalId": 2,
+                    "activityType": "AID",
+                    "durationMinutes": 30,
+                    "earliestStart": "08:00",
+                    "latestEnd": "20:00",
+                    "dependsOnActivityId": null,
+                    "startTime": "08:00",
+                    "endTime": "08:30",
+                    "staffIds": [
+                        1
+                    ],
+                    "facilityId": 4,
+                    "equipmentIds": [
+                        5
+                    ]
+                },
+                {
+                    "activityId": 1,
+                    "animalId": 1,
+                    "activityType": "AID",
+                    "durationMinutes": 30,
+                    "earliestStart": "08:30",
+                    "latestEnd": "19:30",
+                    "dependsOnActivityId": null,
+                    "startTime": "08:30",
+                    "endTime": "09:00",
+                    "staffIds": [
+                        1
+                    ],
+                    "facilityId": 1,
+                    "equipmentIds": [
+                        5
+                    ]
+                },
+                {
+                    "activityId": 3,
+                    "animalId": 1,
+                    "activityType": "WOUND_CARE",
+                    "durationMinutes": 30,
+                    "earliestStart": "09:00",
+                    "latestEnd": "20:30",
+                    "dependsOnActivityId": 1,
+                    "startTime": "09:00",
+                    "endTime": "09:30",
+                    "staffIds": [
+                        1
+                    ],
+                    "facilityId": 1,
+                    "equipmentIds": [
+                        5
+                    ]
+                }
+            ]
+        }
     ]
 }

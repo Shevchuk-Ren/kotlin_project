@@ -11,11 +11,13 @@ import javafx.scene.control.*
 import javafx.util.StringConverter
 import model.AnimalCareRow
 import model.CareActivityInput
+import model.CarePlanGenerationResult
 import model.ScheduledCareActivity
 import orchestrator.AnimalCaseOrchestrator
 import orchestrator.CarePlanOrchestrator
 import service.StaffAvailabilityService
 import service.StaffService
+import java.time.LocalDate
 import java.time.LocalTime
 
 class CarePlanController(
@@ -159,6 +161,13 @@ class CarePlanController(
 
     @FXML
     private lateinit var latestEndComboBox: ComboBox<LocalTime>
+    
+    @FXML
+    private lateinit var savedPlanDatePicker: DatePicker
+
+    private var generatedResult: CarePlanGenerationResult? = null
+    private var generatedDate: LocalDate? = null
+    private var generatedActivities: List<CareActivityInput> = emptyList()
 
 
     @FXML
@@ -805,6 +814,10 @@ private fun handleGenerateCarePlan() {
             date = date,
             activities = activityItems.toList()
         )
+        
+        generatedResult = result
+        generatedDate = date
+        generatedActivities = activityItems.toList()
 
         scheduleItems.setAll(result.scheduled)
 
@@ -868,6 +881,137 @@ private fun formatUnscheduledActivity(activityId: Int): String {
         "${activity.earliestStart}–${activity.latestEnd} " +
         "(${activity.durationMinutes} min)"
 }
+
+
+@FXML
+private fun handleSaveCarePlan() {
+    try {
+        val result = generatedResult
+            ?: throw IllegalArgumentException(
+                "Please generate a care plan first"
+            )
+
+        val date = generatedDate
+            ?: throw IllegalArgumentException(
+                "Planning date is missing"
+            )
+
+        require(result.isComplete) {
+            "Only complete care plans can be saved"
+        }
+
+        require(
+            planningDatePicker.value == date &&
+            activityItems.toList() == generatedActivities
+        ) {
+            "Care activities have changed. Please generate the plan again."
+        }
+
+        val existing =
+            carePlanOrchestrator.getCarePlanByDate(date)
+
+        if (existing != null) {
+            if (!checkAction(
+                    "Replace Care Plan",
+                    "A care plan already exists for $date",
+                    "Replace the existing schedule?"
+                )
+            ) return
+        }
+
+        carePlanOrchestrator.saveCarePlan(date, result)
+
+        savedPlanDatePicker.value = date
+
+        showInfo(
+            "Care Plan Saved",
+            "Care plan saved successfully"
+        )
+
+    } catch (e: IllegalArgumentException) {
+        showError(
+            "Save Care Plan",
+            e.message ?: "Unable to save care plan"
+        )
+    }
+    }
+    
+    
+@FXML
+private fun handleLoadCarePlan() {
+    try {
+        val date = savedPlanDatePicker.value
+            ?: throw IllegalArgumentException(
+                "Please select a plan date"
+            )
+
+        val plan = carePlanOrchestrator.getCarePlanByDate(date)
+            ?: throw IllegalArgumentException(
+                "No saved care plan found for $date"
+            )
+
+        scheduleItems.setAll(plan.activities)
+
+        generationStatusLabel.text =
+            "Saved care plan: ${plan.activities.size} activities - $date"
+
+        showInfo(
+            "Care Plan Loaded",
+            "Saved care plan loaded successfully"
+        )
+
+    } catch (e: IllegalArgumentException) {
+        showError(
+            "Load Care Plan",
+            e.message ?: "Unable to load care plan"
+        )
+    }
+    }
+    
+    
+@FXML
+private fun handleDeleteCarePlan() {
+    try {
+        val date = savedPlanDatePicker.value
+            ?: throw IllegalArgumentException(
+                "Please select a plan date"
+            )
+
+        val plan = carePlanOrchestrator.getCarePlanByDate(date)
+            ?: throw IllegalArgumentException(
+                "No saved care plan found for $date"
+            )
+
+        if (!checkAction(
+                "Delete Care Plan",
+                "Delete care plan for $date?",
+                "This action will remove the saved schedule."
+            )
+        ) return
+
+        carePlanOrchestrator.deleteCarePlan(plan.planId)
+
+        scheduleItems.clear()
+        generationStatusLabel.text = "No care plan displayed"
+
+        generatedResult = null
+        generatedDate = null
+        generatedActivities = emptyList()
+
+        showInfo(
+            "Care Plan Deleted",
+            "Saved care plan deleted successfully"
+        )
+
+    } catch (e: IllegalArgumentException) {
+        showError(
+            "Delete Care Plan",
+            e.message ?: "Unable to delete care plan"
+        )
+    }
+    }
+
+    
 
 
 }

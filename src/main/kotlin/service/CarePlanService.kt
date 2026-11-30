@@ -1,10 +1,12 @@
 
 package service
 
+import domain.CarePlan
 import domain.enums.Availability
 import model.CareActivityInput
 import model.CarePlanGenerationResult
 import model.ScheduledCareActivity
+import repository.CarePlanRepository
 import java.time.LocalDate
 import java.time.LocalTime
 
@@ -14,7 +16,8 @@ class CarePlanService(
     private val staffService: StaffService,
     private val availabilityService: StaffAvailabilityService,
     private val facilityService: FacilityService,
-    private val equipmentService: EquipmentService
+    private val equipmentService: EquipmentService,
+    private val carePlanRepository: CarePlanRepository
 ) {
 
 
@@ -268,4 +271,51 @@ class CarePlanService(
             }
         )
     }
+    
+    
+fun saveCarePlan(
+    date: LocalDate,
+    result: CarePlanGenerationResult
+): CarePlan {
+
+    require(result.isComplete) {
+        "Cannot save an incomplete care plan"
+    }
+
+    require(result.scheduled.isNotEmpty()) {
+        "Cannot save an empty care plan"
+    }
+
+    val existingPlan = carePlanRepository.findByDate(date)
+
+    return if (existingPlan != null) {
+
+        existingPlan.updateDetails(result.scheduled)
+        carePlanRepository.save(existingPlan)
+
+    } else {
+
+        val newPlan = CarePlan(
+            date = date,
+            activities = result.scheduled
+        )
+
+        carePlanRepository.save(newPlan)
+    }
+    }
+    
+    fun getAllCarePlans(): List<CarePlan> {
+        return carePlanRepository.findAll()
+}
+
+    fun getCarePlanByDate(date: LocalDate): CarePlan? {
+        return carePlanRepository.findByDate(date)
+}
+
+    fun deleteCarePlan(id: Int) {
+        require(carePlanRepository.delete(id)) {
+            "Care plan not found"
+    }
+}
+
 }

@@ -12,5 +12,6 @@ data class AppData(
     val staff: List<StaffData> = emptyList(),
     val animals: List<AnimalData> = emptyList(),
     val careResurces: List<CareResourcesData> = emptyList(),
-    val staffAvailability: List<StaffAvailabilityData> = emptyList()
+    val staffAvailability: List<StaffAvailabilityData> = emptyList(),
+    val carePlans: List<CarePlanData> = emptyList()
 )

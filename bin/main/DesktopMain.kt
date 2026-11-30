@@ -51,6 +51,18 @@ class DesktopMain : Application() {
             staffAvailabilityRepository,
             staffService
             )
+        
+        val carePlanRepository = CarePlanRepository()
+        
+        val carePlanService = CarePlanService(
+            animalService,
+            resourcesService,
+            staffService,
+            staffAvailabilityService,
+            facilityService,
+            equipmentService,
+            carePlanRepository
+        )
             
 
 //        persistence
@@ -63,7 +75,8 @@ class DesktopMain : Application() {
             staffRepository,
             animalRepository,
             resourcesRepository,
-            staffAvailabilityRepository
+            staffAvailabilityRepository,
+            carePlanRepository = carePlanRepository
 
         )
 //        restored saved data before loading fxml
@@ -79,14 +92,7 @@ class DesktopMain : Application() {
             matchingService = matchingService
         )
         
-        val carePlanService = CarePlanService(
-            animalService,
-            resourcesService,
-            staffService,
-            staffAvailabilityService,
-            facilityService,
-            equipmentService
-        )
+        
 
         val carePlanOrchestrator = CarePlanOrchestrator(
             carePlanService,

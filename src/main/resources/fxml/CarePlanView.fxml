@@ -347,7 +347,18 @@
 
 
 </HBox>
-    
+
+<HBox
+    alignment="CENTER_RIGHT"
+    spacing="12"
+    maxWidth="1000">
+
+    <Button
+        text="Save Care Plan"
+        onAction="#handleSaveCarePlan"/>
+
+</HBox>
+
 
 <Label text="Generated Care Schedule">
     <font>
@@ -398,6 +409,33 @@
             text="Equipment"/>
     </columns>
 </TableView>
+
+<Label text="Saved Care Plans">
+    <font>
+        <Font name="System Bold" size="18"/>
+    </font>
+</Label>
+
+<HBox
+    alignment="CENTER"
+    spacing="12"
+    maxWidth="1000">
+
+    <Label text="Plan Date"/>
+
+    <DatePicker
+        fx:id="savedPlanDatePicker"
+        prefWidth="200"/>
+
+    <Button
+        text="Load Care Plan"
+        onAction="#handleLoadCarePlan"/>
+
+    <Button
+        text="Delete Care Plan"
+        onAction="#handleDeleteCarePlan"/>
+
+</HBox>
 
 
                 </VBox>
