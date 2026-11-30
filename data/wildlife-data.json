@@ -177,7 +177,7 @@
             "equipmentId": 5,
             "type": "AID",
             "location": "EMERGENCY_CARE",
-            "quantity": 2,
+            "quantity": 1,
             "availability": "AVAILABLE"
         },
         {
@@ -213,10 +213,7 @@
             "name": "Emily Carter",
             "role": "REHABILITATOR",
             "availability": "AVAILABLE",
-            "skills": [
-                "FEEDING",
-                "REHABILITATION"
-            ]
+            "skills": []
         },
         {
             "staffId": 4,
@@ -281,7 +278,7 @@
             ],
             "facilityType": "MEDICAL_ROOM",
             "status": "OPEN",
-            "assignedFacility": null
+            "assignedFacility": 1
         },
         {
             "rehabId": 2,
@@ -310,11 +307,18 @@
     ],
     "staffAvailability": [
         {
-            "availabilityId": 1,
-            "staffId": 1,
-            "date": "2026-11-29",
+            "availabilityId": 4,
+            "staffId": 4,
+            "date": "2026-11-30",
             "startTime": "09:00",
-            "endTime": "18:30"
+            "endTime": "12:00"
+        },
+        {
+            "availabilityId": 5,
+            "staffId": 1,
+            "date": "2026-11-30",
+            "startTime": "08:00",
+            "endTime": "20:00"
         }
     ]
 }

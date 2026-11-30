@@ -5,6 +5,7 @@ import javafx.scene.Parent
 import javafx.scene.Scene
 import javafx.stage.Stage
 import orchestrator.AnimalCaseOrchestrator
+import orchestrator.CarePlanOrchestrator
 import persistence.DataPersistenceService
 import persistence.PersistenceManager
 import repository.*
@@ -50,6 +51,7 @@ class DesktopMain : Application() {
             staffAvailabilityRepository,
             staffService
             )
+            
 
 //        persistence
         val persistenceManager = PersistenceManager()
@@ -76,6 +78,20 @@ class DesktopMain : Application() {
             caseService = rescueService,
             matchingService = matchingService
         )
+        
+        val carePlanService = CarePlanService(
+            animalService,
+            resourcesService,
+            staffService,
+            staffAvailabilityService,
+            facilityService,
+            equipmentService
+        )
+
+        val carePlanOrchestrator = CarePlanOrchestrator(
+            carePlanService,
+            matchingService
+        )
 
         val loader = FXMLLoader(
             javaClass.getResource("/fxml/MainView.fxml") ?: error("MainView.fxml not found")
@@ -99,7 +115,7 @@ class DesktopMain : Application() {
                     AnimalCaseController(animalCaseOrchestrator)
                 
                 CarePlanController::class.java ->
-                    CarePlanController(staffAvailabilityService,staffService, animalCaseOrchestrator)
+                    CarePlanController(staffAvailabilityService,staffService, animalCaseOrchestrator, carePlanOrchestrator)
 
                 else ->
                     controllerClass.getDeclaredConstructor().newInstance()

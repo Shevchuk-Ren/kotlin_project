@@ -13,6 +13,7 @@ import model.AnimalCareRow
 import model.CareActivityInput
 import model.ScheduledCareActivity
 import orchestrator.AnimalCaseOrchestrator
+import orchestrator.CarePlanOrchestrator
 import service.StaffAvailabilityService
 import service.StaffService
 import java.time.LocalTime
@@ -20,7 +21,8 @@ import java.time.LocalTime
 class CarePlanController(
     private val availabilityService: StaffAvailabilityService,
     private val staffService: StaffService,
-    private val animalCaseOrchestrator: AnimalCaseOrchestrator
+    private val animalCaseOrchestrator: AnimalCaseOrchestrator,
+    private val carePlanOrchestrator: CarePlanOrchestrator
 ) {
 
     private val availabilityItems =
@@ -29,6 +31,10 @@ class CarePlanController(
     FXCollections.observableArrayList<CareActivityInput>()
 
     private var nextActivityId = 1
+    
+    private val scheduleItems =
+    FXCollections.observableArrayList<ScheduledCareActivity>()
+
 
     // Staff Availability table
 
@@ -78,6 +84,35 @@ class CarePlanController(
     @FXML
     private lateinit var activityDependencyColumn:
         TableColumn<CareActivityInput, String>
+        
+    
+    @FXML
+    private lateinit var scheduleStartColumn:
+        TableColumn<ScheduledCareActivity, String>
+
+    @FXML
+    private lateinit var scheduleEndColumn:
+        TableColumn<ScheduledCareActivity, String>
+
+    @FXML
+    private lateinit var scheduleAnimalColumn:
+        TableColumn<ScheduledCareActivity, String>
+
+    @FXML
+    private lateinit var scheduleActivityColumn:
+        TableColumn<ScheduledCareActivity, String>
+
+    @FXML
+    private lateinit var scheduleStaffColumn:
+        TableColumn<ScheduledCareActivity, String>
+
+    @FXML
+    private lateinit var scheduleFacilityColumn:
+        TableColumn<ScheduledCareActivity, String>
+
+    @FXML
+    private lateinit var scheduleEquipmentColumn:
+        TableColumn<ScheduledCareActivity, String>
 
     @FXML
     private lateinit var dependsOnComboBox:
@@ -189,18 +224,21 @@ class CarePlanController(
         
         setupActivityTable()
 
-    activityTable.selectionModel
-        .selectedItemProperty()
-        .addListener { _, _, selected ->
-            if (selected != null) {
-                loadActivityToForm(selected)
+        activityTable.selectionModel
+            .selectedItemProperty()
+            .addListener { _, _, selected ->
+                if (selected != null) {
+                    loadActivityToForm(selected)
+                }
             }
-        }
 
-    animalComboBox.valueProperty()
-        .addListener { _, _, _ ->
-            loadDependencies()
-        }
+        animalComboBox.valueProperty()
+            .addListener { _, _, _ ->
+                loadDependencies()
+            }
+        
+        setupScheduleTable()
+    
     }
 
     private fun loadStaff() {
@@ -288,7 +326,64 @@ private fun setupActivityTable() {
     }
 
     activityTable.items = activityItems
+    }
+    
+    
+private fun setupScheduleTable() {
+
+    scheduleStartColumn.setCellValueFactory { cell ->
+        ReadOnlyStringWrapper(cell.value.startTime.toString())
+    }
+
+    scheduleEndColumn.setCellValueFactory { cell ->
+        ReadOnlyStringWrapper(cell.value.endTime.toString())
+    }
+
+    scheduleAnimalColumn.setCellValueFactory { cell ->
+        val animalId = cell.value.animalId
+
+        val animal = animalCaseOrchestrator
+            .getAllAnimalCaseItems()
+            .find { it.animal.animalId == animalId }
+
+        ReadOnlyStringWrapper(
+            animal?.toString() ?: "AC-$animalId"
+        )
+    }
+
+    scheduleActivityColumn.setCellValueFactory { cell ->
+        ReadOnlyStringWrapper(
+            cell.value.activityType.toString()
+        )
+    }
+
+    scheduleStaffColumn.setCellValueFactory { cell ->
+        ReadOnlyStringWrapper(
+            carePlanOrchestrator.getStaffNames(
+                cell.value.staffIds
+            )
+        )
+    }
+
+    scheduleFacilityColumn.setCellValueFactory { cell ->
+        ReadOnlyStringWrapper(
+            carePlanOrchestrator.getFacilityName(
+                cell.value.facilityId
+            )
+        )
+    }
+
+    scheduleEquipmentColumn.setCellValueFactory { cell ->
+        ReadOnlyStringWrapper(
+            carePlanOrchestrator.getEquipmentNames(
+                cell.value.equipmentIds
+            )
+        )
+    }
+
+    scheduleTable.items = scheduleItems
 }
+
 
 
     private fun loadAvailability() {
@@ -696,10 +791,83 @@ private fun handleActivityClear() {
 
 @FXML
 private fun handleGenerateCarePlan() {
-    showInfo(
-        "Care Plan",
-        "Scala care plan generator"
-    )
+    try {
+        val date = planningDatePicker.value
+            ?: throw IllegalArgumentException(
+                "Please select a planning date"
+            )
+
+        require(activityItems.isNotEmpty()) {
+            "Please add care activities first"
+        }
+
+        val result = carePlanOrchestrator.generateCarePlan(
+            date = date,
+            activities = activityItems.toList()
+        )
+
+        scheduleItems.setAll(result.scheduled)
+
+        val scheduledCount = result.scheduled.size
+        val totalCount = activityItems.size
+
+        if (result.isComplete) {
+            generationStatusLabel.text =
+                "Care plan generated: $scheduledCount/$totalCount activities scheduled"
+
+            showInfo(
+                "Care Plan",
+                "Care plan generated successfully"
+            )
+        } else {
+            val unscheduledDetails = result.unscheduledActivityIds
+                .joinToString("\n") { id ->
+                    formatUnscheduledActivity(id)
+                }
+
+            generationStatusLabel.text =
+                "Partial plan: $scheduledCount/$totalCount activities scheduled"
+
+            showError(
+            "Incomplete Care Plan",
+            "The following activities could not be scheduled:\n\n" +
+            unscheduledDetails +
+                "\n\nCheck staff availability, time windows and resource requirements."
+)
+        }
+
+    } catch (e: Exception) {
+        // Unwrap errors produced by Java Reflection.
+        var cause: Throwable = e
+
+        while (cause.cause != null) {
+            cause = cause.cause!!
+        }
+
+        showError(
+            "Care Plan Generation",
+            cause.message ?: "Unable to generate care plan"
+        )
+    }
+    }
+    
+    
+private fun formatUnscheduledActivity(activityId: Int): String {
+    val activity = activityItems.find {
+        it.activityId == activityId
+    } ?: return "Unknown Activity #$activityId"
+
+    val animal = animalCaseOrchestrator
+        .getAllAnimalCaseItems()
+        .find { it.animal.animalId == activity.animalId }
+
+    val animalName = animal?.toString()
+        ?: "Animal #${activity.animalId}"
+
+    return "$animalName - ${activity.activityType} - " +
+        "${activity.earliestStart}–${activity.latestEnd} " +
+        "(${activity.durationMinutes} min)"
 }
+
 
 }
