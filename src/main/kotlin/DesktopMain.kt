@@ -5,6 +5,7 @@ import javafx.scene.Parent
 import javafx.scene.Scene
 import javafx.stage.Stage
 import orchestrator.AnimalCaseOrchestrator
+import orchestrator.CarePlanOrchestrator
 import persistence.DataPersistenceService
 import persistence.PersistenceManager
 import repository.*
@@ -43,6 +44,26 @@ class DesktopMain : Application() {
             staffService,
             resourcesService
         )
+        
+        val staffAvailabilityRepository = StaffAvailabilityRepository()
+
+        val staffAvailabilityService = StaffAvailabilityService(
+            staffAvailabilityRepository,
+            staffService
+            )
+        
+        val carePlanRepository = CarePlanRepository()
+        
+        val carePlanService = CarePlanService(
+            animalService,
+            resourcesService,
+            staffService,
+            staffAvailabilityService,
+            facilityService,
+            equipmentService,
+            carePlanRepository
+        )
+            
 
 //        persistence
         val persistenceManager = PersistenceManager()
@@ -53,7 +74,9 @@ class DesktopMain : Application() {
             equipmentRepository,
             staffRepository,
             animalRepository,
-            resourcesRepository
+            resourcesRepository,
+            staffAvailabilityRepository,
+            carePlanRepository = carePlanRepository
 
         )
 //        restored saved data before loading fxml
@@ -67,6 +90,13 @@ class DesktopMain : Application() {
             facilityService = facilityService,
             caseService = rescueService,
             matchingService = matchingService
+        )
+        
+        
+
+        val carePlanOrchestrator = CarePlanOrchestrator(
+            carePlanService,
+            matchingService
         )
 
         val loader = FXMLLoader(
@@ -89,10 +119,14 @@ class DesktopMain : Application() {
 
                 AnimalCaseController::class.java ->
                     AnimalCaseController(animalCaseOrchestrator)
+                
+                CarePlanController::class.java ->
+                    CarePlanController(staffAvailabilityService,staffService, animalCaseOrchestrator, carePlanOrchestrator)
 
                 else ->
                     controllerClass.getDeclaredConstructor().newInstance()
             }
+            
         }
 
 

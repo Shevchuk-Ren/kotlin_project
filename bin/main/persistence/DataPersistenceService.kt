@@ -11,7 +11,9 @@ class DataPersistenceService(
     private val equipmentRepository: EquipmentRepository,
     private val staffRepository: StaffRepository,
     private val animalRepository: AnimalRepository,
-    private val careResourcesRepository: CareResourcesRepository
+    private val careResourcesRepository: CareResourcesRepository,
+    private val staffAvailabilityRepository: StaffAvailabilityRepository,
+    private val carePlanRepository: CarePlanRepository
 ) {
 
     fun saveData() {
@@ -32,7 +34,10 @@ class DataPersistenceService(
                 .map { it.toData() },
 
             careResurces = careResourcesRepository.findAll()
-                .map { it.toData() }
+                .map { it.toData() },
+            
+            staffAvailability = staffAvailabilityRepository.findAll().map {it.toData() },
+            carePlans = carePlanRepository.findAll().map { it.toData() }
         )
 
         persistenceManager.save(data)
@@ -48,6 +53,8 @@ class DataPersistenceService(
         val restoredStaff = data.staff.map { it.toDomain() }
         val restoredAnimals = data.animals.map { it.toDomain() }
         val restoredResources = data.careResurces.map { it.toDomain() }
+        val restoredStaffAvailability = data.staffAvailability.map { it.toDomain() }
+        val restoredCarePlans = data.carePlans.map { it.toDomain() }
 
         // 2. Restore repositories
         restoredCases.forEach { rescueCaseRepository.save(it) }
@@ -56,6 +63,8 @@ class DataPersistenceService(
         restoredStaff.forEach { staffRepository.save(it) }
         restoredAnimals.forEach { animalRepository.save(it) }
         restoredResources.forEach { careResourcesRepository.save(it) }
+        restoredStaffAvailability.forEach {staffAvailabilityRepository.save(it)}
+        restoredCarePlans.forEach {carePlanRepository.save(it)}
 
         // 3. Restore ID generators
         CaseRescue.restoreNextId(
@@ -81,5 +90,8 @@ class DataPersistenceService(
         CareResources.restoreNextId(
             restoredResources.maxOfOrNull { it.rehabId } ?: 0
         )
+        StaffAvailability.restoreNextId(restoredStaffAvailability.maxOfOrNull {it.availabilityId} ?: 0)
+        
+        CarePlan.restoreNextId(restoredCarePlans.maxOfOrNull { it.planId } ?: 0)
     }
 }
