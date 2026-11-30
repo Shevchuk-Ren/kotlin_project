@@ -26,6 +26,32 @@
             "status": "OPEN",
             "description": "Found by a park visitor near a footpath. Transported to the rescue centre for treatment",
             "caseDate": "2026-11-28T22:23:27.785537900"
+        },
+        {
+            "caseId": 3,
+            "reportedDate": "2026-11-29",
+            "location": "Hyde Park, London",
+            "species": "BADGER",
+            "animalCount": 1,
+            "reportedCondition": "Minor cuts and limping",
+            "initialAssessment": "First aid and observation required",
+            "requiredCare": "AID",
+            "status": "OPEN",
+            "description": "Demo animal assigned to same treatment facility as Fox to test facility scheduling conflicts",
+            "caseDate": "2026-11-29T10:00:00"
+        },
+        {
+            "caseId": 4,
+            "reportedDate": "2026-11-29",
+            "location": "Regents Park, London",
+            "species": "OWL",
+            "animalCount": 1,
+            "reportedCondition": "Possible wing injury",
+            "initialAssessment": "Requires assessment in a flight-capable medical room",
+            "requiredCare": "ASSESSMENT",
+            "status": "OPEN",
+            "description": "Demo animal with deliberately incompatible facility requirements for resource matching",
+            "caseDate": "2026-11-29T11:00:00"
         }
     ],
     "facilities": [
@@ -177,7 +203,7 @@
             "equipmentId": 5,
             "type": "AID",
             "location": "EMERGENCY_CARE",
-            "quantity": 1,
+            "quantity": 2,
             "availability": "AVAILABLE"
         },
         {
@@ -251,6 +277,20 @@
             "species": "FOX",
             "sex": "FEMALE",
             "condition": "INJURED"
+        },
+        {
+            "animalId": 3,
+            "caseId": 3,
+            "species": "BADGER",
+            "sex": "MALE",
+            "condition": "INJURED"
+        },
+        {
+            "animalId": 4,
+            "caseId": 4,
+            "species": "OWL",
+            "sex": "FEMALE",
+            "condition": "INJURED"
         }
     ],
     "careResurces": [
@@ -265,9 +305,7 @@
             ],
             "rehabilitationCase": "",
             "staffSkills": [
-                "MEDICINE",
-                "TRANSPORT",
-                "REHABILITATION"
+                "AID"
             ],
             "equipment": [
                 "AID"
@@ -290,12 +328,10 @@
             ],
             "rehabilitationCase": "",
             "staffSkills": [
-                "FEEDING",
                 "AID"
             ],
             "equipment": [
-                "AID",
-                "FEEDING"
+                "AID"
             ],
             "features": [
                 "MEDICAL_TREATMENT"
@@ -303,6 +339,45 @@
             "facilityType": "QUARANTINE_ROOM",
             "status": "OPEN",
             "assignedFacility": 4
+        },
+        {
+            "rehabId": 3,
+            "animalId": 3,
+            "requirements": [
+                "AID",
+                "WOUND_CARE"
+            ],
+            "rehabilitationCase": "Demo: shared facility conflict with Fox",
+            "staffSkills": [
+                "AID"
+            ],
+            "equipment": [
+                "AID"
+            ],
+            "features": [
+                "MEDICAL_TREATMENT"
+            ],
+            "facilityType": "QUARANTINE_ROOM",
+            "status": "OPEN",
+            "assignedFacility": 4
+        },
+        {
+            "rehabId": 4,
+            "animalId": 4,
+            "requirements": [
+                "ASSESSMENT"
+            ],
+            "rehabilitationCase": "Demo: no Medical Room has Flight Space",
+            "staffSkills": [
+                "MEDICINE"
+            ],
+            "equipment": [],
+            "features": [
+                "FLIGHT_SPACE"
+            ],
+            "facilityType": "MEDICAL_ROOM",
+            "status": "OPEN",
+            "assignedFacility": null
         }
     ],
     "staffAvailability": [
@@ -321,66 +396,5 @@
             "endTime": "20:00"
         }
     ],
-    "carePlans": [
-        {
-            "planId": 1,
-            "date": "2026-11-30",
-            "activities": [
-                {
-                    "activityId": 2,
-                    "animalId": 2,
-                    "activityType": "AID",
-                    "durationMinutes": 30,
-                    "earliestStart": "08:00",
-                    "latestEnd": "20:00",
-                    "dependsOnActivityId": null,
-                    "startTime": "08:00",
-                    "endTime": "08:30",
-                    "staffIds": [
-                        1
-                    ],
-                    "facilityId": 4,
-                    "equipmentIds": [
-                        5
-                    ]
-                },
-                {
-                    "activityId": 1,
-                    "animalId": 1,
-                    "activityType": "AID",
-                    "durationMinutes": 30,
-                    "earliestStart": "08:30",
-                    "latestEnd": "19:30",
-                    "dependsOnActivityId": null,
-                    "startTime": "08:30",
-                    "endTime": "09:00",
-                    "staffIds": [
-                        1
-                    ],
-                    "facilityId": 1,
-                    "equipmentIds": [
-                        5
-                    ]
-                },
-                {
-                    "activityId": 3,
-                    "animalId": 1,
-                    "activityType": "WOUND_CARE",
-                    "durationMinutes": 30,
-                    "earliestStart": "09:00",
-                    "latestEnd": "20:30",
-                    "dependsOnActivityId": 1,
-                    "startTime": "09:00",
-                    "endTime": "09:30",
-                    "staffIds": [
-                        1
-                    ],
-                    "facilityId": 1,
-                    "equipmentIds": [
-                        5
-                    ]
-                }
-            ]
-        }
-    ]
+    "carePlans": []
 }
