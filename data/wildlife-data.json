@@ -38,7 +38,7 @@
             "requiredCare": "AID",
             "status": "OPEN",
             "description": "Demo animal assigned to same treatment facility as Fox to test facility scheduling conflicts",
-            "caseDate": "2026-11-29T10:00:00"
+            "caseDate": "2026-11-29T10:00"
         },
         {
             "caseId": 4,
@@ -51,7 +51,7 @@
             "requiredCare": "ASSESSMENT",
             "status": "OPEN",
             "description": "Demo animal with deliberately incompatible facility requirements for resource matching",
-            "caseDate": "2026-11-29T11:00:00"
+            "caseDate": "2026-11-29T11:00"
         }
     ],
     "facilities": [
@@ -219,6 +219,20 @@
             "location": "RESCUE_CENTRE",
             "quantity": 10,
             "availability": "AVAILABLE"
+        },
+        {
+            "equipmentId": 8,
+            "type": "TRANSPORT",
+            "location": "RESCUE_CENTRE",
+            "quantity": 1,
+            "availability": "AVAILABLE"
+        },
+        {
+            "equipmentId": 9,
+            "type": "INCUBATOR",
+            "location": "RESCUE_CENTRE",
+            "quantity": 1,
+            "availability": "AVAILABLE"
         }
     ],
     "staff": [
@@ -233,13 +247,6 @@
                 "REHABILITATION",
                 "AID"
             ]
-        },
-        {
-            "staffId": 2,
-            "name": "Emily Carter",
-            "role": "REHABILITATOR",
-            "availability": "AVAILABLE",
-            "skills": []
         },
         {
             "staffId": 4,

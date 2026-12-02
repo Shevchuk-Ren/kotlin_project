@@ -21,7 +21,6 @@ class CaseRescue(
 ) {
 
 
-    //    val caseDate: LocalDateTime = LocalDateTime.now()
     var reportedSpecies: Animals = species
         private set
     var reportedDate: LocalDate = reportedDate
@@ -50,7 +49,6 @@ class CaseRescue(
 
     }
 
-//    val caseId: Int = nextCaseId++
 
     companion object {
         private var nextCaseId = 1

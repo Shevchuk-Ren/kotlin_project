@@ -205,11 +205,8 @@ class EquipmentController(
 
     @FXML
     private fun handleSave() {
-        println("save")
 
         try {
-
-            println("Save cleacked")
             val selectEq = equipmentTable.selectionModel.selectedItem
 
             if (selectEq == null) {
@@ -228,10 +225,10 @@ class EquipmentController(
                 showInfo("Saved", "Equipment created successfully")
             } else {
                 val confirmed = checkAction(
-                "Update Equipment",
-                "Update ${formatReference(selectEq.equipmentId)}?",
-                "Are you sure you want to update?"
-            )
+                    "Update Equipment",
+                    "Update ${formatReference(selectEq.equipmentId)}?",
+                    "Are you sure you want to update?"
+                )
 
                 if (!confirmed) return
                 val updateEq = service.updateEquipment(
