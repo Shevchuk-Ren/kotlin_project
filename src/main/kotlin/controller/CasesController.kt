@@ -122,7 +122,7 @@ class CasesController(
     }
 
     private fun showError(title: String, message: String) {
-        Alert(Alert.AlertType.INFORMATION).apply {
+        Alert(Alert.AlertType.ERROR).apply {
             this.title = title
             headerText = null
             contentText = message
@@ -263,10 +263,10 @@ class CasesController(
                 showInfo("Saved", "Rescue Case created successfully")
             } else {
                 val confirmed = checkAction(
-                "Update Rescue Case",
-                "Update ${formatCaseReference(selectCase.caseId)}?",
-                "Are you sure you want to update?"
-            )
+                    "Update Rescue Case",
+                    "Update ${formatCaseReference(selectCase.caseId)}?",
+                    "Are you sure you want to update?"
+                )
 
                 if (!confirmed) return
                 val updateCase = service.updateCase(

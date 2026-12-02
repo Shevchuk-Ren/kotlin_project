@@ -108,7 +108,7 @@ class EquipmentController(
     }
 
     private fun showError(title: String, message: String) {
-        Alert(Alert.AlertType.INFORMATION).apply {
+        Alert(Alert.AlertType.ERROR).apply {
             this.title = title
             headerText = null
             contentText = message
@@ -205,17 +205,20 @@ class EquipmentController(
 
     @FXML
     private fun handleSave() {
-        println("save")
 
         try {
-
-            println("Save cleacked")
             val selectEq = equipmentTable.selectionModel.selectedItem
+
+            val selectedType = typeComboBox.value
+                ?: throw IllegalArgumentException("Please select equipment type")
+
+            val selectedLocation = locationComboBox.value
+                ?: throw IllegalArgumentException("Please select equipment location")
 
             if (selectEq == null) {
                 val newEquipment = service.createEquipment(
-                    type = typeComboBox.value,
-                    location = locationComboBox.value,
+                    type = selectedType,
+                    location = selectedLocation,
                     quantity = quantitySpinner.value,
                     availability = availabilitiesComboBox.value,
 
@@ -228,16 +231,16 @@ class EquipmentController(
                 showInfo("Saved", "Equipment created successfully")
             } else {
                 val confirmed = checkAction(
-                "Update Equipment",
-                "Update ${formatReference(selectEq.equipmentId)}?",
-                "Are you sure you want to update?"
-            )
+                    "Update Equipment",
+                    "Update ${formatReference(selectEq.equipmentId)}?",
+                    "Are you sure you want to update?"
+                )
 
                 if (!confirmed) return
                 val updateEq = service.updateEquipment(
                     equipmentId = selectEq.equipmentId,
-                    type = typeComboBox.value,
-                    location = locationComboBox.value,
+                    type = selectedType,
+                    location = selectedLocation,
                     quantity = quantitySpinner.value,
                     availability = availabilitiesComboBox.value
                 )

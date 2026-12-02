@@ -93,7 +93,7 @@ class StaffController(
     }
 
     private fun showError(title: String, message: String) {
-        Alert(Alert.AlertType.INFORMATION).apply {
+        Alert(Alert.AlertType.ERROR).apply {
             this.title = title
             headerText = null
             contentText = message
@@ -121,9 +121,7 @@ class StaffController(
         roleColumn.setCellValueFactory { cell ->
             ReadOnlyStringWrapper(cell.value.role.toString())
         }
-//        qualificationsColumn.cellValueFactory{ cell ->
-//            ReadOnlyStringWrapper(cell.value.skills)
-//        }
+
         availabilityColumn.setCellValueFactory { cell ->
             ReadOnlyStringWrapper(cell.value.availability.toString())
         }
@@ -164,7 +162,6 @@ class StaffController(
 
     @FXML
     private fun handleDel() {
-        println("delete")
         try {
             val selectStaff = staffTable.selectionModel.selectedItem
 
@@ -174,7 +171,7 @@ class StaffController(
             }
 
             val confirmed = checkAction(
-                "Delete Facility",
+                "Delete Staff",
                 "Delete ${formatReference(selectStaff.staffId)}?",
                 "Are you sure you want to delete?"
             )
@@ -196,7 +193,6 @@ class StaffController(
 
     @FXML
     private fun handleClear() {
-        println("clear")
 
         staffTable.selectionModel.clearSelection()
         nameField.clear()
@@ -208,7 +204,6 @@ class StaffController(
 
     @FXML
     private fun handleSave() {
-        println("save")
 
         try {
 
@@ -233,13 +228,13 @@ class StaffController(
                 staffIdField.text = formatReference(newMember.staffId)
                 staffTable.selectionModel.select(newMember)
 
-                showInfo("Saved", "Facility created successfully")
+                showInfo("Saved", "Staff created successfully")
             } else {
                 val confirmed = checkAction(
-                "Update Staff",
-                "Update ${formatReference(selectStaff.staffId)}?",
-                "Are you sure you want to update?"
-            )
+                    "Update Staff",
+                    "Update ${formatReference(selectStaff.staffId)}?",
+                    "Are you sure you want to update?"
+                )
 
                 if (!confirmed) return
                 val updateStaff = service.update(

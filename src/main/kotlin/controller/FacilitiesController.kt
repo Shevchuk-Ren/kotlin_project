@@ -114,7 +114,7 @@ class FacilitiesController(
     }
 
     private fun showError(title: String, message: String) {
-        Alert(Alert.AlertType.INFORMATION).apply {
+        Alert(Alert.AlertType.ERROR).apply {
             this.title = title
             headerText = null
             contentText = message
@@ -268,10 +268,10 @@ class FacilitiesController(
                 showInfo("Saved", "Facility created successfully")
             } else {
                 val confirmed = checkAction(
-                "Update Facility",
-                "Update ${formatReference(selectFac.facilityId)}?",
-                "Are you sure you want to update?"
-            )
+                    "Update Facility",
+                    "Update ${formatReference(selectFac.facilityId)}?",
+                    "Are you sure you want to update?"
+                )
 
                 if (!confirmed) return
                 val updateFac = service.update(
