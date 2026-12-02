@@ -4,16 +4,16 @@ import domain.enums.*
 import javafx.beans.property.ReadOnlyStringWrapper
 import javafx.collections.FXCollections
 import javafx.fxml.FXML
-import javafx.scene.control.*
-import javafx.scene.layout.GridPane
-import model.AnimalCareRow
-import model.FacilityOption
-import orchestrator.AnimalCaseOrchestrator
 import javafx.fxml.FXMLLoader
 import javafx.scene.Parent
 import javafx.scene.Scene
+import javafx.scene.control.*
+import javafx.scene.layout.GridPane
 import javafx.stage.Modality
 import javafx.stage.Stage
+import model.AnimalCareRow
+import model.FacilityOption
+import orchestrator.AnimalCaseOrchestrator
 
 class AnimalCaseController(
     private val orchestrator: AnimalCaseOrchestrator
@@ -328,80 +328,80 @@ class AnimalCaseController(
             checkbox.isSelected = checkbox.userData in selectedValues
         }
     }
-    
-@FXML
-private fun handleFindMatching() {
-    try {
-        println("Open")
-        val species = speciesComboBox.value
-            ?: throw IllegalArgumentException("Please select an animal species first")
 
-        val requiredFeatures =
-            getSelectedCheckboxes<FacilityFeature>(featureGrid)
+    @FXML
+    private fun handleFindMatching() {
+        try {
+            println("Open")
+            val species = speciesComboBox.value
+                ?: throw IllegalArgumentException("Please select an animal species first")
 
-        val requiredEquipment =
-            getSelectedCheckboxes<EquipmentType>(equipmentGrid)
+            val requiredFeatures =
+                getSelectedCheckboxes<FacilityFeature>(featureGrid)
 
-        val requiredSkills =
-            getSelectedCheckboxes<StaffSkills>(staffSkillsGrid)
+            val requiredEquipment =
+                getSelectedCheckboxes<EquipmentType>(equipmentGrid)
 
-        val facilityType = typeComboBox.value
+            val requiredSkills =
+                getSelectedCheckboxes<StaffSkills>(staffSkillsGrid)
 
-        val preferredFacilityId = assignedFacComboBox.value?.id
+            val facilityType = typeComboBox.value
 
-        val currentAnimalId =
-            animalsCareTable.selectionModel.selectedItem?.animal?.animalId
+            val preferredFacilityId = assignedFacComboBox.value?.id
 
-        val loader = FXMLLoader(
-            javaClass.getResource("/fxml/ResourceMatchingView.fxml")
-                ?: error("ResourceMatchingView.fxml not found")
-        )
-        loader.setControllerFactory { controllerClass ->
-    when (controllerClass) {
-        ResourceMatchingController::class.java ->
-            ResourceMatchingController(orchestrator)
+            val currentAnimalId =
+                animalsCareTable.selectionModel.selectedItem?.animal?.animalId
 
-        else ->
-            controllerClass.getDeclaredConstructor().newInstance()
+            val loader = FXMLLoader(
+                javaClass.getResource("/fxml/ResourceMatchingView.fxml")
+                    ?: error("ResourceMatchingView.fxml not found")
+            )
+            loader.setControllerFactory { controllerClass ->
+                when (controllerClass) {
+                    ResourceMatchingController::class.java ->
+                        ResourceMatchingController(orchestrator)
+
+                    else ->
+                        controllerClass.getDeclaredConstructor().newInstance()
+                }
+            }
+
+
+            val root = loader.load<Parent>()
+
+            val controller = loader.getController<ResourceMatchingController>()
+
+            controller.setMatchingRequirements(
+                species = species,
+                facilityType = facilityType,
+                features = requiredFeatures,
+                equipment = requiredEquipment,
+                skills = requiredSkills,
+                preferredFacilityId = preferredFacilityId,
+                currentAnimalId = currentAnimalId
+            )
+
+            Stage().apply {
+                title = "Resource Matching"
+                scene = Scene(root, 950.0, 550.0)
+                initModality(Modality.WINDOW_MODAL)
+                initOwner(animalsCareTable.scene.window)
+            }.showAndWait()
+
+        } catch (e: Exception) {
+            e.printStackTrace()
+
+            var cause: Throwable? = e
+            while (cause?.cause != null) {
+                cause = cause.cause
+            }
+
+            showError(
+                "Resource Matching",
+                "${cause?.javaClass?.simpleName}: ${cause?.message}"
+            )
+        }
     }
-}
-
-
-        val root = loader.load<Parent>()
-
-        val controller = loader.getController<ResourceMatchingController>()
-
-        controller.setMatchingRequirements(
-            species = species,
-            facilityType = facilityType,
-            features = requiredFeatures,
-            equipment = requiredEquipment,
-            skills = requiredSkills,
-            preferredFacilityId = preferredFacilityId,
-            currentAnimalId = currentAnimalId
-        )
-
-        Stage().apply {
-            title = "Resource Matching"
-            scene = Scene(root, 950.0, 550.0)
-            initModality(Modality.WINDOW_MODAL)
-            initOwner(animalsCareTable.scene.window)
-        }.showAndWait()
-
-    } catch (e: Exception) {
-    e.printStackTrace()
-
-    var cause: Throwable? = e
-    while (cause?.cause != null) {
-        cause = cause.cause
-    }
-
-    showError(
-        "Resource Matching",
-        "${cause?.javaClass?.simpleName}: ${cause?.message}"
-    )
-}
-}
 
 
     @FXML
@@ -464,10 +464,10 @@ private fun handleFindMatching() {
                 showInfo("Saved", "Animal case created successfully")
             } else {
                 val confirmed = checkAction(
-                "Update Animal Case",
-                "Update ${formatReference(selectAnimalCase.animal.animalId)}?",
-                "Are you sure you want to update?"
-            )
+                    "Update Animal Case",
+                    "Update ${formatReference(selectAnimalCase.animal.animalId)}?",
+                    "Are you sure you want to update?"
+                )
 
                 if (!confirmed) return
                 if (assignedFacility != null) {

@@ -10,6 +10,6 @@ enum class EquipmentType(val displayName: String) {
     SURGICAL("Surgical Kit"),
     FEEDING("Feeding Equipment"),
     SCALE("Weighing Scale");
-    
+
     override fun toString(): String = displayName
 }

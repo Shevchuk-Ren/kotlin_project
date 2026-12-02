@@ -1,10 +1,10 @@
 package service
 
 import domain.CaseRescue
-import repository.RescueCaseRepository
-import domain.enums.CaseStatus
 import domain.enums.Animals
 import domain.enums.CaseCare
+import domain.enums.CaseStatus
+import repository.RescueCaseRepository
 import java.time.LocalDate
 
 class RescueCaseService(private val repository: RescueCaseRepository) {
@@ -19,7 +19,7 @@ class RescueCaseService(private val repository: RescueCaseRepository) {
         status: CaseStatus,
         description: String = ""
     ): CaseRescue {
-        
+
         val rescueCase = CaseRescue(
             reportedDate = reportedDate,
             location = location.trim(),
@@ -41,12 +41,15 @@ class RescueCaseService(private val repository: RescueCaseRepository) {
     fun getAllCases(): List<CaseRescue> {
         return repository.findAll()
     }
+
     fun getCaseById(id: Int): CaseRescue? {
         return repository.findById(id)
     }
+
     fun deleteCaseById(id: Int): Boolean {
         return repository.delete(id)
     }
+
     fun updateCase(
         caseId: Int,
         reportedDate: LocalDate,
@@ -57,27 +60,28 @@ class RescueCaseService(private val repository: RescueCaseRepository) {
         initialAssessment: String,
         requiredCare: CaseCare,
         status: CaseStatus,
-        description: String): CaseRescue {
+        description: String
+    ): CaseRescue {
 
-            val rescueCase = repository.findById(caseId) ?: throw IllegalArgumentException("Case $caseId not found")
+        val rescueCase = repository.findById(caseId) ?: throw IllegalArgumentException("Case $caseId not found")
 
-            rescueCase.updateDetails(
-                newreportedDate = reportedDate,
-                newlocation = location,
-                newspecies = species,
-                newanimalCount = animalCount,
-                newreportedCondition = reportedCondition,
-                newinitialAssessment = initialAssessment,
-                newrequiredCare = requiredCare,
-                newstatus = status,
-                newdescription = description
+        rescueCase.updateDetails(
+            newreportedDate = reportedDate,
+            newlocation = location,
+            newspecies = species,
+            newanimalCount = animalCount,
+            newreportedCondition = reportedCondition,
+            newinitialAssessment = initialAssessment,
+            newrequiredCare = requiredCare,
+            newstatus = status,
+            newdescription = description
 
-            )
-            repository.save(rescueCase)
+        )
+        repository.save(rescueCase)
 
-            return rescueCase
-        }
-    
+        return rescueCase
+    }
+
     fun getAllCaseIds(): List<Int> {
         return repository.findAll().map { it.caseId }.toList()
     }

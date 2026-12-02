@@ -1,6 +1,5 @@
 package model
 
-import domain.enums.CaseCare
 import domain.enums.EquipmentType
 import domain.enums.FacilityFeature
 import domain.enums.FacilityType

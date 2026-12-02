@@ -1,4 +1,3 @@
-
 package service
 
 import domain.enums.*
@@ -57,7 +56,7 @@ class ResourceMatchingService(
 
             val occupied = allocations.count { allocation ->
                 allocation.assignedFacility == facility.facilityId &&
-                    allocation.animalId != currentAnimalId
+                        allocation.animalId != currentAnimalId
             }
 
             createScalaObject(
@@ -132,16 +131,16 @@ class ResourceMatchingService(
             val resultClass = match.javaClass
 
             val facilityId = (
-                resultClass.getMethod("facilityId").invoke(match) as Number
-            ).toInt()
+                    resultClass.getMethod("facilityId").invoke(match) as Number
+                    ).toInt()
 
             val equipmentIds = (
-                resultClass.getMethod("equipmentIds").invoke(match) as List<*>
-            ).map { (it as Number).toInt() }
+                    resultClass.getMethod("equipmentIds").invoke(match) as List<*>
+                    ).map { (it as Number).toInt() }
 
             val staffIds = (
-                resultClass.getMethod("staffIds").invoke(match) as List<*>
-            ).map { (it as Number).toInt() }
+                    resultClass.getMethod("staffIds").invoke(match) as List<*>
+                    ).map { (it as Number).toInt() }
 
             MatchingResult(
                 facilityId = facilityId,

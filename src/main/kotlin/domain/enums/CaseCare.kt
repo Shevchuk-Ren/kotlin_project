@@ -13,5 +13,5 @@ enum class CaseCare(val displayName: String) {
     CLEANING("Enclosure Cleaning");
 
     override fun toString(): String = displayName
-    
+
 }

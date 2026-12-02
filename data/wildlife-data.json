@@ -226,6 +226,13 @@
             "location": "RESCUE_CENTRE",
             "quantity": 1,
             "availability": "AVAILABLE"
+        },
+        {
+            "equipmentId": 9,
+            "type": "SCALE",
+            "location": "QUARANTINE",
+            "quantity": 3,
+            "availability": "AVAILABLE"
         }
     ],
     "staff": [

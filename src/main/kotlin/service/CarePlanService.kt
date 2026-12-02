@@ -1,4 +1,3 @@
-
 package service
 
 import domain.CarePlan
@@ -55,7 +54,7 @@ class CarePlanService(
 
         require(
             activities.map { it.activityId }.distinct().size ==
-                activities.size
+                    activities.size
         ) {
             "Care activity IDs must be unique"
         }
@@ -84,10 +83,10 @@ class CarePlanService(
 
             require(
                 activity.activityType in
-                    resources.requirements.orEmpty()
+                        resources.requirements.orEmpty()
             ) {
                 "${activity.activityType} is not registered " +
-                    "for animal #${activity.animalId}"
+                        "for animal #${activity.animalId}"
             }
 
             val dependencyId = activity.dependsOnActivityId
@@ -230,14 +229,14 @@ class CarePlanService(
 
             fun number(name: String): Int {
                 return (
-                    clazz.getMethod(name).invoke(result) as Number
-                ).toInt()
+                        clazz.getMethod(name).invoke(result) as Number
+                        ).toInt()
             }
 
             fun ids(name: String): List<Int> {
                 return (
-                    clazz.getMethod(name).invoke(result) as List<*>
-                ).map { (it as Number).toInt() }
+                        clazz.getMethod(name).invoke(result) as List<*>
+                        ).map { (it as Number).toInt() }
             }
 
             val activityId = number("activityId")
@@ -271,51 +270,51 @@ class CarePlanService(
             }
         )
     }
-    
-    
-fun saveCarePlan(
-    date: LocalDate,
-    result: CarePlanGenerationResult
-): CarePlan {
 
-    require(result.isComplete) {
-        "Cannot save an incomplete care plan"
+
+    fun saveCarePlan(
+        date: LocalDate,
+        result: CarePlanGenerationResult
+    ): CarePlan {
+
+        require(result.isComplete) {
+            "Cannot save an incomplete care plan"
+        }
+
+        require(result.scheduled.isNotEmpty()) {
+            "Cannot save an empty care plan"
+        }
+
+        val existingPlan = carePlanRepository.findByDate(date)
+
+        return if (existingPlan != null) {
+
+            existingPlan.updateDetails(result.scheduled)
+            carePlanRepository.save(existingPlan)
+
+        } else {
+
+            val newPlan = CarePlan(
+                date = date,
+                activities = result.scheduled
+            )
+
+            carePlanRepository.save(newPlan)
+        }
     }
 
-    require(result.scheduled.isNotEmpty()) {
-        "Cannot save an empty care plan"
-    }
-
-    val existingPlan = carePlanRepository.findByDate(date)
-
-    return if (existingPlan != null) {
-
-        existingPlan.updateDetails(result.scheduled)
-        carePlanRepository.save(existingPlan)
-
-    } else {
-
-        val newPlan = CarePlan(
-            date = date,
-            activities = result.scheduled
-        )
-
-        carePlanRepository.save(newPlan)
-    }
-    }
-    
     fun getAllCarePlans(): List<CarePlan> {
         return carePlanRepository.findAll()
-}
+    }
 
     fun getCarePlanByDate(date: LocalDate): CarePlan? {
         return carePlanRepository.findByDate(date)
-}
+    }
 
     fun deleteCarePlan(id: Int) {
         require(carePlanRepository.delete(id)) {
             "Care plan not found"
+        }
     }
-}
 
 }
