@@ -37,23 +37,23 @@ class DesktopMain : Application() {
 
         val resourcesRepository = CareResourcesRepository()
         val resourcesService = CareResourcesService(resourcesRepository)
-        
+
         val matchingService = ResourceMatchingService(
             facilityService,
             equipmentService,
             staffService,
             resourcesService
         )
-        
+
         val staffAvailabilityRepository = StaffAvailabilityRepository()
 
         val staffAvailabilityService = StaffAvailabilityService(
             staffAvailabilityRepository,
             staffService
-            )
-        
+        )
+
         val carePlanRepository = CarePlanRepository()
-        
+
         val carePlanService = CarePlanService(
             animalService,
             resourcesService,
@@ -63,7 +63,7 @@ class DesktopMain : Application() {
             equipmentService,
             carePlanRepository
         )
-            
+
 
 //        persistence
         val persistenceManager = PersistenceManager()
@@ -91,8 +91,7 @@ class DesktopMain : Application() {
             caseService = rescueService,
             matchingService = matchingService
         )
-        
-        
+
 
         val carePlanOrchestrator = CarePlanOrchestrator(
             carePlanService,
@@ -119,14 +118,19 @@ class DesktopMain : Application() {
 
                 AnimalCaseController::class.java ->
                     AnimalCaseController(animalCaseOrchestrator)
-                
+
                 CarePlanController::class.java ->
-                    CarePlanController(staffAvailabilityService,staffService, animalCaseOrchestrator, carePlanOrchestrator)
+                    CarePlanController(
+                        staffAvailabilityService,
+                        staffService,
+                        animalCaseOrchestrator,
+                        carePlanOrchestrator
+                    )
 
                 else ->
                     controllerClass.getDeclaredConstructor().newInstance()
             }
-            
+
         }
 
 

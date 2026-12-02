@@ -35,8 +35,8 @@ class DataPersistenceService(
 
             careResurces = careResourcesRepository.findAll()
                 .map { it.toData() },
-            
-            staffAvailability = staffAvailabilityRepository.findAll().map {it.toData() },
+
+            staffAvailability = staffAvailabilityRepository.findAll().map { it.toData() },
             carePlans = carePlanRepository.findAll().map { it.toData() }
         )
 
@@ -63,8 +63,8 @@ class DataPersistenceService(
         restoredStaff.forEach { staffRepository.save(it) }
         restoredAnimals.forEach { animalRepository.save(it) }
         restoredResources.forEach { careResourcesRepository.save(it) }
-        restoredStaffAvailability.forEach {staffAvailabilityRepository.save(it)}
-        restoredCarePlans.forEach {carePlanRepository.save(it)}
+        restoredStaffAvailability.forEach { staffAvailabilityRepository.save(it) }
+        restoredCarePlans.forEach { carePlanRepository.save(it) }
 
         // 3. Restore ID generators
         CaseRescue.restoreNextId(
@@ -90,8 +90,8 @@ class DataPersistenceService(
         CareResources.restoreNextId(
             restoredResources.maxOfOrNull { it.rehabId } ?: 0
         )
-        StaffAvailability.restoreNextId(restoredStaffAvailability.maxOfOrNull {it.availabilityId} ?: 0)
-        
+        StaffAvailability.restoreNextId(restoredStaffAvailability.maxOfOrNull { it.availabilityId } ?: 0)
+
         CarePlan.restoreNextId(restoredCarePlans.maxOfOrNull { it.planId } ?: 0)
     }
 }

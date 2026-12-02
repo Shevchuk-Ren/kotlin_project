@@ -9,11 +9,11 @@ import repository.AnimalRepository
 class AnimalService(private val repository: AnimalRepository) {
     fun createAnimal(
         caseId: Int,
-        species: Animals, 
-        sex: AnimalSex, 
-        condition: AnimalStatus, 
+        species: Animals,
+        sex: AnimalSex,
+        condition: AnimalStatus,
     ): Animal {
-        
+
         val addAnimal = Animal(
             caseId = caseId,
             species = species,
@@ -30,28 +30,33 @@ class AnimalService(private val repository: AnimalRepository) {
     fun getAllAnimals(): List<Animal> {
         return repository.findAll()
     }
+
     fun getById(id: Int): Animal? {
         return repository.findById(id)
     }
+
     fun deleteById(id: Int): Boolean {
         return repository.delete(id)
     }
+
     fun update(
         animalId: Int,
         caseId: Int,
-        species: Animals, 
-        sex: AnimalSex, 
-        condition: AnimalStatus): Animal {
-            val editAnimal = repository.findById(animalId) ?: throw IllegalArgumentException("Equipment $animalId not found")
+        species: Animals,
+        sex: AnimalSex,
+        condition: AnimalStatus
+    ): Animal {
+        val editAnimal =
+            repository.findById(animalId) ?: throw IllegalArgumentException("Equipment $animalId not found")
 
-            editAnimal.updateDetails(
-                newCaseId = caseId,
-                newSpecies = species,
-                newSex = sex,
-                newCondition = condition
+        editAnimal.updateDetails(
+            newCaseId = caseId,
+            newSpecies = species,
+            newSex = sex,
+            newCondition = condition
 
-            )
-            repository.save(editAnimal)
-            return editAnimal
-        } 
+        )
+        repository.save(editAnimal)
+        return editAnimal
+    }
 }

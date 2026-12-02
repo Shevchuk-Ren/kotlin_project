@@ -1,4 +1,3 @@
-
 package orchestrator
 
 import domain.CarePlan
@@ -31,10 +30,11 @@ class CarePlanOrchestrator(
     fun getEquipmentNames(ids: List<Int>): String {
         return matchingService.getEquipmentNames(ids)
     }
-    
+
     fun saveCarePlan(
         date: LocalDate,
-        result: CarePlanGenerationResult): CarePlan {
+        result: CarePlanGenerationResult
+    ): CarePlan {
         return carePlanService.saveCarePlan(date, result)
     }
 

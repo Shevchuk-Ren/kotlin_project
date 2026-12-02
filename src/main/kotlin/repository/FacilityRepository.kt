@@ -20,7 +20,8 @@ class FacilityRepository {
     fun delete(id: Int): Boolean {
         return facilities.remove(id) != null
     }
+
     fun findByName(name: String): Facility? {
-        return facilities.values.find{it.name == name}
+        return facilities.values.find { it.name == name }
     }
 }

@@ -111,9 +111,9 @@ class StaffAvailabilityService(
             .any { existing ->
 
                 existing.availabilityId != excludeId &&
-                existing.date == date &&
-                startTime < existing.endTime &&
-                existing.startTime < endTime
+                        existing.date == date &&
+                        startTime < existing.endTime &&
+                        existing.startTime < endTime
             }
 
         require(!hasConflict) {

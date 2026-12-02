@@ -1,4 +1,3 @@
-
 package controller
 
 import domain.Staff
@@ -30,104 +29,101 @@ class CarePlanController(
     private val availabilityItems =
         FXCollections.observableArrayList<StaffAvailability>()
     private val activityItems =
-    FXCollections.observableArrayList<CareActivityInput>()
+        FXCollections.observableArrayList<CareActivityInput>()
 
     private var nextActivityId = 1
-    
+
     private val scheduleItems =
-    FXCollections.observableArrayList<ScheduledCareActivity>()
+        FXCollections.observableArrayList<ScheduledCareActivity>()
 
 
     // Staff Availability table
 
     @FXML
     private lateinit var availabilityTable:
-        TableView<StaffAvailability>
+            TableView<StaffAvailability>
 
     @FXML
     private lateinit var staffColumn:
-        TableColumn<StaffAvailability, String>
+            TableColumn<StaffAvailability, String>
 
     @FXML
     private lateinit var dateColumn:
-        TableColumn<StaffAvailability, String>
+            TableColumn<StaffAvailability, String>
 
     @FXML
     private lateinit var startColumn:
-        TableColumn<StaffAvailability, String>
+            TableColumn<StaffAvailability, String>
 
     @FXML
     private lateinit var endColumn:
-        TableColumn<StaffAvailability, String>
-    
-    
+            TableColumn<StaffAvailability, String>
 
 
     @FXML
     private lateinit var activityTable:
-        TableView<CareActivityInput>
+            TableView<CareActivityInput>
 
     @FXML
     private lateinit var activityAnimalColumn:
-        TableColumn<CareActivityInput, String>
+            TableColumn<CareActivityInput, String>
 
     @FXML
     private lateinit var activityTypeColumn:
-        TableColumn<CareActivityInput, String>
+            TableColumn<CareActivityInput, String>
 
     @FXML
     private lateinit var activityDurationColumn:
-        TableColumn<CareActivityInput, String>
+            TableColumn<CareActivityInput, String>
 
     @FXML
     private lateinit var activityWindowColumn:
-        TableColumn<CareActivityInput, String>
+            TableColumn<CareActivityInput, String>
 
     @FXML
     private lateinit var activityDependencyColumn:
-        TableColumn<CareActivityInput, String>
-        
-    
+            TableColumn<CareActivityInput, String>
+
+
     @FXML
     private lateinit var scheduleStartColumn:
-        TableColumn<ScheduledCareActivity, String>
+            TableColumn<ScheduledCareActivity, String>
 
     @FXML
     private lateinit var scheduleEndColumn:
-        TableColumn<ScheduledCareActivity, String>
+            TableColumn<ScheduledCareActivity, String>
 
     @FXML
     private lateinit var scheduleAnimalColumn:
-        TableColumn<ScheduledCareActivity, String>
+            TableColumn<ScheduledCareActivity, String>
 
     @FXML
     private lateinit var scheduleActivityColumn:
-        TableColumn<ScheduledCareActivity, String>
+            TableColumn<ScheduledCareActivity, String>
 
     @FXML
     private lateinit var scheduleStaffColumn:
-        TableColumn<ScheduledCareActivity, String>
+            TableColumn<ScheduledCareActivity, String>
 
     @FXML
     private lateinit var scheduleFacilityColumn:
-        TableColumn<ScheduledCareActivity, String>
+            TableColumn<ScheduledCareActivity, String>
 
     @FXML
     private lateinit var scheduleEquipmentColumn:
-        TableColumn<ScheduledCareActivity, String>
+            TableColumn<ScheduledCareActivity, String>
 
     @FXML
     private lateinit var dependsOnComboBox:
-        ComboBox<CareActivityInput>
-    
+            ComboBox<CareActivityInput>
+
     @FXML
     private lateinit var generationStatusLabel: Label
-    
-    
-    
+
+
     @FXML
     private lateinit var scheduleTable:
-    TableView<ScheduledCareActivity>
+            TableView<ScheduledCareActivity>
 
     // Staff Availability form
 
@@ -142,14 +138,14 @@ class CarePlanController(
 
     @FXML
     private lateinit var endComboBox: ComboBox<LocalTime>
-    
+
     @FXML
     private lateinit var animalComboBox: ComboBox<AnimalCareRow>
 
     @FXML
     private lateinit var activityComboBox: ComboBox<CaseCare>
-    
-    
+
+
     @FXML
     private lateinit var planningDatePicker: DatePicker
 
@@ -161,7 +157,7 @@ class CarePlanController(
 
     @FXML
     private lateinit var latestEndComboBox: ComboBox<LocalTime>
-    
+
     @FXML
     private lateinit var savedPlanDatePicker: DatePicker
 
@@ -197,14 +193,14 @@ class CarePlanController(
         endComboBox.items.setAll(times)
         earliestStartComboBox.items.setAll(times)
         latestEndComboBox.items.setAll(times)
-        
+
         durationSpinner.valueFactory =
-        SpinnerValueFactory.IntegerSpinnerValueFactory(
-        5,
-        480,
-        30,
-        5
-        )
+            SpinnerValueFactory.IntegerSpinnerValueFactory(
+                5,
+                480,
+                30,
+                5
+            )
 
         staffComboBox.setOnShowing {
             loadStaff()
@@ -222,15 +218,17 @@ class CarePlanController(
                     loadAvailabilityToForm(selected)
                 }
             }
-        
+
         loadAnimals()
 
         animalComboBox.valueProperty().addListener { _, _, _ ->
-        loadCareRequirements() }
-
-        animalComboBox.setOnShowing {loadAnimals()
+            loadCareRequirements()
         }
-        
+
+        animalComboBox.setOnShowing {
+            loadAnimals()
+        }
+
         setupActivityTable()
 
         activityTable.selectionModel
@@ -245,9 +243,9 @@ class CarePlanController(
             .addListener { _, _, _ ->
                 loadDependencies()
             }
-        
+
         setupScheduleTable()
-    
+
     }
 
     private fun loadStaff() {
@@ -292,107 +290,106 @@ class CarePlanController(
 
         availabilityTable.items = availabilityItems
     }
-    
-    
-private fun setupActivityTable() {
 
-    activityAnimalColumn.setCellValueFactory { cell ->
-        val animalId = cell.value.animalId
 
-        val animal = animalCaseOrchestrator
-            .getAllAnimalCaseItems()
-            .find { it.animal.animalId == animalId }
+    private fun setupActivityTable() {
 
-        ReadOnlyStringWrapper(
-            animal?.toString() ?: "AC-$animalId"
-        )
-    }
+        activityAnimalColumn.setCellValueFactory { cell ->
+            val animalId = cell.value.animalId
 
-    activityTypeColumn.setCellValueFactory { cell ->
-        ReadOnlyStringWrapper(
-            cell.value.activityType.toString()
-        )
-    }
+            val animal = animalCaseOrchestrator
+                .getAllAnimalCaseItems()
+                .find { it.animal.animalId == animalId }
 
-    activityDurationColumn.setCellValueFactory { cell ->
-        ReadOnlyStringWrapper(
-            "${cell.value.durationMinutes} min"
-        )
-    }
-
-    activityWindowColumn.setCellValueFactory { cell ->
-        ReadOnlyStringWrapper(
-            "${cell.value.earliestStart} - ${cell.value.latestEnd}"
-        )
-    }
-
-    activityDependencyColumn.setCellValueFactory { cell ->
-        val dependencyId = cell.value.dependsOnActivityId
-
-        ReadOnlyStringWrapper(
-            dependencyId?.let { "Activity #$it" } ?: "None"
-        )
-    }
-
-    activityTable.items = activityItems
-    }
-    
-    
-private fun setupScheduleTable() {
-
-    scheduleStartColumn.setCellValueFactory { cell ->
-        ReadOnlyStringWrapper(cell.value.startTime.toString())
-    }
-
-    scheduleEndColumn.setCellValueFactory { cell ->
-        ReadOnlyStringWrapper(cell.value.endTime.toString())
-    }
-
-    scheduleAnimalColumn.setCellValueFactory { cell ->
-        val animalId = cell.value.animalId
-
-        val animal = animalCaseOrchestrator
-            .getAllAnimalCaseItems()
-            .find { it.animal.animalId == animalId }
-
-        ReadOnlyStringWrapper(
-            animal?.toString() ?: "AC-$animalId"
-        )
-    }
-
-    scheduleActivityColumn.setCellValueFactory { cell ->
-        ReadOnlyStringWrapper(
-            cell.value.activityType.toString()
-        )
-    }
-
-    scheduleStaffColumn.setCellValueFactory { cell ->
-        ReadOnlyStringWrapper(
-            carePlanOrchestrator.getStaffNames(
-                cell.value.staffIds
+            ReadOnlyStringWrapper(
+                animal?.toString() ?: "AC-$animalId"
             )
-        )
-    }
+        }
 
-    scheduleFacilityColumn.setCellValueFactory { cell ->
-        ReadOnlyStringWrapper(
-            carePlanOrchestrator.getFacilityName(
-                cell.value.facilityId
+        activityTypeColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(
+                cell.value.activityType.toString()
             )
-        )
-    }
+        }
 
-    scheduleEquipmentColumn.setCellValueFactory { cell ->
-        ReadOnlyStringWrapper(
-            carePlanOrchestrator.getEquipmentNames(
-                cell.value.equipmentIds
+        activityDurationColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(
+                "${cell.value.durationMinutes} min"
             )
-        )
+        }
+
+        activityWindowColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(
+                "${cell.value.earliestStart} - ${cell.value.latestEnd}"
+            )
+        }
+
+        activityDependencyColumn.setCellValueFactory { cell ->
+            val dependencyId = cell.value.dependsOnActivityId
+
+            ReadOnlyStringWrapper(
+                dependencyId?.let { "Activity #$it" } ?: "None"
+            )
+        }
+
+        activityTable.items = activityItems
     }
 
-    scheduleTable.items = scheduleItems
-}
 
+    private fun setupScheduleTable() {
+
+        scheduleStartColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(cell.value.startTime.toString())
+        }
+
+        scheduleEndColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(cell.value.endTime.toString())
+        }
+
+        scheduleAnimalColumn.setCellValueFactory { cell ->
+            val animalId = cell.value.animalId
+
+            val animal = animalCaseOrchestrator
+                .getAllAnimalCaseItems()
+                .find { it.animal.animalId == animalId }
+
+            ReadOnlyStringWrapper(
+                animal?.toString() ?: "AC-$animalId"
+            )
+        }
+
+        scheduleActivityColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(
+                cell.value.activityType.toString()
+            )
+        }
+
+        scheduleStaffColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(
+                carePlanOrchestrator.getStaffNames(
+                    cell.value.staffIds
+                )
+            )
+        }
+
+        scheduleFacilityColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(
+                carePlanOrchestrator.getFacilityName(
+                    cell.value.facilityId
+                )
+            )
+        }
+
+        scheduleEquipmentColumn.setCellValueFactory { cell ->
+            ReadOnlyStringWrapper(
+                carePlanOrchestrator.getEquipmentNames(
+                    cell.value.equipmentIds
+                )
+            )
+        }
+
+        scheduleTable.items = scheduleItems
+    }
 
 
     private fun loadAvailability() {
@@ -400,14 +397,14 @@ private fun setupScheduleTable() {
             availabilityService.getAllItems()
         )
     }
-    
+
     private fun loadAnimals() {
         val selectedAnimalId = animalComboBox.value?.animal?.animalId
         val animals = animalCaseOrchestrator.getAllAnimalCaseItems()
 
         animalComboBox.items.setAll(animals)
-        animalComboBox.value = animals.find {it.animal.animalId == selectedAnimalId}
-}
+        animalComboBox.value = animals.find { it.animal.animalId == selectedAnimalId }
+    }
 
     private fun loadAvailabilityToForm(
         availability: StaffAvailability
@@ -422,7 +419,7 @@ private fun setupScheduleTable() {
         startComboBox.value = availability.startTime
         endComboBox.value = availability.endTime
     }
-    
+
     private fun loadCareRequirements() {
         val selectedAnimal = animalComboBox.value
         val requirements = selectedAnimal?.resources?.requirements.orEmpty().sortedBy { it.displayName }
@@ -430,58 +427,57 @@ private fun setupScheduleTable() {
         activityComboBox.items.setAll(requirements)
         activityComboBox.value = null
     }
-    
-    
-private fun loadDependencies() {
-    val animalId = animalComboBox.value?.animal?.animalId
-    val selectedActivity =
-        activityTable.selectionModel.selectedItem
 
-    val dependencies = activityItems.filter { activity ->
-        activity.animalId == animalId &&
-        (
-            selectedActivity == null ||
-            activity.activityId < selectedActivity.activityId
-        )
+
+    private fun loadDependencies() {
+        val animalId = animalComboBox.value?.animal?.animalId
+        val selectedActivity =
+            activityTable.selectionModel.selectedItem
+
+        val dependencies = activityItems.filter { activity ->
+            activity.animalId == animalId &&
+                    (
+                            selectedActivity == null ||
+                                    activity.activityId < selectedActivity.activityId
+                            )
+        }
+
+        dependsOnComboBox.items.setAll(dependencies)
+
+        dependsOnComboBox.value =
+            dependencies.find {
+                it.activityId ==
+                        dependsOnComboBox.value?.activityId
+            }
     }
 
-    dependsOnComboBox.items.setAll(dependencies)
 
-    dependsOnComboBox.value =
-        dependencies.find {
-            it.activityId ==
-                dependsOnComboBox.value?.activityId
-        }
+    private fun loadActivityToForm(
+        activity: CareActivityInput
+    ) {
+        loadAnimals()
+
+        animalComboBox.value =
+            animalComboBox.items.find {
+                it.animal.animalId == activity.animalId
+            }
+
+        loadCareRequirements()
+
+        activityComboBox.value = activity.activityType
+        durationSpinner.valueFactory.value =
+            activity.durationMinutes
+
+        earliestStartComboBox.value = activity.earliestStart
+        latestEndComboBox.value = activity.latestEnd
+
+        loadDependencies()
+
+        dependsOnComboBox.value =
+            dependsOnComboBox.items.find {
+                it.activityId == activity.dependsOnActivityId
+            }
     }
-    
-    
-private fun loadActivityToForm(
-    activity: CareActivityInput
-) {
-    loadAnimals()
-
-    animalComboBox.value =
-        animalComboBox.items.find {
-            it.animal.animalId == activity.animalId
-        }
-
-    loadCareRequirements()
-
-    activityComboBox.value = activity.activityType
-    durationSpinner.valueFactory.value =
-        activity.durationMinutes
-
-    earliestStartComboBox.value = activity.earliestStart
-    latestEndComboBox.value = activity.latestEnd
-
-    loadDependencies()
-
-    dependsOnComboBox.value =
-        dependsOnComboBox.items.find {
-            it.activityId == activity.dependsOnActivityId
-        }
-}
-
 
 
     @FXML
@@ -637,381 +633,379 @@ private fun loadActivityToForm(
             .filter { it == ButtonType.OK }
             .isPresent
     }
-    
-    
-@FXML
-private fun handleActivitySave() {
-    try {
-        val animal = animalComboBox.value
-            ?: throw IllegalArgumentException(
-                "Please select an animal"
+
+
+    @FXML
+    private fun handleActivitySave() {
+        try {
+            val animal = animalComboBox.value
+                ?: throw IllegalArgumentException(
+                    "Please select an animal"
+                )
+
+            val activityType = activityComboBox.value
+                ?: throw IllegalArgumentException(
+                    "Please select a care requirement"
+                )
+
+            val date = planningDatePicker.value
+                ?: throw IllegalArgumentException(
+                    "Please select planning date"
+                )
+
+            val duration = durationSpinner.value
+
+            val earliest = earliestStartComboBox.value
+                ?: throw IllegalArgumentException(
+                    "Please select earliest start"
+                )
+
+            val latest = latestEndComboBox.value
+                ?: throw IllegalArgumentException(
+                    "Please select latest end"
+                )
+
+            require(
+                java.time.Duration.between(
+                    earliest,
+                    latest
+                ).toMinutes() >= duration
+            ) {
+                "Activity duration exceeds the time window"
+            }
+
+            val selected =
+                activityTable.selectionModel.selectedItem
+
+            val dependencyId =
+                dependsOnComboBox.value?.activityId
+
+            val newActivity = CareActivityInput(
+                activityId = selected?.activityId
+                    ?: nextActivityId,
+                animalId = animal.animal.animalId,
+                activityType = activityType,
+                durationMinutes = duration,
+                earliestStart = earliest,
+                latestEnd = latest,
+                dependsOnActivityId = dependencyId
             )
 
-        val activityType = activityComboBox.value
-            ?: throw IllegalArgumentException(
-                "Please select a care requirement"
+            if (selected == null) {
+
+                activityItems.add(newActivity)
+                nextActivityId++
+
+                showInfo(
+                    "Saved",
+                    "Care activity added to daily plan"
+                )
+
+            } else {
+
+                if (!checkAction(
+                        "Update Care Activity",
+                        "Update selected activity?",
+                        "Are you sure you want to update?"
+                    )
+                ) return
+
+                val index = activityItems.indexOf(selected)
+
+                activityItems[index] = newActivity
+
+                showInfo(
+                    "Updated",
+                    "Care activity updated successfully"
+                )
+            }
+
+            planningDatePicker.isDisable = true
+
+            handleActivityClear()
+
+        } catch (e: IllegalArgumentException) {
+            showError(
+                "Care Activity",
+                e.message ?: "Invalid data"
             )
-
-        val date = planningDatePicker.value
-            ?: throw IllegalArgumentException(
-                "Please select planning date"
-            )
-
-        val duration = durationSpinner.value
-
-        val earliest = earliestStartComboBox.value
-            ?: throw IllegalArgumentException(
-                "Please select earliest start"
-            )
-
-        val latest = latestEndComboBox.value
-            ?: throw IllegalArgumentException(
-                "Please select latest end"
-            )
-
-        require(
-            java.time.Duration.between(
-                earliest,
-                latest
-            ).toMinutes() >= duration
-        ) {
-            "Activity duration exceeds the time window"
         }
+    }
 
-        val selected =
-            activityTable.selectionModel.selectedItem
+    @FXML
+    private fun handleActivityDelete() {
+        try {
+            val selected =
+                activityTable.selectionModel.selectedItem
+                    ?: throw IllegalArgumentException(
+                        "Please select an activity first"
+                    )
 
-        val dependencyId =
-            dependsOnComboBox.value?.activityId
+            val hasDependents = activityItems.any {
+                it.dependsOnActivityId == selected.activityId
+            }
 
-        val newActivity = CareActivityInput(
-            activityId = selected?.activityId
-                ?: nextActivityId,
-            animalId = animal.animal.animalId,
-            activityType = activityType,
-            durationMinutes = duration,
-            earliestStart = earliest,
-            latestEnd = latest,
-            dependsOnActivityId = dependencyId
-        )
-
-        if (selected == null) {
-
-            activityItems.add(newActivity)
-            nextActivityId++
-
-            showInfo(
-                "Saved",
-                "Care activity added to daily plan"
-            )
-
-        } else {
+            require(!hasDependents) {
+                "Another activity depends on this one. " +
+                        "Remove the dependency first."
+            }
 
             if (!checkAction(
-                    "Update Care Activity",
-                    "Update selected activity?",
-                    "Are you sure you want to update?"
+                    "Delete Care Activity",
+                    "Delete selected activity?",
+                    "Are you sure you want to delete?"
                 )
             ) return
 
-            val index = activityItems.indexOf(selected)
+            activityItems.remove(selected)
 
-            activityItems[index] = newActivity
+            planningDatePicker.isDisable =
+                activityItems.isNotEmpty()
+
+            handleActivityClear()
 
             showInfo(
-                "Updated",
-                "Care activity updated successfully"
+                "Deleted",
+                "Care activity removed successfully"
+            )
+
+        } catch (e: IllegalArgumentException) {
+            showError(
+                "Delete Failed",
+                e.message ?: "Cannot delete activity"
             )
         }
-
-        planningDatePicker.isDisable = true
-
-        handleActivityClear()
-
-    } catch (e: IllegalArgumentException) {
-        showError(
-            "Care Activity",
-            e.message ?: "Invalid data"
-        )
     }
-  }
-    
-@FXML
-private fun handleActivityDelete() {
-    try {
-        val selected =
-            activityTable.selectionModel.selectedItem
+
+
+    @FXML
+    private fun handleActivityClear() {
+        activityTable.selectionModel.clearSelection()
+
+        animalComboBox.value = null
+        activityComboBox.value = null
+
+        durationSpinner.valueFactory.value = 30
+
+        earliestStartComboBox.value = null
+        latestEndComboBox.value = null
+
+        dependsOnComboBox.value = null
+        dependsOnComboBox.items.clear()
+    }
+
+    @FXML
+    private fun handleGenerateCarePlan() {
+        try {
+            val date = planningDatePicker.value
                 ?: throw IllegalArgumentException(
-                    "Please select an activity first"
+                    "Please select a planning date"
                 )
 
-        val hasDependents = activityItems.any {
-            it.dependsOnActivityId == selected.activityId
-        }
+            require(activityItems.isNotEmpty()) {
+                "Please add care activities first"
+            }
 
-        require(!hasDependents) {
-            "Another activity depends on this one. " +
-                "Remove the dependency first."
-        }
-
-        if (!checkAction(
-                "Delete Care Activity",
-                "Delete selected activity?",
-                "Are you sure you want to delete?"
-            )
-        ) return
-
-        activityItems.remove(selected)
-
-        planningDatePicker.isDisable =
-            activityItems.isNotEmpty()
-
-        handleActivityClear()
-
-        showInfo(
-            "Deleted",
-            "Care activity removed successfully"
-        )
-
-    } catch (e: IllegalArgumentException) {
-        showError(
-            "Delete Failed",
-            e.message ?: "Cannot delete activity"
-        )
-    }
-   }
-   
-   
-@FXML
-private fun handleActivityClear() {
-    activityTable.selectionModel.clearSelection()
-
-    animalComboBox.value = null
-    activityComboBox.value = null
-
-    durationSpinner.valueFactory.value = 30
-
-    earliestStartComboBox.value = null
-    latestEndComboBox.value = null
-
-    dependsOnComboBox.value = null
-    dependsOnComboBox.items.clear()
-}
-
-@FXML
-private fun handleGenerateCarePlan() {
-    try {
-        val date = planningDatePicker.value
-            ?: throw IllegalArgumentException(
-                "Please select a planning date"
+            val result = carePlanOrchestrator.generateCarePlan(
+                date = date,
+                activities = activityItems.toList()
             )
 
-        require(activityItems.isNotEmpty()) {
-            "Please add care activities first"
-        }
+            generatedResult = result
+            generatedDate = date
+            generatedActivities = activityItems.toList()
 
-        val result = carePlanOrchestrator.generateCarePlan(
-            date = date,
-            activities = activityItems.toList()
-        )
-        
-        generatedResult = result
-        generatedDate = date
-        generatedActivities = activityItems.toList()
+            scheduleItems.setAll(result.scheduled)
 
-        scheduleItems.setAll(result.scheduled)
+            val scheduledCount = result.scheduled.size
+            val totalCount = activityItems.size
 
-        val scheduledCount = result.scheduled.size
-        val totalCount = activityItems.size
+            if (result.isComplete) {
+                generationStatusLabel.text =
+                    "Care plan generated: $scheduledCount/$totalCount activities scheduled"
 
-        if (result.isComplete) {
-            generationStatusLabel.text =
-                "Care plan generated: $scheduledCount/$totalCount activities scheduled"
+                showInfo(
+                    "Care Plan",
+                    "Care plan generated successfully"
+                )
+            } else {
+                val unscheduledDetails = result.unscheduledActivityIds
+                    .joinToString("\n") { id ->
+                        formatUnscheduledActivity(id)
+                    }
 
-            showInfo(
-                "Care Plan",
-                "Care plan generated successfully"
-            )
-        } else {
-            val unscheduledDetails = result.unscheduledActivityIds
-                .joinToString("\n") { id ->
-                    formatUnscheduledActivity(id)
-                }
+                generationStatusLabel.text =
+                    "Partial plan: $scheduledCount/$totalCount activities scheduled"
 
-            generationStatusLabel.text =
-                "Partial plan: $scheduledCount/$totalCount activities scheduled"
+                showError(
+                    "Incomplete Care Plan",
+                    "The following activities could not be scheduled:\n\n" +
+                            unscheduledDetails +
+                            "\n\nCheck staff availability, time windows and resource requirements."
+                )
+            }
+
+        } catch (e: Exception) {
+            // Unwrap errors produced by Java Reflection.
+            var cause: Throwable = e
+
+            while (cause.cause != null) {
+                cause = cause.cause!!
+            }
 
             showError(
-            "Incomplete Care Plan",
-            "The following activities could not be scheduled:\n\n" +
-            unscheduledDetails +
-                "\n\nCheck staff availability, time windows and resource requirements."
-)
+                "Care Plan Generation",
+                cause.message ?: "Unable to generate care plan"
+            )
         }
-
-    } catch (e: Exception) {
-        // Unwrap errors produced by Java Reflection.
-        var cause: Throwable = e
-
-        while (cause.cause != null) {
-            cause = cause.cause!!
-        }
-
-        showError(
-            "Care Plan Generation",
-            cause.message ?: "Unable to generate care plan"
-        )
     }
+
+
+    private fun formatUnscheduledActivity(activityId: Int): String {
+        val activity = activityItems.find {
+            it.activityId == activityId
+        } ?: return "Unknown Activity #$activityId"
+
+        val animal = animalCaseOrchestrator
+            .getAllAnimalCaseItems()
+            .find { it.animal.animalId == activity.animalId }
+
+        val animalName = animal?.toString()
+            ?: "Animal #${activity.animalId}"
+
+        return "$animalName - ${activity.activityType} - " +
+                "${activity.earliestStart}–${activity.latestEnd} " +
+                "(${activity.durationMinutes} min)"
     }
-    
-    
-private fun formatUnscheduledActivity(activityId: Int): String {
-    val activity = activityItems.find {
-        it.activityId == activityId
-    } ?: return "Unknown Activity #$activityId"
-
-    val animal = animalCaseOrchestrator
-        .getAllAnimalCaseItems()
-        .find { it.animal.animalId == activity.animalId }
-
-    val animalName = animal?.toString()
-        ?: "Animal #${activity.animalId}"
-
-    return "$animalName - ${activity.activityType} - " +
-        "${activity.earliestStart}–${activity.latestEnd} " +
-        "(${activity.durationMinutes} min)"
-}
 
 
-@FXML
-private fun handleSaveCarePlan() {
-    try {
-        val result = generatedResult
-            ?: throw IllegalArgumentException(
-                "Please generate a care plan first"
+    @FXML
+    private fun handleSaveCarePlan() {
+        try {
+            val result = generatedResult
+                ?: throw IllegalArgumentException(
+                    "Please generate a care plan first"
+                )
+
+            val date = generatedDate
+                ?: throw IllegalArgumentException(
+                    "Planning date is missing"
+                )
+
+            require(result.isComplete) {
+                "Only complete care plans can be saved"
+            }
+
+            require(
+                planningDatePicker.value == date &&
+                        activityItems.toList() == generatedActivities
+            ) {
+                "Care activities have changed. Please generate the plan again."
+            }
+
+            val existing =
+                carePlanOrchestrator.getCarePlanByDate(date)
+
+            if (existing != null) {
+                if (!checkAction(
+                        "Replace Care Plan",
+                        "A care plan already exists for $date",
+                        "Replace the existing schedule?"
+                    )
+                ) return
+            }
+
+            carePlanOrchestrator.saveCarePlan(date, result)
+
+            savedPlanDatePicker.value = date
+
+            showInfo(
+                "Care Plan Saved",
+                "Care plan saved successfully"
             )
 
-        val date = generatedDate
-            ?: throw IllegalArgumentException(
-                "Planning date is missing"
+        } catch (e: IllegalArgumentException) {
+            showError(
+                "Save Care Plan",
+                e.message ?: "Unable to save care plan"
+            )
+        }
+    }
+
+
+    @FXML
+    private fun handleLoadCarePlan() {
+        try {
+            val date = savedPlanDatePicker.value
+                ?: throw IllegalArgumentException(
+                    "Please select a plan date"
+                )
+
+            val plan = carePlanOrchestrator.getCarePlanByDate(date)
+                ?: throw IllegalArgumentException(
+                    "No saved care plan found for $date"
+                )
+
+            scheduleItems.setAll(plan.activities)
+
+            generationStatusLabel.text =
+                "Saved care plan: ${plan.activities.size} activities - $date"
+
+            showInfo(
+                "Care Plan Loaded",
+                "Saved care plan loaded successfully"
             )
 
-        require(result.isComplete) {
-            "Only complete care plans can be saved"
+        } catch (e: IllegalArgumentException) {
+            showError(
+                "Load Care Plan",
+                e.message ?: "Unable to load care plan"
+            )
         }
+    }
 
-        require(
-            planningDatePicker.value == date &&
-            activityItems.toList() == generatedActivities
-        ) {
-            "Care activities have changed. Please generate the plan again."
-        }
 
-        val existing =
-            carePlanOrchestrator.getCarePlanByDate(date)
+    @FXML
+    private fun handleDeleteCarePlan() {
+        try {
+            val date = savedPlanDatePicker.value
+                ?: throw IllegalArgumentException(
+                    "Please select a plan date"
+                )
 
-        if (existing != null) {
+            val plan = carePlanOrchestrator.getCarePlanByDate(date)
+                ?: throw IllegalArgumentException(
+                    "No saved care plan found for $date"
+                )
+
             if (!checkAction(
-                    "Replace Care Plan",
-                    "A care plan already exists for $date",
-                    "Replace the existing schedule?"
+                    "Delete Care Plan",
+                    "Delete care plan for $date?",
+                    "This action will remove the saved schedule."
                 )
             ) return
-        }
 
-        carePlanOrchestrator.saveCarePlan(date, result)
+            carePlanOrchestrator.deleteCarePlan(plan.planId)
 
-        savedPlanDatePicker.value = date
+            scheduleItems.clear()
+            generationStatusLabel.text = "No care plan displayed"
 
-        showInfo(
-            "Care Plan Saved",
-            "Care plan saved successfully"
-        )
+            generatedResult = null
+            generatedDate = null
+            generatedActivities = emptyList()
 
-    } catch (e: IllegalArgumentException) {
-        showError(
-            "Save Care Plan",
-            e.message ?: "Unable to save care plan"
-        )
-    }
-    }
-    
-    
-@FXML
-private fun handleLoadCarePlan() {
-    try {
-        val date = savedPlanDatePicker.value
-            ?: throw IllegalArgumentException(
-                "Please select a plan date"
+            showInfo(
+                "Care Plan Deleted",
+                "Saved care plan deleted successfully"
             )
 
-        val plan = carePlanOrchestrator.getCarePlanByDate(date)
-            ?: throw IllegalArgumentException(
-                "No saved care plan found for $date"
-            )
-
-        scheduleItems.setAll(plan.activities)
-
-        generationStatusLabel.text =
-            "Saved care plan: ${plan.activities.size} activities - $date"
-
-        showInfo(
-            "Care Plan Loaded",
-            "Saved care plan loaded successfully"
-        )
-
-    } catch (e: IllegalArgumentException) {
-        showError(
-            "Load Care Plan",
-            e.message ?: "Unable to load care plan"
-        )
-    }
-    }
-    
-    
-@FXML
-private fun handleDeleteCarePlan() {
-    try {
-        val date = savedPlanDatePicker.value
-            ?: throw IllegalArgumentException(
-                "Please select a plan date"
-            )
-
-        val plan = carePlanOrchestrator.getCarePlanByDate(date)
-            ?: throw IllegalArgumentException(
-                "No saved care plan found for $date"
-            )
-
-        if (!checkAction(
+        } catch (e: IllegalArgumentException) {
+            showError(
                 "Delete Care Plan",
-                "Delete care plan for $date?",
-                "This action will remove the saved schedule."
+                e.message ?: "Unable to delete care plan"
             )
-        ) return
-
-        carePlanOrchestrator.deleteCarePlan(plan.planId)
-
-        scheduleItems.clear()
-        generationStatusLabel.text = "No care plan displayed"
-
-        generatedResult = null
-        generatedDate = null
-        generatedActivities = emptyList()
-
-        showInfo(
-            "Care Plan Deleted",
-            "Saved care plan deleted successfully"
-        )
-
-    } catch (e: IllegalArgumentException) {
-        showError(
-            "Delete Care Plan",
-            e.message ?: "Unable to delete care plan"
-        )
+        }
     }
-    }
-
-    
 
 
 }

@@ -1,5 +1,10 @@
 # kotlin_project
 
+Group 12
+Renat Shevchuk
+Viktoriia Nimchenko
+
+#run project
 kotlinc src/main/kotlin/domain/*.kt src/main/kotlin/Main.kt -include-runtime -d app.jar
 kotlinc $(find src/main/kotlin -name "*.kt") -include-runtime -d app.jar
 java -jar app.jar
@@ -123,6 +128,7 @@ Rehabilitation
 ## Animals View
 
 ## table
+
 animalsCareTable - table name
 
 animalIdColumn - ID
@@ -132,6 +138,7 @@ statusColumn - status
 facilityColumn - Facility Type
 
 ## main grid
+
 animalIdField - id
 caseCombobox - resque case
 speciesComboBox - species
@@ -146,8 +153,8 @@ typeComboBox - Facility Type
 statusComboBox - Rehabilitation Status
 assignedFacComboBox - Assigned Facility
 
-
 ### Equipment Type
+
 TRANSPORT - Transport Cage
 INCUBATOR -Incubator
 PROTECTIVE - Protective Equipment

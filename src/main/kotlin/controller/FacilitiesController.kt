@@ -190,7 +190,6 @@ class FacilitiesController(
 
     @FXML
     private fun handleDel() {
-        println("delete")
         try {
             val selectFac = facilitiesTable.selectionModel.selectedItem
 
@@ -221,7 +220,6 @@ class FacilitiesController(
 
     @FXML
     private fun handleClear() {
-        println("clear")
 
         facilitiesTable.selectionModel.clearSelection()
         locationComboBox.value = null
@@ -236,7 +234,6 @@ class FacilitiesController(
 
     @FXML
     private fun handleSave() {
-        println("save")
 
         try {
             val location = locationComboBox.value ?: throw IllegalArgumentException("Please select a location")
