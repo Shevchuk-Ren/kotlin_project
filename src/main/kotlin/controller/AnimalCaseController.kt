@@ -332,7 +332,6 @@ class AnimalCaseController(
     @FXML
     private fun handleFindMatching() {
         try {
-            println("Open")
             val species = speciesComboBox.value
                 ?: throw IllegalArgumentException("Please select an animal species first")
 
@@ -406,7 +405,6 @@ class AnimalCaseController(
 
     @FXML
     private fun handleSave() {
-        println("save")
         try {
             val selectAnimalCase = animalsCareTable.selectionModel.selectedItem
 
@@ -518,7 +516,6 @@ class AnimalCaseController(
 
     @FXML
     private fun handleDel() {
-        println("del")
 
         try {
             val selectAnimalCase = animalsCareTable.selectionModel.selectedItem
@@ -550,7 +547,6 @@ class AnimalCaseController(
 
     @FXML
     private fun handleClear() {
-        println("clear")
 
         animalsCareTable.selectionModel.clearSelection()
         animalIdField.clear()

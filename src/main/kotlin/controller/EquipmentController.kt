@@ -162,7 +162,6 @@ class EquipmentController(
 
     @FXML
     private fun handleDel() {
-        println("delete")
 
         try {
             val selectEq = equipmentTable.selectionModel.selectedItem

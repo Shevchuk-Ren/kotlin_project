@@ -179,7 +179,6 @@ class CasesController(
 
     @FXML
     private fun handleClear() {
-        println("Clear cleacked")
         casesTable.selectionModel.clearSelection()
 
         locationField.clear()
@@ -198,7 +197,6 @@ class CasesController(
 
     @FXML
     private fun handleDel() {
-        println("Delete cleacked")
 
         val selectCase = casesTable.selectionModel.selectedItem
 
