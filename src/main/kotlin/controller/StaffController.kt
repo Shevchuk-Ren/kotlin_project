@@ -93,7 +93,7 @@ class StaffController(
     }
 
     private fun showError(title: String, message: String) {
-        Alert(Alert.AlertType.INFORMATION).apply {
+        Alert(Alert.AlertType.ERROR).apply {
             this.title = title
             headerText = null
             contentText = message

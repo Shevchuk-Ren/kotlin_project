@@ -108,7 +108,7 @@ class EquipmentController(
     }
 
     private fun showError(title: String, message: String) {
-        Alert(Alert.AlertType.INFORMATION).apply {
+        Alert(Alert.AlertType.ERROR).apply {
             this.title = title
             headerText = null
             contentText = message
@@ -209,10 +209,16 @@ class EquipmentController(
         try {
             val selectEq = equipmentTable.selectionModel.selectedItem
 
+            val selectedType = typeComboBox.value
+                ?: throw IllegalArgumentException("Please select equipment type")
+
+            val selectedLocation = locationComboBox.value
+                ?: throw IllegalArgumentException("Please select equipment location")
+
             if (selectEq == null) {
                 val newEquipment = service.createEquipment(
-                    type = typeComboBox.value,
-                    location = locationComboBox.value,
+                    type = selectedType,
+                    location = selectedLocation,
                     quantity = quantitySpinner.value,
                     availability = availabilitiesComboBox.value,
 
@@ -233,8 +239,8 @@ class EquipmentController(
                 if (!confirmed) return
                 val updateEq = service.updateEquipment(
                     equipmentId = selectEq.equipmentId,
-                    type = typeComboBox.value,
-                    location = locationComboBox.value,
+                    type = selectedType,
+                    location = selectedLocation,
                     quantity = quantitySpinner.value,
                     availability = availabilitiesComboBox.value
                 )

@@ -95,37 +95,4 @@ class Facility(
         return availability == Availability.AVAILABLE
     }
 
-    // species
-//    fun addSpecies(species: String) {
-//        setOfSpecies.add(species)
-//    }
-//
-//    fun deleteSpecies(species: String) {
-//        setOfSpecies.remove(species)
-//    }
-//
-//    fun checkSpecies(species: String): Boolean {
-//        return species in setOfSpecies
-//    }
-//
-//    fun getAllspecies(): Set<String> {
-//        return setOfSpecies.toSet()
-//    }
-//
-//    // facilities
-//    fun addFacility(facility: String) {
-//        setOfFacilities.add(facility)
-//    }
-//
-//    fun deleteFacility(facility: String) {
-//        setOfFacilities.remove(facility)
-//    }
-//
-//    fun checkFacility(facility: String): Boolean {
-//        return facility in setOfFacilities
-//    }
-//
-//    fun getAllFacilities(): Set<String> {
-//        return setOfFacilities.toSet()
-//    }
 }

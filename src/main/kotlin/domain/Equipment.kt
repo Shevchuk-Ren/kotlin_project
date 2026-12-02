@@ -22,9 +22,9 @@ class Equipment(
     var availability: Availability = availability
         private set
 
-    // private val availableLocations = locations.toMutableMap()
 
     init {
+
         require(quantity >= 0) {
             "Quantity must be greater than -1"
         }
@@ -37,6 +37,7 @@ class Equipment(
             nextEquipmentId = maxOf(lastId, nextEquipmentId, lastId + 1)
         }
     }
+
 
     fun updateDetails(
         newType: EquipmentType,
@@ -52,17 +53,4 @@ class Equipment(
         quantity = newQuantity
         availability = newAvailability
     }
-    // fun getAvailableLocations(): Set<String> =
-    //     availableLocations.filterValues {it > 0}.keys
-
-    // fun getQuantity(location: String): Int {
-    //     return availableLocations[location] ?: 0
-    // }
-
-    // fun getTotalQuantity(): Int {
-    //     return availableLocations.values.sum()
-    // }
-    // fun isAvailableLocation(location: String): Boolean {
-    //     return (availableLocations[location] ?: 0) > 0
-    // }
 }
